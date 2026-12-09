@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sewalah — Rent from next door</title>
+<link rel="icon" href="../assets/brand/logo.svg" type="image/svg+xml">
+<script src="../src/3d/stage-iife.js"></script>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<style>
+body{margin:0;background:#F4F6F3}
+a{color:#0D4F57}a:hover{color:#08262A}
+.pj-serif{color:#0D4F57}
+.pj-glass{background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85),inset 0 1px 0 rgba(255,255,255,.7)}
+.pj-noise{background-image:url(../assets/brand/noise.png);background-size:200px 200px}
+.pj-btn{transition:transform 350ms cubic-bezier(.2,.8,.2,1),gap 350ms cubic-bezier(.2,.8,.2,1),box-shadow 350ms cubic-bezier(.2,.8,.2,1)}
+.pj-btn:hover{transform:translateY(-2px)}
+.pj-btn:active{transform:scale(.98)}
+.pj-cta:hover{gap:14px}
+.pj-cta .pj-dot{transition:transform 350ms cubic-bezier(.2,.8,.2,1)}
+.pj-cta:hover .pj-dot{transform:scale(1.1)}
+.pj-nl{transition:color 250ms cubic-bezier(.22,1,.36,1)}
+.pj-nl:hover{color:#0F1B1E}
+.pj-lang{transition:background-color 250ms cubic-bezier(.22,1,.36,1),color 250ms cubic-bezier(.22,1,.36,1)}
+.pj-card{transition:transform 350ms cubic-bezier(.22,1,.36,1),box-shadow 350ms cubic-bezier(.22,1,.36,1)}
+.pj-card:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(10,45,50,.12),inset 0 1px 0 rgba(255,255,255,.7)}
+.pj-more svg{transition:transform 350ms cubic-bezier(.22,1,.36,1)}
+.pj-more:hover svg{transform:rotate(0deg)!important}
+a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3px}
+.pj-w{display:inline-block;opacity:0;transform:translateY(20px)}
+.pj-in .pj-w{animation:pj-up 700ms cubic-bezier(.16,1,.3,1) both}
+@keyframes pj-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.pj-f{opacity:0;transform:translateY(20px)}
+.pj-in .pj-f{animation:pj-up 800ms cubic-bezier(.16,1,.3,1) both}
+.pj-k{opacity:0;transform:scale(.95)}
+.pj-in .pj-k{animation:pj-sc 800ms cubic-bezier(.22,1,.36,1) both}
+@keyframes pj-sc{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+.pj-belt{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pj-belt:active{cursor:grabbing}
+.pj-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){.pj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.pj-grid{grid-template-columns:minmax(0,1fr)}.pj-hnav{display:none!important}}
+@media (prefers-reduced-motion: reduce){.pj-w,.pj-f,.pj-k{opacity:1;transform:none}.pj-in .pj-w,.pj-in .pj-f,.pj-in .pj-k{animation:none}.pj-btn,.pj-card,.pj-cta .pj-dot,.pj-more svg,.pj-lang{transition:none}}
+.pj-mq{display:flex;width:max-content;animation:pj-mq 48s linear infinite}
+.pj-mq-off .pj-mq{animation-play-state:paused}
+@keyframes pj-mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pj-step{transition:color 400ms cubic-bezier(.22,1,.36,1)}
+.pj-step .pj-sd{display:grid;grid-template-rows:0fr;transition:grid-template-rows 500ms cubic-bezier(.22,1,.36,1),opacity 400ms cubic-bezier(.22,1,.36,1);opacity:0}
+.pj-step.pj-on .pj-sd{grid-template-rows:1fr;opacity:1}
+.pj-step .pj-sd>div{overflow:hidden}
+.pj-mock{position:absolute;inset:0;transition:opacity 450ms cubic-bezier(.22,1,.36,1),transform 600ms cubic-bezier(.22,1,.36,1)}
+.pj-pin-static .pj-pin-in{position:relative!important;height:auto!important;padding:96px clamp(20px,4vw,64px)!important}
+.pj-pin-static .pj-step{color:#0F1B1E!important}
+.pj-pin-static .pj-step .pj-sd{grid-template-rows:1fr;opacity:1}
+.pj-pin-static .pj-stage{height:auto!important;display:grid;grid-template-columns:1fr 1fr;gap:16px;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.pj-pin-static .pj-orbs{display:none}
+.pj-pin-static .pj-mock>div{transform:scale(.78)}
+.pj-pin-static .pj-mock{position:relative;opacity:1!important;transform:none!important;height:330px;overflow:hidden;border-radius:20px;background:rgba(255,255,255,.6);border:1px solid #DBE3E3}
+.pj-pin-static .pj-bar{display:none}
+@media (prefers-reduced-motion: reduce){.pj-mq{animation:none;flex-wrap:wrap;width:auto}.pj-mock,.pj-step,.pj-step .pj-sd{transition:none}}
+</style>
+</helmet>
+<div id="atas" lang="{{t.code}}" style="font-family:'Nunito Sans',-apple-system,'Segoe UI',Roboto,sans-serif;color:#0F1B1E;min-height:100%;background:radial-gradient(620px 520px at 88% 1180px,rgba(255,107,74,.24),transparent 70%),radial-gradient(700px 600px at 6% 1900px,rgba(19,138,138,.24),transparent 70%),radial-gradient(640px 560px at 94% 2300px,rgba(255,107,74,.26),transparent 70%),radial-gradient(720px 620px at 10% 2850px,rgba(158,216,210,.55),transparent 70%),radial-gradient(640px 560px at 90% 3150px,rgba(19,138,138,.2),transparent 70%),#F4F6F3">
+
+<section aria-labelledby="hero-h" style="padding:clamp(12px,1.7vw,24px)">
+<div class="pj-in" style="position:relative;height:clamp(660px,94vh,880px);border-radius:clamp(20px,2.2vw,32px);overflow:hidden;background:radial-gradient(38% 48% at 88% 78%,rgba(255,107,74,.32),transparent 70%),radial-gradient(40% 52% at 8% 18%,rgba(19,138,138,.24),transparent 70%),radial-gradient(90% 80% at 72% 30%,#FFFFFF 0%,#EEF4EF 45%,#DAE7E6 100%)">
+<div aria-hidden="true" class="pj-noise" style="position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;pointer-events:none"></div>
+<div aria-hidden="true" style="position:absolute;left:calc(50% - 230px);top:-70px;width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,#FFB4A0,#F2542F);opacity:1;pointer-events:none"></div>
+<div aria-hidden="true" style="position:absolute;left:calc(50% + 60px);top:-50px;width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#2BB3A8,#0D4F57);opacity:1;pointer-events:none"></div>
+<div aria-hidden="true" style="position:absolute;right:4%;bottom:6%;width:260px;height:260px;border-radius:50%;background:linear-gradient(135deg,#FFB4A0,#F2542F);opacity:0.9;pointer-events:none"></div>
+<div aria-hidden="true" style="position:absolute;right:26%;bottom:-40px;width:190px;height:190px;border-radius:50%;background:linear-gradient(135deg,#2BB3A8,#0D4F57);opacity:1;pointer-events:none"></div>
+
+<img src="{{hero.img}}" alt="" aria-hidden="true" style="position:absolute;right:6%;top:9%;width:min(40%,520px);height:58%;object-fit:contain;opacity:{{imgOp}};transition:opacity 400ms cubic-bezier(.22,1,.36,1)">
+<canvas ref="{{stageRef}}" role="img" aria-label="{{hero.alt}}" style="position:absolute;right:2%;top:2%;width:50%;height:72%;opacity:{{glOp}};transition:opacity 400ms cubic-bezier(.22,1,.36,1)"></canvas>
+
+<a href="#atas" aria-label="Sewalah" style="position:absolute;left:clamp(20px,2.6vw,40px);top:20px;display:flex;align-items:center;gap:10px;color:#0F1B1E;text-decoration:none;padding:8px 0;font-weight:800;font-size:22px;letter-spacing:-.035em">
+<svg width="32" height="27" viewBox="0 0 28 24" aria-hidden="true"><path d="M1 11L9 3L17 11V22a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1Z" fill="#0D4F57"></path><path d="M11 11L19 3L27 11V22a1 1 0 0 1-1 1H12a1 1 0 0 1-1-1Z" fill="#FF6B4A"></path><path d="M11 11L14 8L17 11V23H11Z" fill="#0F1B1E"></path></svg>sewalah</a>
+
+<nav aria-label="{{t.navMain}}" class="pj-hnav pj-glass" style="position:absolute;left:50%;top:0;transform:translateX(-50%);border-top:0;border-radius:0 0 24px 24px;padding:8px clamp(16px,2.4vw,36px);display:flex;gap:clamp(12px,3.4vw,52px);font-size:clamp(12px,1vw,15px)">
+<a href="Komuniti.html" class="pj-nl" style="color:rgba(15,27,30,.72);text-decoration:none;padding:12px 0">{{t.nItems}}</a>
+<a href="#rekod" class="pj-nl" style="color:rgba(15,27,30,.72);text-decoration:none;padding:12px 0">{{t.nRecords}}</a>
+<a href="#kisah" class="pj-nl" style="color:rgba(15,27,30,.72);text-decoration:none;padding:12px 0">{{t.nStory}}</a>
+<a href="#ciri" class="pj-nl" style="color:rgba(15,27,30,.72);text-decoration:none;padding:12px 0">{{t.nFeatures}}</a>
+<a href="Profil.html" class="pj-nl" style="color:rgba(15,27,30,.72);text-decoration:none;padding:12px 0">{{t.nProfile}}</a>
+<a href="Masuk.html" class="pj-nl" style="color:rgba(15,27,30,.72);text-decoration:none;padding:12px 0">{{t.nLogin}}</a>
+</nav>
+
+<div style="position:absolute;right:clamp(20px,2.6vw,40px);top:18px;display:flex;align-items:center;gap:8px">
+<div role="group" aria-label="{{t.langLabel}}" class="pj-glass" style="height:44px;padding:4px;border-radius:999px;display:flex;gap:2px;box-sizing:border-box">
+<sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" class="pj-lang" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:44px;height:36px;padding:0 10px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:13px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for>
+</div>
+<a href="Pinjaman.html" class="pj-btn pj-glass" aria-label="{{cartLabel}}" style="height:44px;padding:0 18px;border-radius:999px;box-sizing:border-box;color:#0F1B1E;text-decoration:none;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px">{{t.list}}
+<sc-if value="{{hasCart}}" hint-placeholder-val="{{ false }}"><span style="min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#FF6B4A;color:#2A0D06;font-size:12px;display:flex;align-items:center;justify-content:center">{{cart}}</span></sc-if></a>
+</div>
+
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 clamp(20px,2.6vw,40px) clamp(20px,2.6vw,40px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end">
+<h1 id="hero-h" style="grid-column:span 8;margin:0;font-weight:800;font-size:min(9vw,136px);line-height:.95;letter-spacing:-.045em;color:#0F1B1E">
+<span style="display:block;overflow:hidden;padding-bottom:.06em"><span class="pj-w" style="animation-delay:0ms">{{t.h1a}}</span></span>
+<span style="display:block;overflow:hidden;padding-bottom:.06em"><span class="pj-w" style="animation-delay:80ms">{{t.h1b}}<span aria-hidden="true" style="color:#FF6B4A">.</span></span></span>
+</h1>
+<div class="pj-glass" style="grid-column:span 4;display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding:24px;border-radius:24px;min-width:220px;box-sizing:border-box;position:relative">
+<p class="pj-f" style="margin:0;font-size:clamp(14px,1.15vw,17px);line-height:1.45;color:#22302B;animation-delay:500ms">{{t.heroP}}</p>
+<a href="#mula" class="pj-f pj-btn pj-cta" style="animation-delay:700ms;height:52px;padding:0 6px 0 22px;border-radius:999px;background:#0D4F57;color:#FFFFFF;text-decoration:none;font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px">{{t.join}}
+<span class="pj-dot" style="width:40px;height:40px;border-radius:50%;background:#FF6B4A;color:#2A0D06;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+</div>
+</div>
+</section>
+
+<div class="{{mqCls}}" role="region" aria-label="{{t.mqLabel}}" style="position:relative;display:flex;align-items:center;gap:16px;padding:20px clamp(20px,4vw,64px);border-top:1px solid #E2EBEA;border-bottom:1px solid #E2EBEA;background:rgba(255,255,255,.5)">
+<span style="flex:none;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A686B">{{t.mqLabel}}</span>
+<div style="flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
+<div class="pj-mq"><sc-for list="{{mqWords}}" as="mw" hint-placeholder-count="16"><span style="display:flex;align-items:center;gap:28px;padding-right:28px;font-size:clamp(20px,2vw,30px);font-weight:800;letter-spacing:-.02em;color:#0F1B1E;white-space:nowrap">{{mw}}<span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#FF6B4A"></span></span></sc-for></div>
+</div>
+<button type="button" onClick="{{toggleMq}}" aria-pressed="{{mqPaused}}" aria-label="{{mqBtnLabel}}" class="pj-btn" style="flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #C8D3D4;background:#FFFFFF;color:#0F1B1E;cursor:pointer;display:flex;align-items:center;justify-content:center">{{mqIcon}}</button>
+</div>
+
+<section id="rekod" aria-labelledby="rekod-h" style="position:relative;overflow:hidden;padding:96px 0 72px">
+<div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:flex;flex-wrap:wrap;gap:32px 4vw;justify-content:space-between;align-items:flex-end">
+<div>
+<span style="font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#323F42">{{t.recEyebrow}}</span>
+<h2 id="rekod-h" style="margin:14px 0 0;font-weight:800;font-size:clamp(36px,4vw,60px);line-height:1.08;letter-spacing:-.02em">{{t.recH1}}<br><em style="font-style:normal;color:#0D4F57">{{t.recH2}}</em></h2>
+</div>
+<div style="max-width:440px;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+<p style="margin:0;font-size:clamp(14px,1.1vw,17px);line-height:1.55;color:#323F42">{{t.recP}}</p>
+<a href="Pinjaman.html" class="pj-btn" style="height:44px;padding:0 22px;border-radius:999px;background:#FF6B4A;color:#2A0D06;text-decoration:none;font-size:14px;font-weight:700;display:flex;align-items:center">{{t.recBtn}}</a>
+</div>
+</div>
+
+<div ref="{{beltRef}}" class="pj-belt" aria-label="{{t.beltLabel}}" role="group" onPointerDown="{{pDown}}" onPointerMove="{{pMove}}" onPointerUp="{{pUp}}" onPointerCancel="{{pUp}}" onPointerEnter="{{pEnter}}" onPointerLeave="{{pLeave}}" onWheel="{{onWheel}}" style="position:relative;margin-top:40px;height:calc(min(440px,78vw) * .68 + 140px)">
+<div aria-hidden="true" style="position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24vw);mask-image:linear-gradient(90deg,transparent 0,#000 24vw)">
+<sc-for list="{{belt}}" as="b" hint-placeholder-count="6">
+<div ref="{{b.codeRef}}" style="position:absolute;top:70px;left:0;width:min(440px,78vw);aspect-ratio:1 / .68;overflow:hidden;visibility:hidden;box-sizing:border-box;border-radius:22px;background:#FFFFFF;border:1.5px dashed #C8D3D4;padding:5% 6%;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.35;color:#0F1B1E">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A686B">{{b.rTitle}}</span><span style="height:24px;padding:0 10px;border-radius:999px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#E2F5F3;color:#0D4F57"><span aria-hidden="true">&#10003;</span>{{b.rStatus}}</span></div>
+<span style="font-size:clamp(16px,1.5vw,20px);font-weight:800;letter-spacing:-.01em">{{b.name}}</span>
+<div style="display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:4px;color:#5A686B"><span>{{t.rec.from}}</span><span style="color:#0F1B1E;font-weight:600">{{b.unit}} &#8594; {{b.to}}</span><span>{{t.rec.pickup}}</span><span style="color:#0F1B1E;font-weight:600">{{b.take}}</span><span>{{t.rec.ret}}</span><span style="color:#0F1B1E;font-weight:600">{{b.back}}</span><span>{{t.rec.cond}}</span><span style="color:#0F1B1E;font-weight:600">{{t.rec.condV}}</span><span>{{t.rec.pay}}</span><span style="color:#0F1B1E;font-weight:600">{{b.pay}}</span></div>
+<div style="margin-top:auto;padding-top:8px;border-top:1px solid #E2EBEA;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#5A686B"><span>{{t.rec.paid}} <b style="color:#0D4F57">{{b.paid}}</b></span><span>{{t.rec.dep}} <b style="color:#0D4F57">{{b.dep}}</b></span></div>
+</div>
+</sc-for>
+</div>
+<div>
+<sc-for list="{{belt}}" as="b" hint-placeholder-count="6">
+<div ref="{{b.cardRef}}" aria-hidden="{{b.hide}}" style="position:absolute;top:70px;left:0;width:min(440px,78vw);aspect-ratio:1 / .68;border-radius:22px;overflow:hidden;background:#FFFFFF;display:flex;box-shadow:0 1px 0 rgba(15,27,30,.06),0 12px 32px rgba(15,27,30,.06);will-change:transform">
+<div style="flex:0 0 46%;background:#E2EBEA;display:flex;align-items:center;justify-content:center"><img src="{{b.img}}" alt="" draggable="false" style="width:86%;height:86%;object-fit:contain"></div>
+<div style="flex:1;min-width:0;padding:6% 6% 6% 6%;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0D4F57">{{b.cat}}</span>
+<span style="font-size:clamp(17px,1.6vw,22px);font-weight:700;line-height:1.15;letter-spacing:-.01em">{{b.name}}</span>
+<span style="font-size:13px;color:#5A686B">{{b.unit}} · {{b.days}}</span>
+<span style="margin-top:auto;align-self:flex-start;height:26px;padding:0 10px;border-radius:999px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#E2F5F3;color:#0D4F57"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span>{{t.available}}</span>
+<span style="align-self:flex-start;height:36px;padding:0 16px;border-radius:999px;background:#0F1B1E;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center">{{t.borrow}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<canvas ref="{{fxRef}}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div aria-hidden="true" style="position:absolute;left:50%;top:56px;height:calc(min(440px,78vw) * .68 + 40px);width:0;pointer-events:none">
+<b style="position:absolute;left:0;top:4%;height:92%;width:42px;background:linear-gradient(90deg,rgba(255,107,74,.5),rgba(255,107,74,0));filter:blur(6px)"></b>
+<i style="position:absolute;left:-2px;top:0;width:4px;height:100%;border-radius:4px;background:linear-gradient(180deg,#FF8A6E,#FF6B4A 12%,#FF6B4A 88%,#FF8A6E);box-shadow:0 0 10px 2px rgba(255,107,74,.85),0 0 34px 10px rgba(255,107,74,.35)"></i>
+</div>
+<div role="status" aria-live="off" style="position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none">
+<span style="font-size:12px;color:#5A686B">{{t.savedLabel}}</span>
+<span style="height:28px;border-radius:999px;overflow:hidden;display:flex;box-shadow:0 0 18px rgba(255,107,74,.4);font-weight:700;font-size:13px">
+<span style="background:#FF6B4A;color:#2A0D06;padding:0 11px 0 13px;min-width:7ch;display:flex;align-items:center;justify-content:flex-end;font-variant-numeric:tabular-nums">RM{{saved}}</span>
+<span style="background:#FFE8E1;color:#B23A1E;padding:0 12px 0 10px;display:flex;align-items:center;font-size:12px">{{savedName}}</span>
+</span>
+</div>
+</div>
+</section>
+
+<section id="cara" aria-labelledby="cara-h" ref="{{pinRef}}" class="{{pin.cls}}" style="position:relative;height:{{pin.h}}">
+<div class="pj-pin-in" style="position:sticky;top:0;height:{{pin.vh}};box-sizing:border-box;overflow:hidden;display:flex;align-items:center;padding:0 clamp(20px,4vw,64px)">
+<div style="width:100%;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:center">
+<div style="display:flex;flex-direction:column;gap:28px">
+<div><span style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A686B">{{t.pin.eyebrow}}</span>
+<h2 id="cara-h" style="margin:12px 0 0;font-weight:800;font-size:clamp(32px,3.4vw,52px);line-height:1.08;letter-spacing:-.02em">{{t.pin.h}}</h2></div>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;position:relative">
+<sc-for list="{{pin.steps}}" as="st" hint-placeholder-count="4">
+<li class="pj-step {{st.on}}" style="color:{{st.ink}};padding:14px 0 14px 20px;border-left:3px solid {{st.line}}">
+<div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:13px;font-weight:700;color:{{st.num}}">{{st.n}}</span><span style="font-size:clamp(20px,1.7vw,26px);font-weight:800;letter-spacing:-.01em">{{st.title}}</span></div>
+<div class="pj-sd"><div><p style="margin:8px 0 0 30px;font-size:16px;line-height:1.5;color:#48575A;max-width:420px">{{st.body}}</p></div></div>
+</li>
+</sc-for>
+</ol>
+</div>
+<div class="pj-stage" style="position:relative;height:min(560px,70vh);border-radius:32px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85)">
+<div aria-hidden="true" class="pj-orbs" style="position:absolute;inset:0;border-radius:32px;overflow:hidden;pointer-events:none"><div style="position:absolute;left:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:linear-gradient(135deg,#2BB3A8,#0D4F57);opacity:.55"></div><div style="position:absolute;right:-40px;bottom:-50px;width:260px;height:260px;border-radius:50%;background:linear-gradient(135deg,#FFB4A0,#F2542F);opacity:.55"></div></div>
+<div class="pj-mock" aria-hidden="{{pin.hide0}}" style="opacity:{{pin.o0}};transform:{{pin.tf0}};display:flex;align-items:center;justify-content:center"><div style="display:flex;flex-direction:column;gap:12px;width:min(340px,80%);border-radius:20px;background:#FFFFFF;box-shadow:0 18px 50px rgba(10,45,50,.16);padding:18px;box-sizing:border-box"><img src="../assets/photos/drill.webp" alt="" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:12px;background:#E2EBEA"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:17px">{{t.pin.m0name}}</b><span style="font-size:13px;color:#5A686B">350 m</span></div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:18px;font-weight:800;color:#0D4F57">RM8 <span style="font-size:13px;font-weight:600;color:#5A686B">{{t.pin.perDay}}</span></span><span style="font-size:13px;color:#5A686B">{{t.pin.dep}} RM50</span></div><span style="height:42px;border-radius:12px;background:#FF6B4A;color:#2A0D06;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center">{{t.pin.rentBtn}}</span></div></div>
+<div class="pj-mock" aria-hidden="{{pin.hide1}}" style="opacity:{{pin.o1}};transform:{{pin.tf1}};display:flex;align-items:center;justify-content:center"><div style="display:flex;flex-direction:column;gap:12px;width:min(340px,80%);border-radius:20px;background:#FFFFFF;box-shadow:0 18px 50px rgba(10,45,50,.16);padding:18px;box-sizing:border-box"><b style="font-size:17px">{{t.pin.payH}}</b><span style="height:46px;border-radius:12px;border:1.5px solid #FF6B4A;background:rgba(255,107,74,.14);color:#B23A1E;font-weight:700;font-size:14px;display:flex;align-items:center;padding:0 14px;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>{{t.pin.pay0}}</span><span style="height:46px;border-radius:12px;border:1.5px solid #DBE3E3;font-weight:700;font-size:14px;display:flex;align-items:center;padding:0 14px">{{t.pin.pay1}}</span><div style="display:grid;grid-template-columns:1fr auto;row-gap:4px;font-size:14px;color:#48575A;padding-top:4px"><span>{{t.pin.rent2}}</span><b style="color:#0F1B1E">RM16</b><span>{{t.pin.dep}}</span><b style="color:#0F1B1E">RM50</b><span style="border-top:1px solid #E2EBEA;padding-top:6px;color:#0F1B1E;font-weight:800">{{t.pin.total}}</span><b style="border-top:1px solid #E2EBEA;padding-top:6px;color:#0F1B1E">RM66</b></div></div></div>
+<div class="pj-mock" aria-hidden="{{pin.hide2}}" style="opacity:{{pin.o2}};transform:{{pin.tf2}};display:flex;align-items:center;justify-content:center"><div style="display:flex;flex-direction:column;gap:12px;width:min(340px,80%);border-radius:20px;background:#FFFFFF;box-shadow:0 18px 50px rgba(10,45,50,.16);padding:18px;box-sizing:border-box"><b style="font-size:17px">{{t.pin.checkH}}</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><img src="../assets/photos/drill.webp" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#E2EBEA"><img src="../assets/photos/drill-tall.webp" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#E2EBEA"></div><span style="display:flex;align-items:center;gap:8px;font-size:14px;color:#0D4F57;font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>{{t.pin.ownerOk}}</span><span style="display:flex;align-items:center;gap:8px;font-size:14px;color:#0D4F57;font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>{{t.pin.renterOk}}</span></div></div>
+<div class="pj-mock" aria-hidden="{{pin.hide3}}" style="opacity:{{pin.o3}};transform:{{pin.tf3}};display:flex;align-items:center;justify-content:center"><div style="display:flex;flex-direction:column;gap:12px;width:min(340px,80%);border-radius:20px;background:#FFFFFF;box-shadow:0 18px 50px rgba(10,45,50,.16);padding:18px;box-sizing:border-box;align-items:center;text-align:center;padding:28px 18px"><span style="width:64px;height:64px;border-radius:50%;background:#E2F5F3;color:#0D4F57;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span><span style="font-size:14px;color:#5A686B">{{t.pin.backH}}</span><b style="font-size:36px;letter-spacing:-.02em">RM50</b><span style="font-size:14px;color:#48575A">{{t.pin.backP}}</span></div></div>
+<div class="pj-bar" aria-hidden="true" style="position:absolute;left:24px;right:24px;bottom:18px;height:4px;border-radius:2px;background:rgba(15,27,30,.08);overflow:hidden"><div style="height:100%;width:{{pin.bar}};background:#FF6B4A;border-radius:2px"></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="kisah" aria-labelledby="kisah-h" style="position:relative;overflow:hidden;padding:48px clamp(12px,1.7vw,24px)">
+<div aria-hidden="true" style="position:absolute;left:4%;top:0;width:420px;height:420px;border-radius:50%;background:linear-gradient(135deg,#2BB3A8,#0D4F57);opacity:1;pointer-events:none"></div>
+<div aria-hidden="true" style="position:absolute;right:6%;bottom:0;width:340px;height:340px;border-radius:50%;background:linear-gradient(135deg,#FFB4A0,#F2542F);opacity:1;pointer-events:none"></div>
+<div aria-hidden="true" style="position:absolute;left:46%;top:44%;width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,#C4ECE8,#5CC4BB);opacity:1;pointer-events:none"></div>
+<div ref="{{aboutRef}}" class="{{aboutCls}} pj-glass" style="position:relative;max-width:1240px;margin:0 auto;border-radius:clamp(20px,2.2vw,32px);box-sizing:border-box;padding:clamp(56px,8vw,128px) clamp(20px,5vw,72px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:32px">
+<span style="font-size:13px;font-weight:700;color:#0D4F57">{{t.storyLabel}}</span>
+<h2 id="kisah-h" style="margin:0;max-width:900px;font-size:clamp(32px,4.6vw,64px);line-height:1.02;font-weight:700;letter-spacing:-.03em;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.25em">
+<sc-for list="{{aboutWords}}" as="w" hint-placeholder-count="12"><span style="display:inline-block;overflow:hidden;padding-bottom:.08em"><span class="pj-w {{w.cls}}" style="animation-delay:{{w.d}}">{{w.t}}</span></span></sc-for>
+</h2>
+<p ref="{{revealRef}}" style="margin:0;max-width:680px;font-size:clamp(15px,1.25vw,18px);line-height:1.6;color:#0F1B1E">
+<sc-for list="{{revealWords}}" as="rw" hint-placeholder-count="20"><span style="display:inline-block;white-space:nowrap"><sc-for list="{{rw.chars}}" as="ch" hint-placeholder-count="5"><span style="opacity:{{ch.o}}">{{ch.c}}</span></sc-for></span> </sc-for>
+</p>
+</div>
+</section>
+
+<section id="ciri" aria-labelledby="ciri-h" style="position:relative;overflow:hidden;padding:96px clamp(12px,1.7vw,24px) 96px">
+<div aria-hidden="true" style="position:absolute;left:22%;top:150px;width:380px;height:380px;border-radius:50%;background:linear-gradient(135deg,#FFB4A0,#F2542F);opacity:1;pointer-events:none"></div>
+<div aria-hidden="true" style="position:absolute;right:8%;top:320px;width:440px;height:440px;border-radius:50%;background:linear-gradient(135deg,#2BB3A8,#0D4F57);opacity:1;pointer-events:none"></div>
+<div aria-hidden="true" style="position:absolute;left:52%;bottom:40px;width:280px;height:280px;border-radius:50%;background:linear-gradient(135deg,#C4ECE8,#5CC4BB);opacity:1;pointer-events:none"></div>
+<div aria-hidden="true" class="pj-noise" style="position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none"></div>
+<div ref="{{featRef}}" class="{{featCls}}" style="position:relative;max-width:1320px;margin:0 auto">
+<h2 id="ciri-h" style="margin:0 0 48px;padding:0 clamp(8px,2vw,24px);font-size:clamp(22px,2.6vw,38px);line-height:1.15;font-weight:700;letter-spacing:-.02em;display:flex;flex-wrap:wrap;column-gap:.25em">
+<sc-for list="{{featWords}}" as="w" hint-placeholder-count="12"><span style="display:inline-block;overflow:hidden;padding-bottom:.08em"><span class="pj-w" style="animation-delay:{{w.d}};color:{{w.ink}}">{{w.t}}</span></span></sc-for>
+</h2>
+<div class="pj-grid" style="gap:8px">
+<div class="pj-k" style="animation-delay:0ms;position:relative;min-height:480px;border-radius:24px;overflow:hidden;background:radial-gradient(80% 70% at 50% 40%,#FFFFFF,#DAE7E6);display:flex;flex-direction:column;justify-content:flex-end;padding:24px">
+<img src="../assets/stills/plastic_monobloc_chair_01.webp" alt="{{t.chairsAlt}}" style="position:absolute;left:10%;top:8%;width:80%;height:62%;object-fit:contain">
+<span style="position:relative;font-size:22px;font-weight:700;letter-spacing:-.01em">{{t.shelf}}</span>
+</div>
+<sc-for list="{{features}}" as="f" hint-placeholder-count="3">
+<div class="pj-k pj-card pj-glass" style="animation-delay:{{f.d}};min-height:480px;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box">
+<span style="width:48px;height:48px;border-radius:14px;background:#E2EBEA;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="{{f.img}}" alt="" style="width:40px;height:40px;object-fit:contain"></span>
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span style="font-size:22px;font-weight:700;letter-spacing:-.01em">{{f.title}}</span><span style="font-size:13px;color:#5A686B">{{f.n}}</span></div>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{f.items}}" as="it" hint-placeholder-count="3"><li style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;color:#48575A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#138A8A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M5 12l5 5L20 7"></path></svg>{{it}}</li></sc-for>
+</ul>
+<a href="{{f.href}}" class="pj-more" style="margin-top:auto;align-self:flex-start;display:flex;align-items:center;gap:8px;color:#0F1B1E;text-decoration:none;font-size:15px;font-weight:700;padding:8px 0">{{t.more}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="mula" aria-labelledby="mula-h" style="padding:0 clamp(12px,1.7vw,24px) 24px">
+<div style="position:relative;overflow:hidden;max-width:1320px;margin:0 auto;border-radius:clamp(20px,2.2vw,32px);background:#FF6B4A;padding:clamp(48px,7vw,104px) clamp(20px,5vw,72px);display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between">
+<div aria-hidden="true" class="pj-noise" style="position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none"></div>
+<h2 id="mula-h" style="position:relative;margin:0;font-weight:800;font-size:clamp(48px,7.4vw,116px);line-height:.95;letter-spacing:-.04em;color:#2A0D06">{{t.ctaH1}}<br>{{t.ctaH2}}</h2>
+<div style="position:relative;display:flex;flex-direction:column;gap:20px;align-items:flex-start;max-width:360px">
+<p style="margin:0;font-size:17px;line-height:1.5;color:#3A140B">{{t.ctaP}}</p>
+<a href="Sertai.html" class="pj-btn pj-cta" style="height:52px;padding:0 6px 0 22px;border-radius:999px;background:#0F1B1E;color:#FFFFFF;text-decoration:none;font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px">{{t.ctaBtn}}
+<span class="pj-dot" style="width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#0F1B1E;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+</div>
+</section>
+
+<footer style="max-width:1320px;margin:0 auto;padding:32px clamp(20px,3vw,48px) 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;font-size:14px;color:#5A686B">
+<span style="display:flex;align-items:center;gap:10px;color:#0F1B1E;font-weight:800;font-size:19px;letter-spacing:-.035em"><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M1 11L9 3L17 11V22a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1Z" fill="#0D4F57"></path><path d="M11 11L19 3L27 11V22a1 1 0 0 1-1 1H12a1 1 0 0 1-1-1Z" fill="#FF6B4A"></path><path d="M11 11L14 8L17 11V23H11Z" fill="#0F1B1E"></path></svg>sewalah</span>
+<nav aria-label="{{t.navFoot}}" style="display:flex;flex-wrap:wrap;gap:4px">
+<a href="Komuniti.html" class="pj-nl" style="color:#5A686B;text-decoration:none;padding:10px 12px">{{t.fBrowse}}</a>
+<a href="Tambah.html" class="pj-nl" style="color:#5A686B;text-decoration:none;padding:10px 12px">{{t.fAdd}}</a>
+<a href="Pinjaman.html" class="pj-nl" style="color:#5A686B;text-decoration:none;padding:10px 12px">{{t.fLoans}}</a>
+<a href="Profil.html" class="pj-nl" style="color:#5A686B;text-decoration:none;padding:10px 12px">{{t.nProfile}}</a>
+</nav>
+<span>{{t.credit}}</span>
+</footer>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"autoplay":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":4900}}'>
+const T = {
+  en: {
+    code: 'en', navMain: 'Main', navFoot: 'Footer', langLabel: 'Language',
+    nItems: 'Items', nRecords: 'Records', nStory: 'Our story', nFeatures: 'Features', nProfile: 'Profile', nLogin: 'Log in',
+    list: 'List', listAria: 'Rental list', listItems: 'items',
+    h1a: 'Rent from', h1b: 'next door',
+    heroP: 'Sewalah lets neighbours rent things to each other, in any community: a taman, an apartment, a kampung, an office or a campus. Drills, event chairs, wheelchairs, from a few ringgit a day, with a deposit that comes back.',
+    join: 'Join your community', borrow: 'Rent', queue: 'Join the queue', model: ', slowly turning 3D model',
+    recEyebrow: 'Rental records', recH1: 'Rented by neighbours.', recH2: 'Recorded for both sides.',
+    recP: 'Every rental becomes a short record: who rented it, what was paid, when it was picked up, when it came back and in what condition. The deposit goes back once both sides confirm. Drag the belt below to see.',
+    recBtn: 'See my rentals', beltLabel: 'Sample items turned into rental records. Drag to move.',
+    available: 'Available', savedLabel: 'Estimated saving, no need to buy',
+    storyLabel: 'Our story',
+    about: [['Rent from neighbours,'], ['not from a shop.', 'pj-serif'], ['Every item sitting in a storeroom can earn its keep next door.']],
+    story: 'Sewalah started in one neighbourhood WhatsApp group: someone needed a ladder, someone else had one gathering dust. Lending for free felt awkward on both sides: who pays if it breaks? A small daily price and a deposit make it fair and clear for everyone. Phase 1 has no platform fee for any community that tries it.',
+    feat: [['Simple tools for busy neighbours.', '', '#0F1B1E'], ['Fair prices. Deposits that protect both sides.', '', '#89969A']],
+    chairsAlt: 'Folding chairs for events', shelf: 'A shared shelf for your community.', more: 'Learn more',
+    f1: 'Item listings.', f1i: ['Photos, daily price and deposit', 'Live availability', 'Search and categories', 'Save favourite items'],
+    f2: 'Payments and deposits.', f2i: ['Pay in the app, or cash or DuitNow at pickup', 'Deposit held until the item is back', 'Photos at pickup and return'],
+    f3: 'Reminders.', f3i: ['Notice one day before the return date', 'Queue for items already rented out', 'Quiet at night'],
+    ctaH1: 'One community.', ctaH2: 'Every item.',
+    ctaP: 'Set up your community in five minutes: a taman, an apartment, a kampung or an office. Invite neighbours with one code. No platform fee in Phase 1.',
+    ctaBtn: 'Create a community',
+    fBrowse: 'Browse items', fAdd: 'Add an item', fLoans: 'My rentals',
+    credit: '© 2026 Sewalah · 3D models: Poly Haven (CC0)',
+    hero: ['Cordless drill', 'Folding chairs, set of 20', 'Wheelchair', 'Large enamel pot'],
+    belt: [
+      { cat: 'Tools', name: 'Cordless drill', days: 'RM8 a day', take: 'Sat 13 Dec · Front gate', back: 'Mon 15 Dec', paid: 'RM24', dep: 'RM50', pay: 'In the app' },
+      { cat: 'Events', name: 'Folding chairs, set of 20', days: 'RM30 a day', take: 'Fri 12 Dec · Community hall', back: 'Sun 14 Dec', paid: 'RM60', dep: 'RM100', pay: 'Cash at pickup' },
+      { cat: 'Health', name: 'Wheelchair', days: 'RM5 a day', take: 'Mon 8 Dec · Owner\'s home', back: 'Mon 22 Dec', paid: 'RM70', dep: 'RM150', pay: 'DuitNow' },
+      { cat: 'Tools', name: 'Aluminium ladder', days: 'RM10 a day', take: 'Tue 9 Dec · Surau car park', back: 'Thu 11 Dec', paid: 'RM20', dep: 'RM50', pay: 'In the app' },
+      { cat: 'Tools', name: 'Toolbox', days: 'RM6 a day', take: 'Wed 10 Dec · Office lobby', back: 'Sat 13 Dec', paid: 'RM18', dep: 'RM50', pay: 'Cash at pickup' },
+      { cat: 'Kitchen', name: 'Large enamel pot', days: 'RM8 a day', take: 'Thu 11 Dec · Guardhouse', back: 'Sat 13 Dec', paid: 'RM16', dep: 'RM30', pay: 'In the app' }
+    ],
+    pin: { eyebrow: 'How renting works', h: 'Four steps, both sides covered.', perDay: 'a day', dep: 'Deposit', rentBtn: 'Rent this item', m0name: 'Cordless drill', payH: 'How do you want to pay?', pay0: 'Pay in the app', pay1: 'Cash or DuitNow at pickup', rent2: 'Rent · 2 days', total: 'Total', checkH: 'Pickup check', ownerOk: 'Owner confirmed', renterOk: 'Renter confirmed', backH: 'Deposit returned', backP: 'Item back in good condition.',
+      steps: [['Find it nearby', 'Search items in your community. Every listing shows the daily price, the deposit and how far away it is.'], ['Pay your way', 'Pay in the app, or cash or DuitNow when you collect. The deposit is held, not spent.'], ['Pick up with photos', 'Both sides take photos at pickup, so the condition is on record before anything leaves the house.'], ['Return, get your deposit', 'Bring it back, both confirm, and the deposit goes straight back to you.']] },
+    mqLabel: 'For every kind of neighbourhood', mqPause: 'Pause the moving list', mqPlay: 'Play the moving list',
+    mq: ['Housing estates', 'Apartments', 'Kampung', 'Condominiums', 'Offices', 'Campuses', 'Townhouses', 'Hostels'],
+    rec: { title: 'Rental', from: 'Owner → renter', pickup: 'Picked up', ret: 'Returned', cond: 'Condition', condV: '2 photos verified', pay: 'Payment', status: 'Returned', paid: 'Rent paid', dep: 'Deposit returned' },
+    tag: { loan: 'rental', item: 'item', owner: 'owner', borrower: 'renter', pickup: 'pickup', ret: 'return', cond: 'condition', status: 'status', condV: '2 photos verified', statusV: 'returned', price: 'new price', cost: 'rent', where: 'area ' }
+  },
+  ms: {
+    code: 'ms', navMain: 'Utama', navFoot: 'Kaki', langLabel: 'Bahasa',
+    nItems: 'Barang', nRecords: 'Rekod', nStory: 'Kisah kami', nFeatures: 'Ciri', nProfile: 'Profil', nLogin: 'Log masuk',
+    list: 'Senarai', listAria: 'Senarai sewa', listItems: 'barang',
+    h1a: 'Sewa dari', h1b: 'sebelah',
+    heroP: 'Sewalah membolehkan jiran menyewakan barang sesama sendiri, di mana-mana komuniti: taman, apartmen, kampung, pejabat atau kampus. Gerudi, kerusi kenduri, kerusi roda, dari beberapa ringgit sehari, dengan deposit yang dipulangkan.',
+    join: 'Sertai komuniti anda', borrow: 'Sewa', queue: 'Tempah giliran', model: ', model 3D yang berputar perlahan',
+    recEyebrow: 'Rekod sewaan', recH1: 'Disewa oleh jiran.', recH2: 'Direkod untuk kedua-dua pihak.',
+    recP: 'Setiap sewaan menjadi satu rekod ringkas: siapa sewa, berapa dibayar, bila ambil, bila pulang dan keadaannya. Deposit dipulangkan selepas kedua-dua pihak sahkan. Seret belt di bawah untuk lihat.',
+    recBtn: 'Lihat sewaan saya', beltLabel: 'Contoh barang yang ditukar menjadi rekod sewaan. Seret untuk menggerakkan.',
+    available: 'Tersedia', savedLabel: 'Anggaran jimat, tak perlu beli',
+    storyLabel: 'Kisah kami',
+    about: [['Sewa dari jiran,'], ['bukan dari kedai.', 'pj-serif'], ['Setiap barang yang tersimpan di stor boleh berguna, dan berbaloi, untuk orang sebelah.']],
+    story: 'Sewalah bermula dari satu kumpulan WhatsApp kejiranan: seorang perlukan tangga, seorang lagi ada tangga yang berhabuk. Pinjam percuma terasa janggal untuk kedua-dua pihak: siapa bayar kalau rosak? Harga sehari yang kecil dan deposit menjadikannya adil dan jelas untuk semua. Fasa 1 tiada yuran platform untuk setiap komuniti yang mencuba.',
+    feat: [['Alat yang kemas untuk jiran yang sibuk.', '', '#0F1B1E'], ['Harga adil. Deposit melindungi kedua-dua pihak.', '', '#89969A']],
+    chairsAlt: 'Kerusi plastik untuk kenduri', shelf: 'Rak barang bersama komuniti anda.', more: 'Ketahui lagi',
+    f1: 'Senarai barang.', f1i: ['Gambar, harga sehari dan deposit', 'Status tersedia secara langsung', 'Carian dan kategori', 'Simpan barang kegemaran'],
+    f2: 'Bayaran dan deposit.', f2i: ['Bayar dalam aplikasi, atau tunai atau DuitNow semasa ambil', 'Deposit disimpan sehingga barang dipulangkan', 'Gambar semasa ambil dan pulang'],
+    f3: 'Peringatan.', f3i: ['Notis sehari sebelum tarikh pulang', 'Giliran untuk barang yang sedang disewa', 'Senyap pada waktu malam'],
+    ctaH1: 'Satu komuniti.', ctaH2: 'Semua barang.',
+    ctaP: 'Cipta komuniti anda dalam lima minit: taman, apartmen, kampung atau pejabat. Jemput jiran dengan satu kod. Tiada yuran platform dalam Fasa 1.',
+    ctaBtn: 'Cipta komuniti',
+    fBrowse: 'Senarai barang', fAdd: 'Tambah barang', fLoans: 'Sewaan saya',
+    credit: '© 2026 Sewalah · Model 3D: Poly Haven (CC0)',
+    hero: ['Gerudi tanpa wayar', 'Kerusi plastik, 20 buah', 'Kerusi roda', 'Periuk enamel besar'],
+    belt: [
+      { cat: 'Perkakas', name: 'Gerudi tanpa wayar', days: 'RM8 sehari', take: 'Sab 13 Dis · Pagar depan', back: 'Isn 15 Dis', paid: 'RM24', dep: 'RM50', pay: 'Dalam aplikasi' },
+      { cat: 'Majlis', name: 'Kerusi plastik, 20 buah', days: 'RM30 sehari', take: 'Jum 12 Dis · Dewan komuniti', back: 'Ahd 14 Dis', paid: 'RM60', dep: 'RM100', pay: 'Tunai semasa ambil' },
+      { cat: 'Kesihatan', name: 'Kerusi roda', days: 'RM5 sehari', take: 'Isn 8 Dis · Rumah pemilik', back: 'Isn 22 Dis', paid: 'RM70', dep: 'RM150', pay: 'DuitNow' },
+      { cat: 'Perkakas', name: 'Tangga aluminium', days: 'RM10 sehari', take: 'Sel 9 Dis · Parkir surau', back: 'Kha 11 Dis', paid: 'RM20', dep: 'RM50', pay: 'Dalam aplikasi' },
+      { cat: 'Perkakas', name: 'Kotak alatan', days: 'RM6 sehari', take: 'Rab 10 Dis · Lobi pejabat', back: 'Sab 13 Dis', paid: 'RM18', dep: 'RM50', pay: 'Tunai semasa ambil' },
+      { cat: 'Dapur', name: 'Periuk enamel besar', days: 'RM8 sehari', take: 'Kha 11 Dis · Pondok pengawal', back: 'Sab 13 Dis', paid: 'RM16', dep: 'RM30', pay: 'Dalam aplikasi' }
+    ],
+    pin: { eyebrow: 'Cara sewa', h: 'Empat langkah, kedua-dua pihak terjaga.', perDay: 'sehari', dep: 'Deposit', rentBtn: 'Sewa barang ini', m0name: 'Gerudi tanpa wayar', payH: 'Mahu bayar macam mana?', pay0: 'Bayar dalam aplikasi', pay1: 'Tunai atau DuitNow semasa ambil', rent2: 'Sewa · 2 hari', total: 'Jumlah', checkH: 'Semakan semasa ambil', ownerOk: 'Pemilik sahkan', renterOk: 'Penyewa sahkan', backH: 'Deposit dipulangkan', backP: 'Barang kembali dalam keadaan baik.',
+      steps: [['Cari berdekatan', 'Cari barang dalam komuniti anda. Setiap senarai tunjuk harga sehari, deposit dan jaraknya.'], ['Bayar ikut cara anda', 'Bayar dalam aplikasi, atau tunai atau DuitNow semasa ambil. Deposit disimpan, bukan dibelanja.'], ['Ambil dengan gambar', 'Kedua-dua pihak ambil gambar semasa ambil barang, jadi keadaannya direkod sebelum keluar rumah.'], ['Pulang, dapat deposit', 'Pulangkan barang, kedua-dua pihak sahkan, dan deposit terus kembali kepada anda.']] },
+    mqLabel: 'Untuk semua jenis kejiranan', mqPause: 'Hentikan senarai bergerak', mqPlay: 'Mainkan senarai bergerak',
+    mq: ['Taman perumahan', 'Apartmen', 'Kampung', 'Kondominium', 'Pejabat', 'Kampus', 'Rumah teres', 'Asrama'],
+    rec: { title: 'Sewaan', from: 'Pemilik → penyewa', pickup: 'Diambil', ret: 'Dipulang', cond: 'Keadaan', condV: '2 gambar disahkan', pay: 'Bayaran', status: 'Dipulang', paid: 'Sewa dibayar', dep: 'Deposit dipulang' },
+    tag: { loan: 'sewaan', item: 'barang', owner: 'pemilik', borrower: 'penyewa', pickup: 'ambil', ret: 'pulang', cond: 'keadaan', status: 'status', condV: '2 gambar disahkan', statusV: 'dipulang', price: 'harga baru', cost: 'sewa', where: 'kawasan ' }
+  }
+};
+const LANG_KEY = 'sewalah-lang';
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let lang = 'en';
+    try { if (localStorage.getItem(LANG_KEY) === 'ms') lang = 'ms'; } catch (_) {}
+    this.state = { lang, cur: 0, gl: false, cart: 0, aboutIn: false, featIn: false, reveal: 0, cIdx: 0, saved: 0, chap: 0, pinStatic: true, vh: 900, mqOff: false };
+    this.stageRef = (el) => { this.cv = el; if (el) this.boot(); };
+    this.beltRef = (el) => { this.belt = el; };
+    this.fxRef = (el) => { this.fx = el; };
+    this.aboutRef = (el) => { this.aboutEl = el; };
+    this.featRef = (el) => { this.featEl = el; };
+    this.revealRef = (el) => { this.revealEl = el; };
+    this.pinRef = (el) => { this.pinEl = el; };
+    this.cards = []; this.codes = [];
+    this.cardRefs = [0, 1, 2, 3, 4, 5].map((i) => (el) => { this.cards[i] = el; });
+    this.codeRefs = [0, 1, 2, 3, 4, 5].map((i) => (el) => { this.codes[i] = el; });
+    this.off = null; this.vel = 0; this.hover = 0; this.hoverT = 0; this.drag = null; this.sparks = []; this.shown = 0;
+  }
+  setLang(l) { this.setState({ lang: l }); try { localStorage.setItem(LANG_KEY, l); } catch (_) {} }
+  calm() { return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  heroItems() {
+    return [
+      { unit: 'Nurul A.', ok: true, img: '../assets/stills/Drill_01.webp', glb: '../assets/3d/Drill_01.glb' },
+      { unit: 'Hafiz R.', ok: true, img: '../assets/stills/plastic_monobloc_chair_01.webp', glb: '../assets/3d/plastic_monobloc_chair_01.glb' },
+      { unit: 'Mei Ling T.', ok: true, img: '../assets/stills/wheelchair_01.webp', glb: '../assets/3d/wheelchair_01.glb' },
+      { unit: 'Kumar S.', ok: false, img: '../assets/stills/pot_enamel_01.webp', glb: '../assets/3d/pot_enamel_01.glb' }
+    ];
+  }
+  beltItems() {
+    return [
+      { unit: 'Nurul A.', to: 'Daniel W.', price: 289, img: '../assets/stills/Drill_01.webp', id: '0412', floor: '12' },
+      { unit: 'Hafiz R.', to: 'Siti Z.', price: 360, img: '../assets/stills/plastic_monobloc_chair_01.webp', id: '0413', floor: '3' },
+      { unit: 'Mei Ling T.', to: 'Azman H.', price: 450, img: '../assets/stills/wheelchair_01.webp', id: '0414', floor: '7' },
+      { unit: 'Aisyah M.', to: 'Ravi P.', price: 320, img: '../assets/stills/ladder_sectioned_01.webp', id: '0415', floor: '5' },
+      { unit: 'Jason L.', to: 'Farah N.', price: 150, img: '../assets/stills/metal_toolbox.webp', id: '0416', floor: '9' },
+      { unit: 'Kumar S.', to: 'Priya K.', price: 180, img: '../assets/stills/pot_enamel_01.webp', id: '0417', floor: '10' }
+    ];
+  }
+  componentDidMount() {
+    this.mounted = true; this.boot(); this.arm();
+    this.onStore = (e) => { if (e.key === LANG_KEY && this.mounted) this.setState({ lang: e.newValue === 'ms' ? 'ms' : 'en' }); };
+    window.addEventListener('storage', this.onStore);
+    const io = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        if (e.target === this.aboutEl) this.setState({ aboutIn: true });
+        if (e.target === this.featEl) this.setState({ featIn: true });
+      });
+    }, { rootMargin: '0px 0px -100px 0px' }) : null;
+    if (io) { this.aboutEl && io.observe(this.aboutEl); this.featEl && io.observe(this.featEl); }
+    this.io = io;
+    this.failsafe = setTimeout(() => this.mounted && this.setState({ aboutIn: true, featIn: true }), 3800);
+    this.onScroll = () => { if (!this.sRaf) this.sRaf = requestAnimationFrame(() => { this.sRaf = 0; this.measureReveal(); this.measurePin(); }); };
+    window.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
+    window.addEventListener('resize', this.onScroll);
+    this.measureReveal(); this.measurePin();
+    this.last = performance.now();
+    this.raf = requestAnimationFrame((t) => this.tick(t));
+  }
+  componentWillUnmount() {
+    this.mounted = false; cancelAnimationFrame(this.raf); cancelAnimationFrame(this.sRaf); clearInterval(this.timer); clearTimeout(this.wait); clearTimeout(this.failsafe);
+    window.removeEventListener('scroll', this.onScroll, { capture: true }); window.removeEventListener('resize', this.onScroll);
+    window.removeEventListener('storage', this.onStore);
+    if (this.io) this.io.disconnect();
+    if (this.gl) { this.gl.dispose(); this.gl = null; }
+  }
+  // Real 3D models (Poly Haven, CC0) drawn with three.js. The still image shows until they load, and stays if WebGL fails.
+  boot() {
+    if (this.gl || !this.cv || !this.mounted) return;
+    const P = typeof window !== 'undefined' ? window.PJStage : null;
+    if (!P || !P.mount) { this.tries = (this.tries || 0) + 1; if (this.tries < 40) this.wait = setTimeout(() => this.boot(), 150); return; }
+    this.gl = P.mount(this.cv, { models: this.heroItems().map((x) => x.glb), index: this.state.cur, calm: this.calm(),
+      onReady: () => { if (this.mounted) this.setState({ gl: true }); }, onError: () => {} });
+  }
+  arm() {
+    clearInterval(this.timer);
+    if ((this.props.autoplay ?? true) && !this.calm()) this.timer = setInterval(() => {
+      const to = (this.state.cur + 1) % 4; this.setState({ cur: to }); if (this.gl) this.gl.show(to, 1);
+    }, 5000);
+  }
+  // Pinned chapters (scroll moment): the section holds while four steps open one at a time.
+  // Static rows when motion is reduced or when the frame is tall enough to show the whole page at once.
+  measurePin() {
+    const el = this.pinEl; if (!el) return;
+    const vh = window.innerHeight || 800;
+    const still = this.calm() || vh > 1300 || (window.innerWidth || 1440) < 900;
+    if (still) { if (!this.state.pinStatic) this.setState({ pinStatic: true }); return; }
+    const r = el.getBoundingClientRect();
+    const p = Math.max(0, Math.min(0.999, -r.top / Math.max(1, r.height - vh)));
+    const chap = Math.min(3, Math.floor(p * 4));
+    const ch = { };
+    if (this.state.pinStatic) ch.pinStatic = false;
+    if (this.state.vh !== vh) ch.vh = vh;
+    if (chap !== this.state.chap) ch.chap = chap;
+    if (Math.abs((this.pinP || 0) - p) > 0.004) { this.pinP = p; ch.pinP = p; }
+    if (Object.keys(ch).length) this.setState(ch);
+  }
+  measureReveal() {
+    const el = this.revealEl; if (!el) return;
+    const r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+    const p = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+    if (Math.abs(p - this.state.reveal) > 0.004) this.setState({ reveal: p });
+  }
+  hash(a, b, c) {
+    let h = (a * 374761393 + b * 668265263 + c * 2147483647) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  }
+  // The belt: cards drift left through the scanner; left of it each card shows its loan record.
+  tick(t) {
+    if (!this.mounted) return;
+    this.raf = requestAnimationFrame((tt) => this.tick(tt));
+    const dt = Math.min(0.05, (t - this.last) / 1000); this.last = t;
+    const belt = this.belt, c0 = this.cards[0]; if (!belt || !c0) return;
+    const W = belt.clientWidth, H = belt.clientHeight, cw = c0.offsetWidth, ch = c0.offsetHeight;
+    if (!cw) return;
+    const gap = Math.max(28, Math.min(64, W * 0.035)), Lx = W / 2, span = cw + gap, N = 6, period = span * N;
+    const calm = this.calm();
+    if (this.off === null) this.off = W / 2 - 0.62 * cw;
+    this.hover += (this.hoverT - this.hover) * Math.min(1, dt * 4);
+    const auto = calm ? 0 : -0.075 * Math.min(W, 1600);
+    const target = auto * (1 - 0.65 * this.hover);
+    if (!this.drag) { this.vel += (target - this.vel) * (1 - Math.exp(-2.2 * dt)); this.off += this.vel * dt; }
+    const xs = [];
+    let crossing = -1, prog = 0;
+    for (let i = 0; i < N; i++) {
+      const raw = this.off + i * span + span;
+      const x = ((raw % period) + period) % period - span;
+      xs.push(x);
+      const cut = Math.max(0, Math.min(cw, Lx - x));
+      const card = this.cards[i], code = this.codes[i];
+      if (card) {
+        card.style.transform = 'translate3d(' + x + 'px,0,0)';
+        if (cut > 0) {
+          card.style.clipPath = 'inset(0 0 0 ' + cut + 'px round 0 22px 22px 0)';
+          const m = 'linear-gradient(90deg,transparent ' + cut + 'px,#000 ' + (cut + 26) + 'px)';
+          card.style.webkitMaskImage = m; card.style.maskImage = m;
+        } else { card.style.clipPath = ''; card.style.webkitMaskImage = ''; card.style.maskImage = ''; }
+      }
+      if (code) {
+        code.style.transform = 'translate3d(' + x + 'px,0,0)';
+        code.style.clipPath = 'inset(0 ' + (cw - cut) + 'px 0 0)';
+        code.style.visibility = cut > 0 ? 'visible' : 'hidden';
+      }
+      if (cut > 0 && cut < cw && crossing < 0) { crossing = i; prog = cut / cw; }
+    }
+    if (crossing >= 0) {
+      const B = this.beltItems()[crossing];
+      const tgt = Math.round(B.price * prog);
+      if (crossing !== this.state.cIdx) { this.shown = tgt; this.setState({ cIdx: crossing, saved: tgt }); }
+      else {
+        this.shown += (tgt - this.shown) * Math.min(1, dt * 14);
+        const v = Math.round(this.shown);
+        if (v !== this.state.saved) this.setState({ saved: v });
+      }
+    }
+    this.drawFx(t / 1000, dt, xs, W, H, cw, ch, Lx, calm);
+  }
+  drawFx(ts, dt, xs, W, H, cw, ch, Lx, calm) {
+    const cv = this.fx; if (!cv) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const g = cv.getContext('2d'); if (!g) return;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const top = 70, PAL = ['#D9441F', '#F2542F', '#FF6B4A', '#FF8A6E', '#FFB4A0', '#FFD9CE', '#FFF2EE'];
+    const R = 0.3 * cw, rows = Math.floor(ch / 3);
+    xs.forEach((x, ci) => {
+      const cut = Lx - x;
+      if (cut <= 0 || x + cw <= Lx) return;
+      const hw = Math.min(150, x + cw - Lx);
+      const hz = g.createLinearGradient(Lx, 0, Lx + 150, 0);
+      hz.addColorStop(0, 'rgba(255,107,74,.38)'); hz.addColorStop(1, 'rgba(255,107,74,0)');
+      g.fillStyle = hz; g.fillRect(Lx, top, hw, ch);
+      const g0 = Math.max(0, Math.floor(cut / 3)), g1 = Math.min(Math.floor(cw / 3), Math.floor((cut + R) / 3));
+      const tw = Math.floor(ts * 9) + 97;
+      for (let gx = g0; gx <= g1; gx++) {
+        const sx = x + gx * 3, d = sx - Lx; if (d < 0) continue;
+        const p = Math.pow(Math.max(0, 1 - d / R), 1.7);
+        for (let row = -5; row < rows + 5; row++) {
+          const inside = row >= 0 && row < rows;
+          const fade = inside ? 0.92 : 0.16 * (1 - (row < 0 ? -row : row - rows + 1) / 5);
+          if (this.hash(gx, row, ci) >= p * fade) continue;
+          if (!calm && this.hash(gx, row, tw) < 0.22) continue;
+          const h2 = this.hash(row, gx, ci + 31);
+          g.fillStyle = d < 10 ? PAL[4 + Math.floor(h2 * 3)] : PAL[Math.floor(h2 * h2 * 7)];
+          const s = 1.1 + h2 * 1.7, jx = calm ? 0 : (this.hash(gx, row, 7) - 0.5) * 1.6, jy = calm ? 0 : (this.hash(row, gx, 9) - 0.5) * 1.6;
+          g.fillRect(sx + jx, top + row * 3 + jy, s, s);
+        }
+      }
+      if (!calm) for (let k = 0; k < 3; k++) if (Math.random() < 0.7 && this.sparks.length < 160) {
+        this.sparks.push({ x: Lx + Math.random() * 30, y: top - 10 + Math.random() * (ch + 20), vx: -30 + Math.random() * 70 + this.vel * 0.6, vy: (Math.random() - 0.5) * 50, s: 0.8 + Math.random() * 1.8, c: PAL[Math.floor(Math.random() * 7)], life: 0.3 + Math.random() * 0.8 });
+      }
+    });
+    this.sparks = this.sparks.filter((s) => (s.life -= dt) > 0);
+    this.sparks.forEach((s) => { s.x += s.vx * dt; s.y += s.vy * dt; g.globalAlpha = Math.min(1, s.life * 2.2); g.fillStyle = s.c; g.fillRect(s.x, s.y, s.s, s.s); });
+    g.globalAlpha = 1;
+  }
+  renderVals() {
+    const { lang, cur, gl, cart, aboutIn, featIn, reveal, cIdx, saved, chap, pinStatic, vh, mqOff } = this.state;
+    const pinP = this.state.pinP || 0;
+    const t = T[lang], k = t.tag;
+    const H = this.heroItems(), B = this.beltItems().map((b, i) => ({ ...b, ...t.belt[i] }));
+    const h = { ...H[cur], name: t.hero[cur] };
+    const belt = B.map((b, i) => ({
+      ...b, cardRef: this.cardRefs[i], codeRef: this.codeRefs[i], hide: 'true', rTitle: t.rec.title + ' SW-' + b.id, rStatus: t.rec.status,
+      code: '<' + k.loan + ' id="SW-' + b.id + '">\n  <' + k.item + '>' + b.name + '</' + k.item + '>\n  <' + k.owner + '>' + b.unit + '</' + k.owner + '>\n  <' + k.borrower + '>' + b.to + '</' + k.borrower + '>\n  <' + k.pickup + '>' + b.take + '</' + k.pickup + '>\n  <' + k.ret + '>' + b.back + '</' + k.ret + '>\n  <' + k.cond + '>' + k.condV + '</' + k.cond + '>\n  <' + k.status + '>' + k.statusV + '</' + k.status + '>\n</' + k.loan + '>',
+      meta: '<!-- ' + k.price + ': ~RM' + b.price + ' -->\n<!-- ' + k.cost + ': RM0 -->\n<!-- ' + k.where + b.floor + ' -->'
+    }));
+    const words = (segs) => { const out = []; segs.forEach(([txt, cls, ink]) => txt.split(' ').forEach((w) => out.push({ t: w, cls: cls || '', ink: ink || '#0F1B1E', d: out.length * 80 + 'ms' }))); return out; };
+    const RT = t.story;
+    const total = RT.replace(/ /g, '').length; let idx = 0;
+    const revealWords = RT.split(' ').map((w) => ({ chars: w.split('').map((c) => {
+      const cp = idx++ / total; const a = cp - 0.1, b2 = cp + 0.05;
+      const kk = Math.max(0, Math.min(1, (reveal - a) / (b2 - a)));
+      return { c, o: (0.2 + 0.8 * kk).toFixed(2) };
+    }) }));
+    return {
+      t,
+      langs: [{ code: 'en', label: 'EN', name: 'English' }, { code: 'ms', label: 'BM', name: 'Bahasa Melayu' }].map((x) => ({ ...x, sel: x.code === lang ? 'true' : 'false', bg: x.code === lang ? '#0F1B1E' : 'transparent', ink: x.code === lang ? '#FFFFFF' : '#5A686B', pick: () => this.setLang(x.code) })),
+      stageRef: this.stageRef, glOp: gl ? 1 : 0, imgOp: gl ? 0 : 1,
+      hero: { ...h, alt: h.name + t.model, dot: h.ok ? '#138A8A' : '#FF6B4A', cta: h.ok ? t.borrow : t.queue },
+      borrow: () => this.setState({ cart: cart + 1 }),
+      cart, hasCart: cart > 0, cartLabel: cart > 0 ? t.listAria + ', ' + cart + ' ' + t.listItems : t.listAria,
+      beltRef: this.beltRef, fxRef: this.fxRef, belt,
+      saved: saved.toLocaleString('en-US'), savedName: B[cIdx].name.split(',')[0].toLowerCase(),
+      pDown: (e) => { if (e.button !== undefined && e.button !== 0) return; this.drag = { x: e.clientX, t: performance.now() }; this.vel = 0; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} },
+      pMove: (e) => { const d = this.drag; if (!d) return; const now = performance.now(), dx = e.clientX - d.x; this.off += dx; this.vel = dx / Math.max(8, now - d.t) * 1000 * 0.8 + this.vel * 0.2; d.x = e.clientX; d.t = now; },
+      pUp: () => { this.drag = null; },
+      pEnter: () => { this.hoverT = 1; }, pLeave: () => { this.hoverT = 0; this.drag = null; },
+      onWheel: (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) this.vel += -e.deltaX * 6; },
+      aboutRef: this.aboutRef, aboutCls: aboutIn ? 'pj-in' : '',
+      aboutWords: words(t.about),
+      revealRef: this.revealRef, revealWords,
+      pinRef: this.pinRef,
+      pin: {
+        cls: pinStatic ? 'pj-pin-static' : '', h: pinStatic ? 'auto' : (vh + 2000) + 'px', vh: pinStatic ? 'auto' : vh + 'px', bar: Math.round(pinP * 100) + '%',
+        steps: t.pin.steps.map(([title, body], i) => ({ n: '0' + (i + 1), title, body, on: (pinStatic || i === chap) ? 'pj-on' : '', ink: i === chap ? '#0F1B1E' : '#89969A', line: (!pinStatic && i === chap) ? '#FF6B4A' : '#DBE3E3', num: i === chap ? '#B23A1E' : '#89969A' })),
+        ...Object.fromEntries([0, 1, 2, 3].flatMap((i) => [['o' + i, i === chap ? 1 : 0], ['tf' + i, i === chap ? 'none' : (i < chap ? 'translateY(-24px) scale(.97)' : 'translateY(24px) scale(.97)')], ['hide' + i, i === chap ? 'false' : 'true']]))
+      },
+      mqWords: [...t.mq, ...t.mq], mqCls: mqOff ? 'pj-mq-off' : '', mqPaused: mqOff ? 'true' : 'false',
+      mqBtnLabel: mqOff ? t.mqPlay : t.mqPause, mqIcon: mqOff ? '\u25B6' : '\u275A\u275A',
+      toggleMq: () => this.setState({ mqOff: !mqOff }),
+      featRef: this.featRef, featCls: featIn ? 'pj-in' : '',
+      featWords: words(t.feat),
+      features: [
+        { n: '01', title: t.f1, d: '150ms', img: '../assets/stills/metal_toolbox.webp', href: 'Komuniti.html', items: t.f1i },
+        { n: '02', title: t.f2, d: '300ms', img: '../assets/stills/Drill_01.webp', href: 'Pinjaman.html', items: t.f2i },
+        { n: '03', title: t.f3, d: '450ms', img: '../assets/stills/Lantern_01.webp', href: 'Profil.html', items: t.f3i }
+      ]
+    };
+  }
+}
+</script>
+<script src="runtime.js"></script>
+</body>
+</html>

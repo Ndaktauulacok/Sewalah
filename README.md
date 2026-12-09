@@ -41,6 +41,25 @@ src/3d/
   package.json          npm install && npm run build
 ```
 
+## Website
+
+The design runs as a plain website on GitHub Pages: https://ndaktauulacok.github.io/Sewalah/
+
+```
+index.html              Sends visitors to app/
+app/                    Built pages, one per screen (app/index.html is the landing page)
+web/runtime.js          Small runtime that renders the design files in a normal browser
+web/build.py            Builds app/ from design/
+```
+
+After changing anything in `design/`, rebuild and commit `app/`:
+
+```
+python3 web/build.py
+```
+
+All data is sample data held in the browser; nothing is saved to a server yet.
+
 ## Design system
 
 - Font: Nunito Sans (400, 600, 700, 800)

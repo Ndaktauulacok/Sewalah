@@ -1,0 +1,76 @@
+"""Build the website in app/ from the design files in design/.
+
+Run from the repository root:  python3 web/build.py
+
+Each design/<Name>.dc.html becomes app/<Name>.html (Main becomes app/index.html).
+The screen markup goes into an inert <template>, its logic stays in <script type="text/x-dc">,
+and web/runtime.js renders it. /_blob/<id> addresses are rewritten to the files listed in
+assets/blob-map.json, and links between screens are rewritten to the built file names.
+"""
+import json
+import pathlib
+import re
+import shutil
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DESIGN, OUT = ROOT / 'design', ROOT / 'app'
+BLOBS = json.loads((ROOT / 'assets' / 'blob-map.json').read_text())['blobs']
+
+PHONE_CSS = """<style>
+html body{display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;background:#E3EAE8}
+#dc-root>div{border-radius:36px;box-shadow:0 30px 80px rgba(10,45,50,.25)}
+@media (max-width:480px){html body{display:block;background:#F4F6F3}#dc-root>div{width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0!important;box-shadow:none!important}}
+</style>"""
+
+
+def page_name(name):
+    return 'index.html' if name == 'Main' else name + '.html'
+
+
+def convert(src):
+    text = src.read_text()
+    for blob, path in BLOBS.items():
+        text = text.replace(blob, '../' + path)
+    text = re.sub(r'\b([A-Z][A-Za-z]+)\.dc\.html', lambda m: page_name(m.group(1)), text)
+
+    title = re.search(r'<title>(.*?)</title>', text, re.S).group(1)
+    head = re.search(r'<head>(.*?)</head>', text, re.S).group(1)
+    head_scripts = [s for s in re.findall(r'<script[^>]*></script>', head) if 'support.js' not in s]
+    body = re.search(r'<x-dc>(.*)</x-dc>', text, re.S).group(1)
+    script = re.search(r'(<script type="text/x-dc".*?</script>)', text, re.S).group(1)
+    props = json.loads(re.search(r"data-props='([^']*)'", script).group(1))
+    phone = props.get('$preview', {}).get('width') == 390
+
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<link rel="icon" href="../assets/brand/logo.svg" type="image/svg+xml">
+{chr(10).join(head_scripts)}
+{PHONE_CSS if phone else ''}
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">{body}</template>
+{script}
+<script src="runtime.js"></script>
+</body>
+</html>
+'''
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copy(ROOT / 'web' / 'runtime.js', OUT / 'runtime.js')
+    for src in sorted(DESIGN.glob('*.dc.html')):
+        name = src.name[:-len('.dc.html')]
+        (OUT / page_name(name)).write_text(convert(src))
+        print('built', page_name(name))
+
+
+if __name__ == '__main__':
+    main()

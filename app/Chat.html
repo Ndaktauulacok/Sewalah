@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sewalah — Chat</title>
+<link rel="icon" href="../assets/brand/logo.svg" type="image/svg+xml">
+
+<style>
+html body{display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;background:#E3EAE8}
+#dc-root>div{border-radius:36px;box-shadow:0 30px 80px rgba(10,45,50,.25)}
+@media (max-width:480px){html body{display:block;background:#F4F6F3}#dc-root>div{width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0!important;box-shadow:none!important}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<style>
+body{margin:0;background:#F4F6F3}
+.g{background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85)}
+.btn{height:56px;width:100%;border:0;border-radius:14px;background:#FF6B4A;color:#2A0D06;font:inherit;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform 250ms cubic-bezier(.22,1,.36,1),box-shadow 250ms cubic-bezier(.22,1,.36,1)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,107,74,.28)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn2{height:48px;padding:0 16px;border-radius:14px;border:1.5px solid #C8D3D4;background:rgba(255,255,255,.6);color:#0F1B1E;font:inherit;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn2:hover{border-color:#0D4F57}
+.chip{height:40px;padding:0 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid #DBE3E3;background:rgba(255,255,255,.6);color:#0F1B1E}
+.chip[aria-pressed="true"]{border-color:#FF6B4A;background:rgba(255,107,74,.16);color:#B23A1E}
+.fld{height:52px;border-radius:14px;border:1px solid #DBE3E3;background:#FFFFFF;color:#0F1B1E;padding:0 16px;font-family:'Nunito Sans',sans-serif;font-size:16px;outline:0;box-sizing:border-box;width:100%}
+.fld:focus{border-color:#138A8A;box-shadow:0 0 0 3px rgba(19,138,138,.18)}
+textarea.fld{height:auto;padding:14px 16px;resize:none}
+.lbl{font-size:14px;font-weight:700;color:#323F42}
+.mut{font-size:13px;color:#5A686B;line-height:1.45}
+.row{transition:background-color 250ms cubic-bezier(.22,1,.36,1)}
+.row:hover{background:rgba(255,255,255,.5)}
+.seg{display:grid;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.5);border:1px solid #DBE3E3}
+.seg button{height:40px;border:0;border-radius:10px;background:transparent;color:#5A686B;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#0F1B1E;color:#FFFFFF}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #FF6B4A;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.btn,.row{transition:none}.btn:hover{transform:none}}
+
+</style>
+</helmet>
+<div lang="{{t.code}}" style="position:relative;width:390px;height:844px;overflow:hidden;font-family:'Nunito Sans',system-ui,sans-serif;color:#0F1B1E;background:radial-gradient(260px 260px at 0% 8%,rgba(19,138,138,.30),transparent 70%),radial-gradient(280px 280px at 100% 30%,rgba(255,107,74,.30),transparent 70%),radial-gradient(300px 300px at 10% 72%,rgba(158,216,210,.5),transparent 70%),radial-gradient(260px 260px at 95% 98%,rgba(255,180,160,.38),transparent 70%),#F4F6F3;display:flex;flex-direction:column">
+<div aria-hidden="true" style="position:absolute;right:-60px;top:140px;width:190px;height:190px;border-radius:50%;background:linear-gradient(135deg,#FFB4A0,#F2542F);pointer-events:none"></div>
+<div aria-hidden="true" style="position:absolute;left:-90px;top:430px;width:230px;height:230px;border-radius:50%;background:linear-gradient(135deg,#2BB3A8,#0D4F57);pointer-events:none"></div>
+<div aria-hidden="true" style="position:absolute;right:20px;top:650px;width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#C4ECE8,#5CC4BB);pointer-events:none"></div>
+<div style="position:relative;flex:none;padding:16px 20px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)">
+<a href="Pinjaman.html" aria-label="{{t.back}}" class="g" style="flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0F1B1E;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#138A8A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">NA</span>
+<div style="flex:1;min-width:0"><b style="font-size:16px">Nurul A.</b><div class="mut">{{t.sub}}</div></div><div role="group" aria-label="{{t.langLabel}}" class="g" style="flex:none;height:44px;padding:4px;border-radius:999px;display:flex;gap:2px;box-sizing:border-box"><sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for></div></div>
+<a href="Barang.html" style="position:relative;flex:none;margin:12px 20px 0;display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;text-decoration:none;color:#0F1B1E" class="g"><img src="../assets/photos/drill.webp" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;background:#E2EBEA"><span style="flex:1;font-size:14px"><b>{{t.item}}</b><span class="mut" style="display:block">{{t.booking}}</span></span></a>
+<div ref="{{logRef}}" role="log" aria-live="polite" aria-label="{{t.title}}" style="position:relative;flex:1;min-height:0;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:8px">
+<span class="mut" style="align-self:center;font-size:12px">{{t.today}}</span>
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="4"><div style="align-self:{{m.side}};max-width:78%;padding:10px 14px;border-radius:{{m.radius}};background:{{m.bg}};color:{{m.ink}};font-size:15px;line-height:1.4;box-shadow:0 4px 14px rgba(10,45,50,.06)">{{m.text}}<span style="display:block;margin-top:4px;font-size:11px;opacity:.7;text-align:right">{{m.time}}</span></div></sc-for>
+<sc-if value="{{typing}}" hint-placeholder-val="{{ false }}"><span class="mut" style="font-size:13px">{{t.typing}}</span></sc-if>
+</div>
+<div style="position:relative;flex:none;padding:8px 20px 0;display:flex;gap:8px;overflow:auto;scrollbar-width:none"><sc-for list="{{quick}}" as="q" hint-placeholder-count="3"><button type="button" class="chip" style="flex:none;height:36px;font-size:13px" onClick="{{q.send}}">{{q.label}}</button></sc-for></div>
+<form onSubmit="{{send}}" style="position:relative;flex:none;padding:10px 20px 24px;display:flex;gap:8px"><label for="msg" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{t.ph}}</label><input id="msg" class="fld" type="text" autocomplete="off" placeholder="{{t.ph}}" value="{{s.draft}}" onInput="{{onDraft}}"><button type="submit" aria-label="{{t.sendL}}" style="flex:none;width:52px;height:52px;border:0;border-radius:14px;background:#FF6B4A;color:#2A0D06;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"></path></svg></button></form>
+
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let lang = 'en';
+    try { if (localStorage.getItem('sewalah-lang') === 'ms') lang = 'ms'; } catch (_) {}
+    this.state = Object.assign({ lang }, { draft: '', sent: [], typing: false });
+  }
+  componentDidMount() {
+    this.mounted = true;
+    this.onStore = (e) => { if (e.key === 'sewalah-lang' && this.mounted) this.setState({ lang: e.newValue === 'ms' ? 'ms' : 'en' }); };
+    window.addEventListener('storage', this.onStore);
+  }
+  componentWillUnmount() { this.mounted = false; clearTimeout(this.tm); window.removeEventListener('storage', this.onStore); }
+  setLang(l) { this.setState({ lang: l }); try { localStorage.setItem('sewalah-lang', l); } catch (_) {} }
+  post(text) {
+    text = (text || '').trim(); if (!text) return;
+    const now = new Date(), hm = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+    const first = this.state.sent.length === 0;
+    this.setState({ sent: [...this.state.sent, { who: 'me', text, time: hm }], draft: '', typing: first });
+    if (first) { clearTimeout(this.tm); this.tm = setTimeout(() => { if (this.mounted) this.setState({ typing: false, sent: [...this.state.sent, { who: 'them', reply: true, time: hm }] }); }, 1400); }
+  }
+  componentDidUpdate() { if (this.log) this.log.scrollTop = this.log.scrollHeight; }
+  renderVals() {
+    const s = this.state, lang = s.lang;
+    const T = {
+  en: { title: 'Chat with Nurul A.', sub: 'Owner · usually replies within an hour', item: 'Cordless drill', booking: 'Sat 13 to Mon 15 Dec · paid RM66', today: 'Today', typing: 'Nurul A. is typing…', ph: 'Write a message', sendL: 'Send message',
+    seed: [['them', 'Hi! Thanks for booking the drill. The batteries are fully charged.', '9:02'], ['me', 'Great, thank you. Can I pick it up on Saturday morning?', '9:05'], ['them', 'Sure. I will leave it at the front gate from 9am. Message me when you are here.', '9:06']],
+    quick: ['I am here', 'Running 10 minutes late', 'Can I extend by a day?'], reply: 'Okay, noted. See you soon!' },
+  ms: { title: 'Chat dengan Nurul A.', sub: 'Pemilik · biasanya balas dalam sejam', item: 'Gerudi tanpa wayar', booking: 'Sab 13 hingga Isn 15 Dis · dibayar RM66', today: 'Hari ini', typing: 'Nurul A. sedang menaip…', ph: 'Tulis mesej', sendL: 'Hantar mesej',
+    seed: [['them', 'Hai! Terima kasih tempah gerudi. Bateri dah dicas penuh.', '9:02'], ['me', 'Baik, terima kasih. Boleh saya ambil Sabtu pagi?', '9:05'], ['them', 'Boleh. Saya letak di pagar depan dari pukul 9 pagi. Mesej saya bila sampai.', '9:06']],
+    quick: ['Saya dah sampai', 'Lewat 10 minit', 'Boleh sambung sehari lagi?'], reply: 'Baik, noted. Jumpa nanti!' }
+};
+    const t = Object.assign({ code: lang, langLabel: lang === 'ms' ? 'Bahasa' : 'Language', navLabel: lang === 'ms' ? 'Navigasi aplikasi' : 'App navigation', back: lang === 'ms' ? 'Kembali' : 'Back' }, T[lang]);
+    const nav = [];
+    const langs = [{ code: 'en', label: 'EN', name: 'English' }, { code: 'ms', label: 'BM', name: 'Bahasa Melayu' }].map((x) => ({ ...x, sel: x.code === lang ? 'true' : 'false', bg: x.code === lang ? '#0F1B1E' : 'transparent', ink: x.code === lang ? '#FFFFFF' : '#5A686B', pick: () => this.setLang(x.code) }));
+    const set = (o) => this.setState(o);
+    const val = (k) => (e) => this.setState({ [k]: e.target.value });
+    this.logRef = this.logRef || ((el) => { this.log = el; });
+    const all = [...t.seed.map(([who, text, time]) => ({ who, text, time })), ...s.sent.map((m) => (m.reply ? { ...m, text: t.reply } : m))];
+    return { t, langs, nav, s, logRef: this.logRef, typing: s.typing,
+      msgs: all.map((m) => ({ text: m.text, time: m.time, side: m.who === 'me' ? 'flex-end' : 'flex-start', bg: m.who === 'me' ? '#0D4F57' : 'rgba(255,255,255,.85)', ink: m.who === 'me' ? '#FFFFFF' : '#0F1B1E', radius: m.who === 'me' ? '18px 18px 4px 18px' : '18px 18px 18px 4px' })),
+      quick: t.quick.map((label) => ({ label, send: () => this.post(label) })),
+      onDraft: val('draft'), send: (e) => { e.preventDefault(); this.post(s.draft); } };
+  }
+}
+</script>
+<script src="runtime.js"></script>
+</body>
+</html>
