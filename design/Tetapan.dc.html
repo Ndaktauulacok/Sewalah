@@ -62,6 +62,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <h2 style="margin:8px 0 0;font-size:17px;font-weight:800">{{t.langH}}</h2>
 <div class="seg" role="group" aria-label="{{t.langH}}" style="grid-template-columns:repeat(2,minmax(0,1fr))"><sc-for list="{{langs2}}" as="l" hint-placeholder-count="2"><button type="button" aria-pressed="{{l.sel}}" onClick="{{l.pick}}">{{l.name}}</button></sc-for></div>
 </div>
+<form onSubmit="{{savePw}}" novalidate class="g" style="border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:17px;font-weight:800">{{t.pwH}}</h2>
+<label for="npw" class="lbl">{{t.pwL}}</label><input id="npw" class="fld" type="password" autocomplete="new-password" value="{{s.npw}}" onInput="{{onNpw}}">
+<span class="mut" style="color:{{npwInk}}">{{t.pwHint}}</span>
+<button type="submit" class="btn2" disabled="{{busy}}">{{t.pwSave}}</button>
+</form>
 <div class="g" style="border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px">
 <h2 style="margin:0;font-size:17px;font-weight:800">{{t.blockH}}</h2>
 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"><sc-for list="{{blocked}}" as="b" hint-placeholder-count="1"><li style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#5A686B;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700">{{b.ini}}</span><b style="flex:1;font-size:15px">{{b.name}}</b><button type="button" class="btn2" onClick="{{b.unblock}}">{{t.unblock}}</button></li></sc-for></ul>
@@ -151,6 +157,14 @@ class Component extends DCLogic {
     const ok = await SW.run(() => SW.deleteAccountData().then(() => true));
     if (ok) location.href = 'index.html';
   }
+  async savePw(done) {
+    const pw = this.state.npw || '';
+    if (pw.length < 8) { this.setState({ npwTried: true }); return; }
+    if (!window.SW || !this.state.live) { this.setState({ npw: '', npwTried: false }); return; }
+    this.setState({ busy: true });
+    const ok = await SW.run(() => SW.setPassword(pw).then(() => true), done);
+    if (this.mounted) this.setState({ busy: false, npw: ok ? '' : pw, npwTried: false });
+  }
   async logout() {
     if (!window.SW) return;
     await SW.signOut();
@@ -162,14 +176,14 @@ class Component extends DCLogic {
   en: { title: 'Settings', profileH: 'Your profile', photo: 'Change photo', name: 'Display name', phone: 'Phone number', phonePh: '012 345 6789', phoneHint: 'Only neighbours you rent with can see your number.',
     bankH: 'Bank for withdrawals', bankHint: 'Earnings are sent here. We only keep the bank name and the last 4 digits.', last4: 'Last 4 digits of your account', last4Err: 'Enter exactly 4 digits.', save: 'Save changes', saved: 'Saved',
     notifH: 'Notifications', nRent: 'Rentals', nRentP: 'Requests, pickups, returns, messages', nPay: 'Payments', nPayP: 'Payments, deposits and withdrawals', langH: 'Language',
-    blockH: 'Blocked neighbours', unblock: 'Unblock', noBlocked: 'You have not blocked anyone.', blockedOne: 'Kevin L.',
+    pwH: 'Password', pwL: 'New password', pwHint: 'At least 8 characters. Use it to log in on any device.', pwSave: 'Change password', pwDone: 'Password changed.', blockH: 'Blocked neighbours', unblock: 'Unblock', noBlocked: 'You have not blocked anyone.', blockedOne: 'Kevin L.',
     commH: 'Community', commN: (n) => 'Member of ' + n, leave: 'Leave this community', terms: 'Terms and privacy', logout: 'Log out', wipe: 'Delete my listings and leave',
     wipeHint: 'Removes your listings and memberships, then logs you out. Bookings stay for the records of the other side.',
     confirmLeave: 'Leave this community?', leaveText: 'You can join again later with an invite code.', confirmWipe: 'Delete your listings and leave?', wipeText: 'This cannot be undone.', yes: 'Yes, continue', cancel: 'Cancel' },
   ms: { title: 'Tetapan', profileH: 'Profil anda', photo: 'Tukar gambar', name: 'Nama paparan', phone: 'Nombor telefon', phonePh: '012 345 6789', phoneHint: 'Hanya jiran yang menyewa dengan anda boleh lihat nombor anda.',
     bankH: 'Bank untuk pengeluaran', bankHint: 'Pendapatan dihantar ke sini. Kami hanya simpan nama bank dan 4 digit terakhir.', last4: '4 digit terakhir akaun anda', last4Err: 'Masukkan tepat 4 digit.', save: 'Simpan perubahan', saved: 'Disimpan',
     notifH: 'Notifikasi', nRent: 'Sewaan', nRentP: 'Permintaan, ambil, pulang, mesej', nPay: 'Bayaran', nPayP: 'Bayaran, deposit dan pengeluaran', langH: 'Bahasa',
-    blockH: 'Jiran disekat', unblock: 'Nyahsekat', noBlocked: 'Anda belum menyekat sesiapa.', blockedOne: 'Kevin L.',
+    pwH: 'Kata laluan', pwL: 'Kata laluan baharu', pwHint: 'Sekurang-kurangnya 8 aksara. Guna untuk log masuk di mana-mana peranti.', pwSave: 'Tukar kata laluan', pwDone: 'Kata laluan ditukar.', blockH: 'Jiran disekat', unblock: 'Nyahsekat', noBlocked: 'Anda belum menyekat sesiapa.', blockedOne: 'Kevin L.',
     commH: 'Komuniti', commN: (n) => 'Ahli ' + n, leave: 'Keluar dari komuniti ini', terms: 'Terma dan privasi', logout: 'Log keluar', wipe: 'Padam senarai saya dan keluar',
     wipeHint: 'Membuang senarai dan keahlian anda, kemudian log keluar. Tempahan kekal untuk rekod pihak lain.',
     confirmLeave: 'Keluar dari komuniti ini?', leaveText: 'Anda boleh sertai semula dengan kod jemputan.', confirmWipe: 'Padam senarai anda dan keluar?', wipeText: 'Ini tidak boleh dibatalkan.', yes: 'Ya, teruskan', cancel: 'Batal' }
@@ -191,6 +205,8 @@ class Component extends DCLogic {
       nr: sw('nr', t.nRent), np: sw('np', t.nPay),
       langs2: [{ code: 'en', name: 'English' }, { code: 'ms', name: 'Bahasa Melayu' }].map((l) => ({ ...l, sel: l.code === lang ? 'true' : 'false', pick: () => this.pickLang(l.code) })),
       blocked: s.blockedList.map((b) => ({ ...b, ini: b.name.split(/\s+/).slice(0, 2).map((w) => (w[0] || '').toUpperCase()).join(''), unblock: () => this.unblock(b) })), noBlocked: s.blockedList.length === 0,
+      onNpw: (e) => set({ npw: e.target.value }), npwInk: s.npwTried && (s.npw || '').length < 8 ? '#B23A1E' : '#5A686B',
+      savePw: (e) => { e.preventDefault(); this.savePw(t.pwDone); },
       commLine: s.comm ? t.commN(s.comm) : '', leave: () => this.leave(), logout: () => this.logout(), wipe: () => this.wipe() };
   }
 }

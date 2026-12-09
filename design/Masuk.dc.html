@@ -41,9 +41,41 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div aria-hidden="true" style="position:absolute;right:20px;top:650px;width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#C4ECE8,#5CC4BB);pointer-events:none"></div>
 <div style="position:relative;flex:1;min-height:0;overflow:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;align-items:center;justify-content:space-between"><span style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.035em"><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M1 11L9 3L17 11V22a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1Z" fill="#0D4F57"></path><path d="M11 11L19 3L27 11V22a1 1 0 0 1-1 1H12a1 1 0 0 1-1-1Z" fill="#FF6B4A"></path><path d="M11 11L14 8L17 11V23H11Z" fill="#0F1B1E"></path></svg>sewalah</span><div role="group" aria-label="{{t.langLabel}}" class="g" style="flex:none;height:44px;padding:4px;border-radius:999px;display:flex;gap:2px;box-sizing:border-box"><sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for></div></div>
-<div style="margin-top:28px"><h1 style="margin:0;font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.02em">{{t.h1}}</h1><p class="mut" style="margin:10px 0 0;font-size:15px">{{t.p}}</p></div>
-<sc-if value="{{step0}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:28px"><h1 style="margin:0;font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.02em">{{t.h1}}</h1><p class="mut" style="margin:10px 0 0;font-size:15px">{{intro}}</p></div>
+<div class="seg" role="group" aria-label="{{t.modeL}}" style="grid-template-columns:repeat(2,minmax(0,1fr))"><sc-for list="{{modes}}" as="md" hint-placeholder-count="2"><button type="button" aria-pressed="{{md.sel}}" onClick="{{md.pick}}">{{md.label}}</button></sc-for></div>
+<sc-if value="{{modeIn}}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{logIn}}" novalidate class="g" style="border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<label for="em1" class="lbl">{{t.phone}}</label>
+<input id="em1" class="fld" type="email" inputmode="email" autocomplete="email" placeholder="{{t.emailPh}}" value="{{s.phone}}" onInput="{{onPhone}}" aria-invalid="{{phoneBad}}">
+<sc-if value="{{showPhoneErr}}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#B23A1E">{{t.phoneErr}}</span></sc-if>
+<label for="pw1" class="lbl">{{t.pw}}</label>
+<input id="pw1" class="fld" type="password" autocomplete="current-password" value="{{s.pw}}" onInput="{{onPw}}">
+<sc-if value="{{showPwErr}}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#B23A1E">{{t.pwErr}}</span></sc-if>
+<button type="submit" class="btn" disabled="{{s.busy}}">{{t.logIn}}</button>
+<button type="button" onClick="{{toLink}}" style="height:44px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:#0D4F57;cursor:pointer">{{t.forgot}}</button>
+</form>
+</sc-if>
+<sc-if value="{{modeUp}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{signUp}}" novalidate class="g" style="border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<label for="nm" class="lbl">{{t.name}}</label>
+<input id="nm" class="fld" type="text" autocomplete="name" placeholder="{{t.namePh}}" value="{{s.name}}" onInput="{{onName}}">
+<sc-if value="{{showNameErr}}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#B23A1E">{{t.nameErr}}</span></sc-if>
+<label for="em2" class="lbl">{{t.phone}}</label>
+<input id="em2" class="fld" type="email" inputmode="email" autocomplete="email" placeholder="{{t.emailPh}}" value="{{s.phone}}" onInput="{{onPhone}}" aria-invalid="{{phoneBad}}">
+<sc-if value="{{showPhoneErr}}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#B23A1E">{{t.phoneErr}}</span></sc-if>
+<label for="pw2" class="lbl">{{t.pwNew}}</label>
+<input id="pw2" class="fld" type="password" autocomplete="new-password" value="{{s.pw}}" onInput="{{onPw}}">
+<span class="mut" style="color:{{pwInk}}">{{t.pwHint}}</span>
+<button type="submit" class="btn" disabled="{{s.busy}}">{{t.create}}</button>
+<p class="mut" style="margin:0">{{t.legal}} <a href="Terma.dc.html" style="color:#0D4F57;font-weight:700">{{t.terms}}</a></p>
+</form>
+</sc-if>
+<sc-if value="{{modeCheck}}" hint-placeholder-val="{{ false }}">
+<div class="g" style="border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px"><b style="font-size:18px">{{t.checkH}}</b><p class="mut" style="margin:0;font-size:15px">{{checkP}}</p><button type="button" class="btn2" onClick="{{toIn}}">{{t.logIn}}</button></div>
+</sc-if>
+<sc-if value="{{modeLink}}" hint-placeholder-val="{{ true }}">
 <form onSubmit="{{sendCode}}" novalidate class="g" style="border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<b style="font-size:16px">{{t.linkH}}</b>
 <label for="ph" class="lbl">{{t.phone}}</label>
 <input id="ph" class="fld" type="email" inputmode="email" autocomplete="email" placeholder="{{t.emailPh}}" value="{{s.phone}}" onInput="{{onPhone}}" aria-invalid="{{phoneBad}}" aria-describedby="ph-e">
 <sc-if value="{{showPhoneErr}}" hint-placeholder-val="{{ false }}"><span id="ph-e" style="font-size:13px;color:#B23A1E">{{t.phoneErr}}</span></sc-if>
@@ -75,7 +107,7 @@ class Component extends DCLogic {
     super(props);
     let lang = 'en';
     try { if (localStorage.getItem('sewalah-lang') === 'ms') lang = 'ms'; } catch (_) {}
-    this.state = Object.assign({ lang }, { step: 0, phone: '', otp: '', tried: false, tried2: false, busy: false });
+    this.state = Object.assign({ lang }, { step: 0, mode: 'in', name: '', pw: '', phone: '', otp: '', tried: false, tried2: false, busy: false });
   }
   componentDidMount() {
     this.mounted = true;
@@ -100,6 +132,20 @@ class Component extends DCLogic {
     const ok = await SW.run(() => SW.sendLink(email).then(() => true));
     this.setState({ busy: false, step: ok ? 1 : 0, tried: false });
   }
+  async logIn(email, pw) {
+    this.setState({ busy: true });
+    const m = await SW.run(() => SW.signIn(email, pw));
+    if (this.mounted) this.setState({ busy: false });
+    if (m && m.user) this.go(m);
+  }
+  async signUp(name, email, pw) {
+    this.setState({ busy: true });
+    const r = await SW.run(() => SW.signUp(name, email, pw));
+    if (!this.mounted) return;
+    this.setState({ busy: false });
+    if (!r) return;
+    if (r.session) this.go(await SW.me(true)); else this.setState({ mode: 'check', pw: '' });
+  }
   async verify(email, code) {
     this.setState({ busy: true });
     const m = await SW.run(() => SW.verifyCode(email, code));
@@ -109,10 +155,10 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, lang = s.lang;
     const T = {
-  en: { h1: 'Rent from next door.', p: 'Log in with your email. We email you a sign-in link.', phone: 'Email', emailPh: 'you@example.com', phoneErr: 'Enter a valid email address.', send: 'Send login link', legal: 'By continuing you agree to the', terms: 'Terms and privacy policy',
+  en: { h1: 'Rent from next door.', p: 'Log in, or create a free account. One account works on your phone and your laptop.', pLink: 'We email you a sign-in link.', modeL: 'Log in or sign up', modes: ['Log in', 'Sign up'], pw: 'Password', pwNew: 'Choose a password', pwErr: 'Enter your password.', pwHint: 'At least 8 characters.', logIn: 'Log in', forgot: 'Forgot password? Email me a sign-in link', name: 'Your name', namePh: 'e.g. Aina Rahman', nameErr: 'Enter your name.', create: 'Create account', checkH: 'Check your email', checkN: (e) => 'We sent a link to ' + e + '. Tap it to confirm your account, then log in here. Not arriving? Check spam.', linkH: 'Sign in with an email link', backIn: 'Back to log in with password', phone: 'Email', emailPh: 'you@example.com', phoneErr: 'Enter a valid email address.', send: 'Send login link', legal: 'By continuing you agree to the', terms: 'Terms and privacy policy',
     otpL: 'Enter the 6-digit code', sent: (n) => 'Sent to ' + n + '. Open the email on this device and tap Sign in. If the email shows a code, type it here instead. Not arriving? Check spam, then try again in a minute.', otpErr: 'The code has 6 digits.', verify: 'Verify and continue', change: 'Use another email',
     doneH: 'You are in', doneP: 'Next, join your community with an invite code, or create one for your neighbourhood.', join: 'Join or create a community', browse: 'Browse items first' },
-  ms: { h1: 'Sewa dari sebelah.', p: 'Log masuk dengan e-mel. Kami e-mel pautan log masuk.', phone: 'E-mel', emailPh: 'anda@contoh.com', phoneErr: 'Masukkan alamat e-mel yang sah.', send: 'Hantar pautan log masuk', legal: 'Dengan meneruskan, anda bersetuju dengan', terms: 'Terma dan polisi privasi',
+  ms: { h1: 'Sewa dari sebelah.', p: 'Log masuk, atau daftar akaun percuma. Satu akaun untuk telefon dan laptop anda.', pLink: 'Kami e-mel pautan log masuk.', modeL: 'Log masuk atau daftar', modes: ['Log masuk', 'Daftar'], pw: 'Kata laluan', pwNew: 'Pilih kata laluan', pwErr: 'Masukkan kata laluan.', pwHint: 'Sekurang-kurangnya 8 aksara.', logIn: 'Log masuk', forgot: 'Lupa kata laluan? E-mel saya pautan log masuk', name: 'Nama anda', namePh: 'cth. Aina Rahman', nameErr: 'Masukkan nama anda.', create: 'Daftar akaun', checkH: 'Semak e-mel anda', checkN: (e) => 'Kami hantar pautan ke ' + e + '. Tekan pautan untuk sahkan akaun, kemudian log masuk di sini. Tak sampai? Semak spam.', linkH: 'Log masuk dengan pautan e-mel', backIn: 'Kembali ke log masuk dengan kata laluan', phone: 'E-mel', emailPh: 'anda@contoh.com', phoneErr: 'Masukkan alamat e-mel yang sah.', send: 'Hantar pautan log masuk', legal: 'Dengan meneruskan, anda bersetuju dengan', terms: 'Terma dan polisi privasi',
     otpL: 'Masukkan kod 6 digit', sent: (n) => 'Dihantar ke ' + n + '. Buka e-mel di peranti ini dan tekan Sign in. Kalau e-mel ada kod, taip kod di sini. Tak sampai? Semak spam, kemudian cuba lagi selepas seminit.', otpErr: 'Kod ada 6 digit.', verify: 'Sahkan dan teruskan', change: 'Guna e-mel lain',
     doneH: 'Anda dah masuk', doneP: 'Seterusnya, sertai komuniti anda dengan kod jemputan, atau cipta komuniti untuk kejiranan anda.', join: 'Sertai atau cipta komuniti', browse: 'Lihat barang dulu' }
 };
@@ -125,6 +171,14 @@ class Component extends DCLogic {
     const otpDigits = s.otp.replace(/\D/g, '');
     return { t, langs, nav, s,
       step0: s.step === 0, step1: s.step === 1, step2: s.step === 2,
+      modeIn: s.step === 0 && s.mode === 'in', modeUp: s.step === 0 && s.mode === 'up', modeLink: s.step === 0 && s.mode === 'link', modeCheck: s.step === 0 && s.mode === 'check',
+      intro: s.mode === 'link' ? t.pLink : t.p, checkP: t.checkN(digits),
+      modes: t.modes.map((label, i) => { const k = i ? 'up' : 'in'; const on = s.mode === k || (k === 'in' && (s.mode === 'link' || s.mode === 'check')); return { label, sel: on ? 'true' : 'false', pick: () => set({ mode: k, step: 0, tried: false }) }; }),
+      onPw: val('pw'), onName: val('name'), showPwErr: s.tried && s.mode === 'in' && !s.pw, showNameErr: s.tried && s.mode === 'up' && !s.name.trim(),
+      pwInk: s.tried && s.mode === 'up' && s.pw.length < 8 ? '#B23A1E' : '#5A686B',
+      toLink: () => set({ mode: 'link', tried: false }), toIn: () => set({ mode: 'in', step: 0, tried: false }),
+      logIn: (e) => { e.preventDefault(); if (!okPhone || !s.pw) { set({ tried: true }); return; } if (window.SW) this.logIn(digits, s.pw); else set({ step: 2 }); },
+      signUp: (e) => { e.preventDefault(); if (!okPhone || !s.name.trim() || s.pw.length < 8) { set({ tried: true }); return; } if (window.SW) this.signUp(s.name, digits, s.pw); else set({ mode: 'check', tried: false }); },
       onPhone: val('phone'), onOtp: (e) => set({ otp: e.target.value.replace(/\D/g, '').slice(0, 6) }),
       phoneBad: s.tried && !okPhone ? 'true' : 'false', showPhoneErr: s.tried && !okPhone, showOtpErr: s.tried2 && otpDigits.length !== 6,
       sentTo: t.sent(digits),

@@ -83,6 +83,24 @@
       const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: redirect, shouldCreateUser: true } });
       fail(error);
     },
+    async signUp(name, email, password) {
+      const redirect = new URL('Masuk.html', location.href).href;
+      const { data, error } = await sb.auth.signUp({ email: email.trim(), password, options: { data: { name: name.trim() }, emailRedirectTo: redirect } });
+      fail(error); meCache = null;
+      if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new Error('This email already has an account. Log in instead.');
+      return { session: !!data.session };
+    },
+    async signIn(email, password) {
+      const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password });
+      if (error && /confirm/i.test(error.message)) throw new Error('Confirm your email first: open the email we sent and tap the link.');
+      if (error && /invalid/i.test(error.message)) throw new Error('Wrong email or password.');
+      fail(error); meCache = null; return me(true);
+    },
+    async resetPassword(email) {
+      const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: new URL('Tetapan.html', location.href).href });
+      fail(error);
+    },
+    async setPassword(password) { const { error } = await sb.auth.updateUser({ password }); fail(error); },
     async verifyCode(email, code) {
       const { error } = await sb.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'email' });
       fail(error); meCache = null; return me(true);

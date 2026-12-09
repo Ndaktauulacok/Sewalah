@@ -76,10 +76,13 @@ Accounts, communities, items, photos, bookings, chat, reviews, notifications, sa
 
 ### Sign-in setup (one time, in the Supabase dashboard)
 
-1. Authentication > URL Configuration: set Site URL to `https://ndaktauulacok.github.io/Sewalah/app/` and add `https://ndaktauulacok.github.io/Sewalah/app/**` to Redirect URLs.
-2. Authentication > Emails > Magic Link: add `{{ .Token }}` to the template, so the email carries the 6-digit code as well as the link.
+People sign up with name, email and password, and log in with the same email and password on any device. A forgotten password can be replaced from Settings after signing in with an email link.
 
-Sign-in is by email (link or 6-digit code). Sign-in by SMS needs an SMS provider such as Twilio, set under Authentication > Sign In / Providers > Phone.
+1. Authentication > URL Configuration: set Site URL to `https://ndaktauulacok.github.io/Sewalah/app/` and add `https://ndaktauulacok.github.io/Sewalah/app/**` to Redirect URLs.
+2. Authentication > Sign In / Providers > Email: turn off "Confirm email" until custom SMTP is set up. Supabase's built-in email service only delivers to the project team's own addresses, so other people could not confirm their account.
+3. Later, for real users: set up custom SMTP (Authentication > Emails > SMTP Settings, for example with Resend), then turn "Confirm email" back on.
+
+Sign-in by SMS needs an SMS provider such as Twilio, set under Authentication > Sign In / Providers > Phone.
 
 ### Payments
 
