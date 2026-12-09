@@ -84,11 +84,11 @@
       fail(error);
     },
     async signUp(name, email, password) {
-      const redirect = new URL('Masuk.html', location.href).href;
-      const { data, error } = await sb.auth.signUp({ email: email.trim(), password, options: { data: { name: name.trim() }, emailRedirectTo: redirect } });
+      // Creates a ready-to-use account (no confirmation email; see migration 0007), then logs in.
+      fail((await sb.rpc('sign_up', { p_name: name, p_email: email, p_password: password })).error);
+      const { error } = await sb.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
       fail(error); meCache = null;
-      if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new Error('This email already has an account. Log in instead.');
-      return { session: !!data.session };
+      return { session: true };
     },
     async signIn(email, password) {
       const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password });

@@ -74,13 +74,13 @@ Accounts, communities, items, photos, bookings, chat, reviews, notifications, sa
 - Photos go to the `item-photos` storage bucket, in a folder named after the user.
 - Chat and notifications update live (Supabase Realtime).
 
-### Sign-in setup (one time, in the Supabase dashboard)
+### Sign-in
 
-People sign up with name, email and password, and log in with the same email and password on any device. A forgotten password can be replaced from Settings after signing in with an email link.
+People sign up with name, email and password, and log in with the same email and password on any device, so a phone and a laptop see the same data.
 
-1. Authentication > URL Configuration: set Site URL to `https://ndaktauulacok.github.io/Sewalah/app/` and add `https://ndaktauulacok.github.io/Sewalah/app/**` to Redirect URLs.
-2. Authentication > Sign In / Providers > Email: turn off "Confirm email" until custom SMTP is set up. Supabase's built-in email service only delivers to the project team's own addresses, so other people could not confirm their account.
-3. Later, for real users: set up custom SMTP (Authentication > Emails > SMTP Settings, for example with Resend), then turn "Confirm email" back on.
+Sign up goes through the `sign_up` database function (migration 0007), which creates a ready-to-use account without a confirmation email. Supabase's built-in mail service only delivers to the project team, so confirmation emails could not reach other people. Once custom SMTP is set up (Authentication > Emails > SMTP Settings, for example with Resend), switch `SW.signUp` in `web/data.js` back to `supabase.auth.signUp`, keep "Confirm email" on, and drop the function.
+
+For the email link (forgotten password) to open the site, set in Authentication > URL Configuration: Site URL `https://ndaktauulacok.github.io/Sewalah/app/` and Redirect URL `https://ndaktauulacok.github.io/Sewalah/app/**`.
 
 Sign-in by SMS needs an SMS provider such as Twilio, set under Authentication > Sign In / Providers > Phone.
 
