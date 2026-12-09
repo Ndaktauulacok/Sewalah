@@ -15,6 +15,7 @@
   const quiet = (e) => { const vt = e.viewTransition; if (vt) for (const k of ['ready', 'finished', 'updateCallbackDone']) if (vt[k]) vt[k].catch(() => {}); };
   window.addEventListener('pagereveal', quiet);
   window.addEventListener('pageswap', quiet);
+  window.addEventListener('unhandledrejection', (e) => { const r = e.reason; if (r && /Transition was (aborted|skipped)/.test(r.message || '')) e.preventDefault(); });
   const html = document.documentElement;
   const EASE = 'cubic-bezier(.22,1,.36,1)';
 
@@ -34,6 +35,8 @@ html.sw-leave #dc-root{opacity:0;transform:translateY(-10px) scale(.985);transit
 html.sw-phone #dc-root>div>[aria-hidden]:not(svg){transform:translate3d(0,calc(var(--sy,0px) * -0.18),0) scale(var(--bs,1));will-change:transform}
 
 [style*="overflow:auto"]>*{flex-shrink:0}
+#dc-root>div>[aria-hidden="true"]{pointer-events:none}
+#dc-root>div>nav{z-index:3}
 .btn,.btn2,.chip,.pj-btn,.seg button,.sw-sheet button{position:relative;overflow:hidden;transition:transform 180ms ${EASE},box-shadow 250ms ${EASE},background-color 250ms ${EASE},border-color 250ms ${EASE},color 250ms ${EASE}}
 #dc-root button:not(:disabled):active,#dc-root a.btn:active,#dc-root a.btn2:active,.sw-sheet button:active{transform:scale(.965)!important}
 .sw-ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.22;transform:scale(0);animation:sw-ripple 560ms ${EASE} forwards}
@@ -74,6 +77,17 @@ html.sw-phone .sw-install{bottom:calc(96px + env(safe-area-inset-bottom))}
   style.textContent = css;
   document.head.appendChild(style);
   if (!hasVT && !reduce) html.classList.add('sw-novt');
+
+  // ---------- back buttons: return to the page you came from; the link's own address is the fallback ----------
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[data-back]');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    let ref = null;
+    try { ref = document.referrer ? new URL(document.referrer) : null; } catch (_) {}
+    if (!ref || ref.origin !== location.origin || ref.pathname === location.pathname || /\/(Masuk|Sertai)\.html$/.test(ref.pathname) || history.length < 2) return;
+    e.preventDefault();
+    if (!hasVT && !reduce) { html.classList.add('sw-leave'); setTimeout(() => history.back(), 170); } else history.back();
+  }, true);
 
   // ---------- page transitions without View Transitions: fade out, then go ----------
   if (!hasVT && !reduce) {

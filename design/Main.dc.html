@@ -85,7 +85,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 <a href="#kisah" class="pj-nl" style="color:rgba(15,27,30,.72);text-decoration:none;padding:12px 0">{{t.nStory}}</a>
 <a href="#ciri" class="pj-nl" style="color:rgba(15,27,30,.72);text-decoration:none;padding:12px 0">{{t.nFeatures}}</a>
 <a href="Profil.dc.html" class="pj-nl" style="color:rgba(15,27,30,.72);text-decoration:none;padding:12px 0">{{t.nProfile}}</a>
-<a href="Masuk.dc.html" class="pj-nl" style="color:rgba(15,27,30,.72);text-decoration:none;padding:12px 0">{{t.nLogin}}</a>
+<sc-if value="{{showLogin}}" hint-placeholder-val="{{ true }}"><a href="Masuk.dc.html" class="pj-nl" style="color:rgba(15,27,30,.72);text-decoration:none;padding:12px 0">{{t.nLogin}}</a></sc-if>
 </nav>
 
 <div style="position:absolute;right:clamp(20px,2.6vw,40px);top:18px;display:flex;align-items:center;gap:8px">
@@ -353,7 +353,7 @@ class Component extends DCLogic {
     super(props);
     let lang = 'en';
     try { if (localStorage.getItem(LANG_KEY) === 'ms') lang = 'ms'; } catch (_) {}
-    this.state = { lang, cur: 0, gl: false, cart: 0, aboutIn: false, featIn: false, reveal: 0, cIdx: 0, saved: 0, chap: 0, pinStatic: true, vh: 900, mqOff: false };
+    this.state = { lang, cur: 0, gl: false, cart: 0, aboutIn: false, featIn: false, reveal: 0, cIdx: 0, saved: 0, chap: 0, pinStatic: true, vh: 900, mqOff: false, signedIn: false };
     this.stageRef = (el) => { this.cv = el; if (el) this.boot(); };
     this.beltRef = (el) => { this.belt = el; };
     this.fxRef = (el) => { this.fx = el; };
@@ -388,6 +388,7 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     this.mounted = true; this.boot(); this.arm();
+    if (window.SW) SW.me().then((m) => { if (this.mounted && m && m.user) this.setState({ signedIn: true }); }).catch(() => {});
     this.onStore = (e) => { if (e.key === LANG_KEY && this.mounted) this.setState({ lang: e.newValue === 'ms' ? 'ms' : 'en' }); };
     window.addEventListener('storage', this.onStore);
     const io = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver((es) => {
@@ -570,7 +571,7 @@ class Component extends DCLogic {
       stageRef: this.stageRef, glOp: gl ? 1 : 0, imgOp: gl ? 0 : 1,
       hero: { ...h, alt: h.name + t.model, dot: h.ok ? '#138A8A' : '#FF6B4A', cta: h.ok ? t.borrow : t.queue },
       borrow: () => this.setState({ cart: cart + 1 }),
-      cart, hasCart: cart > 0, cartLabel: cart > 0 ? t.listAria + ', ' + cart + ' ' + t.listItems : t.listAria,
+      showLogin: !this.state.signedIn, cart, hasCart: cart > 0, cartLabel: cart > 0 ? t.listAria + ', ' + cart + ' ' + t.listItems : t.listAria,
       beltRef: this.beltRef, fxRef: this.fxRef, belt,
       saved: saved.toLocaleString('en-US'), savedName: B[cIdx].name.split(',')[0].toLowerCase(),
       pDown: (e) => { if (e.button !== undefined && e.button !== 0) return; this.drag = { x: e.clientX, t: performance.now() }; this.vel = 0; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} },

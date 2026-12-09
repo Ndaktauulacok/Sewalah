@@ -26,7 +26,7 @@ html body{margin:0;background:#F4F6F3}
 @media (min-width:600px){
   #dc-root>div>[style*="overflow:auto"]{padding-left:max(24px,calc(50% - 400px))!important;padding-right:max(24px,calc(50% - 400px))!important}
   #dc-root>div>:not([aria-hidden]):not(nav):not([style*="overflow:auto"]){width:auto!important;max-width:800px;margin-left:max(24px,calc(50% - 400px))!important;margin-right:max(24px,calc(50% - 400px))!important;box-sizing:border-box}
-  #dc-root>div>nav{order:-1;height:64px!important;padding:0 max(24px,calc(50% - 400px))!important;border-top:0!important;border-bottom:1px solid rgba(255,255,255,.8)}
+  #dc-root>div>nav{position:relative!important;z-index:3;order:-1;height:64px!important;padding:0 max(24px,calc(50% - 400px))!important;border-top:0!important;border-bottom:1px solid rgba(255,255,255,.8)}
   #dc-root>div>nav a{flex-direction:row!important;gap:8px!important;font-size:14px!important}
   #dc-root>div{--bs:1.6}
   #dc-root ul[style*="repeat(2,minmax(0,1fr))"]{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))!important}

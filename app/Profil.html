@@ -19,7 +19,7 @@ html body{margin:0;background:#F4F6F3}
 @media (min-width:600px){
   #dc-root>div>[style*="overflow:auto"]{padding-left:max(24px,calc(50% - 400px))!important;padding-right:max(24px,calc(50% - 400px))!important}
   #dc-root>div>:not([aria-hidden]):not(nav):not([style*="overflow:auto"]){width:auto!important;max-width:800px;margin-left:max(24px,calc(50% - 400px))!important;margin-right:max(24px,calc(50% - 400px))!important;box-sizing:border-box}
-  #dc-root>div>nav{order:-1;height:64px!important;padding:0 max(24px,calc(50% - 400px))!important;border-top:0!important;border-bottom:1px solid rgba(255,255,255,.8)}
+  #dc-root>div>nav{position:relative!important;z-index:3;order:-1;height:64px!important;padding:0 max(24px,calc(50% - 400px))!important;border-top:0!important;border-bottom:1px solid rgba(255,255,255,.8)}
   #dc-root>div>nav a{flex-direction:row!important;gap:8px!important;font-size:14px!important}
   #dc-root>div{--bs:1.6}
   #dc-root ul[style*="repeat(2,minmax(0,1fr))"]{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))!important}
@@ -45,7 +45,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 <div aria-hidden="true" style="position:absolute;left:-90px;top:470px;width:230px;height:230px;border-radius:50%;background:linear-gradient(135deg,#2BB3A8,#0D4F57);opacity:1;pointer-events:none"></div>
 <div aria-hidden="true" style="position:absolute;right:30px;top:620px;width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#C4ECE8,#5CC4BB);opacity:1;pointer-events:none"></div>
 <div style="position:relative;flex:1;min-height:0;overflow:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;justify-content:flex-end">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<a href="Komuniti.html" data-back="1" aria-label="{{t.backL}}" class="pj-btn" style="flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1.5px solid rgba(255,255,255,.8);box-shadow:0 8px 24px rgba(10,45,50,.12);display:flex;align-items:center;justify-content:center;color:#0F1B1E;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
 <div role="group" aria-label="{{t.langLabel}}" style="height:44px;padding:4px;border-radius:999px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);display:flex;gap:2px;box-sizing:border-box">
 <sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for>
 </div>
@@ -113,9 +114,9 @@ class Component extends DCLogic {
   renderVals() {
     const { lang, notif } = this.state;
     const T = {
-      en: { code: 'en', langLabel: 'Language', navLabel: 'App navigation', verified: 'Address verified', trust: 'Trust score', trusted: 'Trusted neighbour', scoreAria: 'Score 96 out of 100',
+      en: { code: 'en', backL: 'Back', langLabel: 'Language', navLabel: 'App navigation', verified: 'Address verified', trust: 'Trust score', trusted: 'Trusted neighbour', scoreAria: 'Score 96 out of 100',
         borrowed: 'rented', lent: 'rented out', late: 'late', reminders: 'Return date reminders', rows: ['Earnings and my items', 'Saved items', 'Rental history', 'Messages', 'Notifications', 'Community: Taman Melati', 'Community admin', 'My public profile', 'Settings', 'Terms and privacy'], logout: 'Log out', nav: ['Home', 'Items', 'Add', 'Rentals', 'Profile'] },
-      ms: { code: 'ms', langLabel: 'Bahasa', navLabel: 'Navigasi aplikasi', verified: 'Alamat disahkan', trust: 'Skor kepercayaan', trusted: 'Jiran dipercayai', scoreAria: 'Skor 96 daripada 100',
+      ms: { code: 'ms', backL: 'Kembali', langLabel: 'Bahasa', navLabel: 'Navigasi aplikasi', verified: 'Alamat disahkan', trust: 'Skor kepercayaan', trusted: 'Jiran dipercayai', scoreAria: 'Skor 96 daripada 100',
         borrowed: 'disewa', lent: 'disewakan', late: 'lewat', reminders: 'Peringatan tarikh pulang', rows: ['Pendapatan dan barang saya', 'Barang disimpan', 'Sejarah sewaan', 'Mesej', 'Notifikasi', 'Komuniti: Taman Melati', 'Admin komuniti', 'Profil awam saya', 'Tetapan', 'Terma dan privasi'], logout: 'Log keluar', nav: ['Laman', 'Barang', 'Tambah', 'Sewaan', 'Profil'] }
     };
     const t = T[lang], me = this.state.me, st = this.state.stats;
