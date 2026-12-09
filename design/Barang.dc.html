@@ -32,10 +32,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 <sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:36px;height:34px;padding:0 6px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for>
 </div>
 <button type="button" onClick="{{toggleSave}}" aria-pressed="{{saved}}" aria-label="{{t.save}}" style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;color:{{saveInk}};cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{saveFill}}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></button>
+<button type="button" onClick="{{reportMenu}}" aria-label="{{t.moreL}}" style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;color:{{saveInk}};cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
 </div>
 
 <div style="position:relative;margin:12px 20px 0;height:340px;border-radius:22px;overflow:hidden;background:#E2EBEA">
-<img src="/_blob/b759b70ab09e24c1e259b6a9fcd50283" alt="{{t.photoAlt}}" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%">
+<img src="{{photo}}" alt="{{t.photoAlt}}" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%">
 <span style="position:absolute;right:12px;bottom:12px;height:28px;padding:0 10px;border-radius:999px;background:rgba(15,27,30,.62);color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg>{{t.photoCount}}</span>
 </div>
 
@@ -50,16 +51,16 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 <div style="border-radius:14px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);padding:12px"><div style="font-size:12px;color:#5A686B">{{t.cond}}</div><div style="font-size:16px;font-weight:700">{{t.condV}}</div></div>
 <div style="border-radius:14px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);padding:12px"><div style="font-size:12px;color:#5A686B">{{t.pickup}}</div><div style="font-size:16px;font-weight:700">{{t.pickupV}}</div></div>
 </div>
-<a href="Chat.dc.html" style="display:flex;align-items:center;gap:12px;border-radius:16px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);padding:12px;color:#0F1B1E;text-decoration:none">
-<span aria-hidden="true" style="width:44px;height:44px;border-radius:50%;background:#138A8A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700">NA</span>
-<span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:700">Nurul A. · 350 m</span><span style="display:block;font-size:13px;color:#5A686B">{{t.trust}}</span></span>
+<a href="{{chatHref}}" style="display:flex;align-items:center;gap:12px;border-radius:16px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);padding:12px;color:#0F1B1E;text-decoration:none">
+<span aria-hidden="true" style="width:44px;height:44px;border-radius:50%;background:#138A8A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700">{{ownerIni}}</span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:700">{{ownerName}}</span><span style="display:block;font-size:13px;color:#5A686B">{{t.trust}}</span></span>
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
 </a>
 </div>
 
 <div style="position:absolute;left:0;right:0;bottom:0;padding:16px 20px 28px;background:linear-gradient(180deg,rgba(244,246,243,0),#F4F6F3 30%)">
 <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
-<a href="Bayar.dc.html" role="status" style="height:56px;border-radius:14px;background:#E2F5F3;color:#0D4F57;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>{{t.sent}}</a>
+<a href="{{sentHref}}" role="status" style="height:56px;border-radius:14px;background:#E2F5F3;color:#0D4F57;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>{{t.sent}}</a>
 </sc-if>
 <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
 <button type="button" onClick="{{openSheet}}" class="pj-btn pj-amber" style="width:100%;height:56px;border:0;border-radius:14px;background:#FF6B4A;color:#2A0D06;font:inherit;font-size:16px;font-weight:700;cursor:pointer">{{t.request}}</button>
@@ -116,15 +117,47 @@ class Component extends DCLogic {
     super(props);
     let lang = 'en';
     try { if (localStorage.getItem('sewalah-lang') === 'ms') lang = 'ms'; } catch (_) {}
-    this.state = { lang, saved: false, sheet: false, sent: false, date: 0, days: 2, pay: 0 };
+    this.state = { lang, saved: false, sheet: false, sent: false, date: 0, days: 2, pay: 0, item: null };
   }
   componentDidMount() {
     this.mounted = true;
     this.onStore = (e) => { if (e.key === 'sewalah-lang' && this.mounted) this.setState({ lang: e.newValue === 'ms' ? 'ms' : 'en' }); };
     window.addEventListener('storage', this.onStore);
+    if (window.SW) this.load();
   }
   componentWillUnmount() { this.mounted = false; window.removeEventListener('storage', this.onStore); }
   setLang(l) { this.setState({ lang: l }); try { localStorage.setItem('sewalah-lang', l); } catch (_) {} }
+  async load() {
+    const id = SW.param('id'); if (!id) { location.replace('Komuniti.html'); return; }
+    const m = await SW.guard(); if (!m) return;
+    const item = await SW.run(() => SW.item(id));
+    if (item && this.mounted) this.setState({ item, saved: item.fav, days: Math.min(2, item.maxDays) });
+  }
+  async send(d, days, pay) {
+    const it = this.state.item;
+    if (!it) { this.setState({ sent: true, sheet: false }); return; }
+    if (!d) { SW.toast(this.state.lang === 'ms' ? 'Tiada tarikh kosong.' : 'No free dates.'); return; }
+    const b = await SW.run(() => SW.requestBooking(it.id, d.iso, days, pay === 0 ? 'fpx' : 'cash'));
+    if (b) this.setState({ sent: true, sheet: false });
+  }
+  async reportMenu() {
+    const it = this.state.item; if (!it || it.mine) return;
+    const ms = this.state.lang === 'ms';
+    const pick = await SW.choose(ms ? 'Lagi pilihan' : 'More options', [
+      { label: ms ? 'Laporkan barang ini' : 'Report this item', value: 'item' },
+      { label: ms ? 'Laporkan pemilik' : 'Report the owner', value: 'user' },
+      { label: ms ? 'Sekat ' + it.ownerName : 'Block ' + it.ownerName, value: 'block', kind: 'danger' }], { cancel: ms ? 'Batal' : 'Cancel' });
+    if (!pick) return;
+    if (pick.value === 'block') {
+      const ok = await SW.choose(ms ? 'Sekat ' + it.ownerName + '?' : 'Block ' + it.ownerName + '?', [{ label: ms ? 'Sekat' : 'Block', value: 1, kind: 'danger' }],
+        { text: ms ? 'Anda tidak akan dapat sewa atau mesej antara satu sama lain. Boleh nyahsekat dalam Tetapan.' : 'You will not be able to rent from or message each other. You can unblock in Settings.', cancel: ms ? 'Batal' : 'Cancel' });
+      if (ok) await SW.run(() => SW.block(it.ownerId), ms ? 'Pengguna disekat.' : 'User blocked.');
+      return;
+    }
+    const R = ms ? ['Gambar tidak sama', 'Barang tidak selamat', 'Harga mengelirukan', 'Penipuan', 'Lain-lain'] : ['Photo does not match', 'Item is unsafe', 'Misleading price', 'Scam', 'Other'];
+    const why = await SW.choose(ms ? 'Kenapa anda melaporkan?' : 'Why are you reporting this?', R.map((r) => ({ label: r, value: r })), { note: ms ? 'Ceritakan lebih lanjut (pilihan)' : 'Tell us more (optional)', cancel: ms ? 'Batal' : 'Cancel' });
+    if (why) await SW.run(() => SW.report({ itemId: pick.value === 'item' ? it.id : null, userId: pick.value === 'user' ? it.ownerId : null, reason: why.value, note: why.note }), ms ? 'Laporan dihantar kepada admin.' : 'Report sent to your admin.');
+  }
   renderVals() {
     const { lang, saved, sheet, sent, date, days, pay } = this.state;
     const T = {
@@ -140,22 +173,41 @@ class Component extends DCLogic {
         dows: ['Sab', 'Ahd', 'Isn', 'Sel'], week: ['Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'] }
     };
     const t = T[lang];
-    const D = ['13', '14', '15', '16'].map((num, i) => ({ day: t.dows[i], num }));
+    const it = this.state.item, ms = lang === 'ms';
+    const CATS = { tools: ['Tools', 'Perkakas'], events: ['Events', 'Majlis'], health: ['Health', 'Kesihatan'], kitchen: ['Kitchen', 'Dapur'], travel: ['Travel', 'Perjalanan'], garden: ['Garden', 'Taman'] };
+    t.moreL = ms ? 'Lagi pilihan' : 'More options';
+    const SWM = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
+    let D = ['13', '14', '15', '16'].map((num, i) => ({ day: t.dows[i], num }));
     const start = [5, 6, 0, 1][date];
+    let rate = 8, dep = 50, maxD = 3, retNote = null;
+    if (it) {
+      rate = Number(it.rate); dep = Number(it.deposit); maxD = it.maxDays;
+      const taken = new Set([...(it.booked || []), ...(it.blocked || [])]), free = [];
+      for (let k = 0; free.length < 4 && k < 60; k++) { const iso = SW.addDays(SW.today(), k); if (!taken.has(iso)) free.push(iso); }
+      D = free.map((iso) => { const d = new Date(iso + 'T00:00:00'); return { iso, day: d.toLocaleDateString(ms ? 'ms-MY' : 'en-MY', { weekday: 'short' }), num: String(d.getDate()) }; });
+      if (D[date]) retNote = t.note(SW.fmtDate(SW.addDays(D[date].iso, days), lang));
+      Object.assign(t, { cat: (CATS[it.category] || [it.category, it.category])[ms ? 1 : 0], name: it.name, desc: it.description, photoAlt: it.name, photoCount: '1 / ' + it.photos.length,
+        longestV: 'RM' + it.rate + (ms ? ' sehari' : ' a day'), condV: 'RM' + it.deposit, pickupV: ms ? 'Atur dalam chat' : 'Arrange in chat',
+        avail: it.available ? t.avail : (ms ? 'Tidak tersedia' : 'Not available'),
+        trust: it.trust ? (ms ? 'Skor kepercayaan ' : 'Trust score ') + it.trust.score + ' · ' + it.trust.rentals + (ms ? ' sewaan' : ' rentals') : '',
+        sent: ms ? 'Permintaan dihantar · lihat status' : 'Request sent · see status', request: it.mine ? (ms ? 'Sunting senarai' : 'Edit listing') : t.request });
+    }
     return {
       t,
       langs: [{ code: 'en', label: 'EN', name: 'English' }, { code: 'ms', label: 'BM', name: 'Bahasa Melayu' }].map((x) => ({ ...x, sel: x.code === lang ? 'true' : 'false', bg: x.code === lang ? '#0F1B1E' : 'transparent', ink: x.code === lang ? '#FFFFFF' : '#5A686B', pick: () => this.setLang(x.code) })),
+      photo: it ? it.img : '/_blob/b759b70ab09e24c1e259b6a9fcd50283', ownerIni: it ? it.ownerIni : 'NA', ownerName: it ? it.ownerName : 'Nurul A. · 350 m',
+      chatHref: it ? 'Chat.dc.html?item=' + it.id : 'Chat.dc.html', sentHref: it ? 'Pinjaman.dc.html' : 'Bayar.dc.html', reportMenu: () => this.reportMenu(),
       saved: saved ? 'true' : 'false', saveInk: saved ? '#B23A1E' : '#0F1B1E', saveFill: saved ? '#FF6B4A' : 'none',
-      toggleSave: () => this.setState({ saved: !saved }),
+      toggleSave: () => { if (it) SW.run(() => SW.toggleFav(it.id, !saved)); this.setState({ saved: !saved }); },
       sheet, sent, notSent: !sent,
-      openSheet: () => this.setState({ sheet: true }), closeSheet: () => this.setState({ sheet: false }),
+      openSheet: () => { if (it && it.mine) { location.href = 'Tambah.dc.html?id=' + it.id; return; } this.setState({ sheet: true }); }, closeSheet: () => this.setState({ sheet: false }),
       sheetKey: (e) => { if (e.key === 'Escape') this.setState({ sheet: false }); },
       dates: D.map((x, i) => ({ ...x, sel: i === date ? 'true' : 'false', border: i === date ? '#FF6B4A' : '#DBE3E3', bg: i === date ? 'rgba(255,107,74,.18)' : 'rgba(255,255,255,.6)', ink: i === date ? '#B23A1E' : '#0F1B1E', pick: () => this.setState({ date: i }) })),
-      daysLabel: t.day(days), returnNote: t.note(t.week[(start + days) % 7]),
-      lessDays: () => this.setState({ days: Math.max(1, days - 1) }), moreDays: () => this.setState({ days: Math.min(3, days + 1) }),
+      daysLabel: t.day(days), returnNote: retNote || t.note(t.week[(start + days) % 7]),
+      lessDays: () => this.setState({ days: Math.max(1, days - 1) }), moreDays: () => this.setState({ days: Math.min(maxD, days + 1) }),
       pays: t.payOpts.map((label, i) => ({ label, sel: i === pay ? 'true' : 'false', border: i === pay ? '#FF6B4A' : '#DBE3E3', bg: i === pay ? 'rgba(255,107,74,.18)' : 'rgba(255,255,255,.6)', ink: i === pay ? '#B23A1E' : '#0F1B1E', pick: () => this.setState({ pay: i }) })),
-      payHint: t.payHint[pay], rentLine: 'RM' + (8 * days), totalLine: 'RM' + (8 * days + 50),
-      send: () => this.setState({ sent: true, sheet: false })
+      payHint: t.payHint[pay], rentLine: 'RM' + SWM(rate * days), totalLine: 'RM' + SWM(rate * days + dep),
+      send: () => this.send(D[date], days, pay)
     };
   }
 }

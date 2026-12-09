@@ -77,7 +77,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 
 <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px">
 <sc-for list="{{list}}" as="g" hint-placeholder-count="8">
-<a href="Barang.dc.html" class="pj-card" style="border-radius:22px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);padding:18px;display:flex;flex-direction:column;gap:12px;color:#0F1B1E;text-decoration:none">
+<a href="{{g.href}}" class="pj-card" style="border-radius:22px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);padding:18px;display:flex;flex-direction:column;gap:12px;color:#0F1B1E;text-decoration:none">
 <div style="aspect-ratio:4 / 3;border-radius:16px;background:#E2EBEA;overflow:hidden"><img src="{{g.img}}" alt="{{g.name}}" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover"></div>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px">
 <div style="min-width:0"><div style="font-size:18px;font-weight:700">{{g.name}}</div><div style="font-size:14px;color:#5A686B">{{g.catLabel}} · {{g.unit}}</div><div style="margin-top:4px;font-size:16px;font-weight:800;color:#0D4F57">RM{{g.rate}} <span style="font-size:13px;font-weight:600;color:#5A686B">{{t.perDay}}</span></div></div>
@@ -103,17 +103,23 @@ class Component extends DCLogic {
     super(props);
     let lang = 'en';
     try { if (localStorage.getItem('sewalah-lang') === 'ms') lang = 'ms'; } catch (_) {}
-    this.state = { lang, q: '', cat: 'all', avail: false };
+    this.state = { lang, q: '', cat: 'all', avail: false, live: null, comm: '' };
   }
   componentDidMount() {
     this.mounted = true;
     this.onStore = (e) => { if (e.key === 'sewalah-lang' && this.mounted) this.setState({ lang: e.newValue === 'ms' ? 'ms' : 'en' }); };
     window.addEventListener('storage', this.onStore);
+    if (window.SW) this.load();
   }
   componentWillUnmount() { this.mounted = false; window.removeEventListener('storage', this.onStore); }
   setLang(l) { this.setState({ lang: l }); try { localStorage.setItem('sewalah-lang', l); } catch (_) {} }
+  async load() {
+    const m = await SW.guard(); if (!m) return;
+    const items = await SW.run(() => SW.items());
+    if (items && this.mounted) this.setState({ live: items, comm: m.community.name });
+  }
   renderVals() {
-    const { lang, q, cat, avail } = this.state;
+    const { lang, q, cat, avail, live, comm } = this.state;
     const T = {
       en: { code: 'en', langLabel: 'Language', myLoans: 'My rentals', map: 'Map view', perDay: 'a day', add: 'Add an item', badge: 'Taman Melati · sample community', h1: 'Items near you', search: 'Search items', searchPh: 'Search items, e.g. chairs', catLabel: 'Category', availOnly: 'Available only', found: (n) => n + (n === 1 ? ' item found' : ' items found'), avail: 'Available', onLoan: 'Rented out', emptyH: 'No matching items.', emptyP: 'Try another category, or ask a neighbour to list this item.', clear: 'Clear filters',
         cats: { all: 'All', tools: 'Tools', events: 'Events', health: 'Health', kitchen: 'Kitchen', travel: 'Travel', garden: 'Garden' },
@@ -134,13 +140,14 @@ class Component extends DCLogic {
       { cat: 'travel', unit: 'Daniel W. · 1.2 km', rate: 15, img: '/_blob/de112e01a942696224737b92bdce8af3', ok: true },
       { cat: 'garden', unit: 'Siti Z. · 250 m', rate: 4, img: '/_blob/1262e0a032390fd9a3255329942490ad', ok: true },
       { cat: 'events', unit: 'Azman H. · 700 m', rate: 5, img: '/_blob/f2baf9fab16021fc9997fb7d82130cb3', ok: false }
-    ].map((x, i) => ({ ...x, name: t.names[i], nameEn: T.en.names[i], nameMs: T.ms.names[i] }));
+    ].map((x, i) => ({ ...x, name: t.names[i], nameEn: T.en.names[i], nameMs: T.ms.names[i], href: 'Barang.dc.html' }));
+    const LIVE = live ? live.map((x) => ({ cat: x.category, unit: x.ownerName, rate: x.rate, img: x.img, ok: x.available && !x.rentedOut, name: x.name, nameEn: x.name, nameMs: x.name, href: 'Barang.dc.html?id=' + x.id })) : null;
     const C = ['all', 'tools', 'events', 'health', 'kitchen', 'travel', 'garden'];
     const s = q.trim().toLowerCase();
-    const list = ALL.filter((x) => (cat === 'all' || x.cat === cat) && (!avail || x.ok) && (!s || x.nameEn.toLowerCase().includes(s) || x.nameMs.toLowerCase().includes(s)))
+    const list = (LIVE || ALL).filter((x) => (cat === 'all' || x.cat === cat) && (!avail || x.ok) && (!s || x.nameEn.toLowerCase().includes(s) || x.nameMs.toLowerCase().includes(s)))
       .map((x) => ({ ...x, catLabel: t.cats[x.cat], ...(x.ok ? { chipBg: '#E2F5F3', chipInk: '#0D4F57', status: t.avail } : { chipBg: '#FFE8E1', chipInk: '#B23A1E', status: t.onLoan }) }));
     return {
-      t,
+      t: comm ? { ...t, badge: comm } : t,
       langs: [{ code: 'en', label: 'EN', name: 'English' }, { code: 'ms', label: 'BM', name: 'Bahasa Melayu' }].map((x) => ({ ...x, sel: x.code === lang ? 'true' : 'false', bg: x.code === lang ? '#0F1B1E' : 'transparent', ink: x.code === lang ? '#FFFFFF' : '#5A686B', pick: () => this.setLang(x.code) })),
       q, onQ: (e) => this.setState({ q: e.target.value }),
       cats: C.map((c) => ({ label: t.cats[c], sel: c === cat ? 'true' : 'false', border: c === cat ? '#FF6B4A' : '#DBE3E3', bg: c === cat ? 'rgba(255,107,74,.18)' : 'rgba(255,255,255,.6)', ink: c === cat ? '#B23A1E' : '#0F1B1E', pick: () => this.setState({ cat: c }) })),

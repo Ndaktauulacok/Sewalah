@@ -58,9 +58,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 <sc-if value="{{l.canAct}}" hint-placeholder-val="{{ false }}">
 <button type="button" onClick="{{l.act}}" class="pj-btn" style="height:48px;border:0;border-radius:12px;background:#FF6B4A;color:#2A0D06;font:inherit;font-size:15px;font-weight:700;cursor:pointer">{{l.actLabel}}</button>
 </sc-if>
-<div style="display:flex;gap:20px;border-top:1px solid #DBE3E3"><a href="Chat.html" style="font-size:14px;font-weight:700;color:#0D4F57;text-decoration:none;min-height:44px;display:flex;align-items:center">{{t.chat}}</a><a href="{{l.moreHref}}" style="font-size:14px;font-weight:700;color:#0D4F57;text-decoration:none;min-height:44px;display:flex;align-items:center">{{l.moreLabel}}</a></div>
+<div style="display:flex;gap:20px;border-top:1px solid #DBE3E3"><a href="{{l.chatHref}}" style="font-size:14px;font-weight:700;color:#0D4F57;text-decoration:none;min-height:44px;display:flex;align-items:center">{{t.chat}}</a><a href="{{l.moreHref}}" style="font-size:14px;font-weight:700;color:#0D4F57;text-decoration:none;min-height:44px;display:flex;align-items:center">{{l.moreLabel}}</a><sc-if value="{{l.hasOpt}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{l.opt}}" style="margin-left:auto;min-height:44px;border:0;background:transparent;padding:0;font:inherit;font-size:14px;font-weight:700;color:#5A686B;cursor:pointer">{{t.optL}}</button></sc-if></div>
 </div>
 </sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin:24px 0;text-align:center;font-size:15px;color:#5A686B">{{t.empty}}</p></sc-if>
 </div>
 </div>
 <nav aria-label="{{t.navLabel}}" style="position:relative;flex:none;height:84px;border-top:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:12px;box-sizing:border-box">
@@ -76,15 +77,64 @@ class Component extends DCLogic {
     super(props);
     let lang = 'en';
     try { if (localStorage.getItem('sewalah-lang') === 'ms') lang = 'ms'; } catch (_) {}
-    this.state = { lang, tab: 0, prog: { a: 2, b: 1, c: 3, d: 0, e: 2 } };
+    this.state = { lang, tab: 0, prog: { a: 2, b: 1, c: 3, d: 0, e: 2 }, live: null };
   }
   componentDidMount() {
     this.mounted = true;
     this.onStore = (e) => { if (e.key === 'sewalah-lang' && this.mounted) this.setState({ lang: e.newValue === 'ms' ? 'ms' : 'en' }); };
     window.addEventListener('storage', this.onStore);
+    if (window.SW) this.load();
   }
   componentWillUnmount() { this.mounted = false; window.removeEventListener('storage', this.onStore); }
   setLang(l) { this.setState({ lang: l }); try { localStorage.setItem('sewalah-lang', l); } catch (_) {} }
+  async load() {
+    const m = await SW.guard(); if (!m) return;
+    const [r, o] = await Promise.all([SW.run(() => SW.bookings('renter')), SW.run(() => SW.bookings('owner'))]);
+    if (r && o && this.mounted) this.setState({ live: [r, o], tab: SW.param('tab') === 'owner' ? 1 : this.state.tab });
+  }
+  async act(b, action) {
+    const ms = this.state.lang === 'ms';
+    const ok = await SW.run(() => SW.act(b.id, action), action === 'accept' ? (ms ? 'Permintaan diterima.' : 'Request accepted.') : (ms ? 'Dikemas kini.' : 'Updated.'));
+    if (ok) this.load();
+  }
+  options(b) {
+    const o = [], owner = b.role === 'owner';
+    if (owner && b.status === 'requested') o.push('decline');
+    if (!owner && ['requested', 'accepted', 'paid'].includes(b.status)) o.push('cancel');
+    if (owner && b.status === 'accepted') o.push('cancel');
+    if (!owner && ['paid', 'picked_up'].includes(b.status) && b.days < b.maxDays) o.push('extend');
+    if (['picked_up', 'returned'].includes(b.status)) o.push('dispute');
+    o.push('report');
+    return o;
+  }
+  async openOptions(b) {
+    const ms = this.state.lang === 'ms';
+    const L = ms ? { decline: 'Tolak permintaan', cancel: 'Batalkan tempahan', extend: 'Sambung tempoh sewa', dispute: 'Buka aduan', report: 'Laporkan atau sekat ' + b.otherName }
+      : { decline: 'Decline request', cancel: 'Cancel booking', extend: 'Extend the rental', dispute: 'Open a dispute', report: 'Report or block ' + b.otherName };
+    const pick = await SW.choose(b.itemName, this.options(b).map((k) => ({ label: L[k], value: k, kind: ['cancel', 'decline'].includes(k) ? 'danger' : '' })), { cancel: ms ? 'Tutup' : 'Close' });
+    if (!pick) return;
+    const k = pick.value;
+    if (k === 'decline' || k === 'cancel') {
+      const refund = b.paid ? (ms ? ' RM' + b.total + ' dipulangkan dalam 1 hari bekerja.' : ' RM' + b.total + ' is refunded within 1 working day.') : '';
+      const sure = await SW.choose(L[k] + '?', [{ label: L[k], value: 1, kind: 'danger' }], { text: (ms ? 'Tindakan ini tidak boleh dibatalkan.' : 'This cannot be undone.') + refund, cancel: ms ? 'Kembali' : 'Go back' });
+      if (sure) await this.act(b, k);
+    } else if (k === 'extend') {
+      const left = b.maxDays - b.days, opts = [];
+      for (let n = 1; n <= Math.min(3, left); n++) opts.push({ label: '+' + n + (ms ? ' hari · RM' : (n === 1 ? ' day · RM' : ' days · RM')) + SW.money(n * Number(b.rate)), value: n });
+      const n = await SW.choose(L.extend, opts, { text: ms ? 'Pemilik dimaklumkan. Bayaran tambahan dikira mengikut harga sehari.' : 'The owner is told. Extra days are charged at the daily price.', cancel: ms ? 'Batal' : 'Cancel' });
+      if (n && (await SW.run(() => SW.extend(b.id, n.value), ms ? 'Tempoh disambung.' : 'Rental extended.'))) this.load();
+    } else if (k === 'dispute') {
+      const R = ms ? ['Barang rosak', 'Ada bahagian hilang', 'Lewat dipulang', 'Barang tidak seperti diterangkan', 'Lain-lain'] : ['Item damaged', 'Parts missing', 'Returned late', 'Item not as described', 'Other'];
+      const why = await SW.choose(L.dispute, R.map((r) => ({ label: r, value: r })), { note: ms ? 'Ceritakan apa yang berlaku' : 'Tell us what happened', text: ms ? 'Admin komuniti balas dalam 48 jam.' : 'Your community admin replies within 48 hours.', cancel: ms ? 'Batal' : 'Cancel' });
+      if (why && (await SW.run(() => SW.dispute(b.id, why.value, why.note), ms ? 'Aduan dihantar.' : 'Dispute sent.')) !== undefined) this.load();
+    } else if (k === 'report') {
+      const act = await SW.choose(L.report, [{ label: ms ? 'Laporkan kepada admin' : 'Report to the admin', value: 'r' }, { label: ms ? 'Sekat pengguna ini' : 'Block this person', value: 'b', kind: 'danger' }], { cancel: ms ? 'Batal' : 'Cancel' });
+      if (!act) return;
+      if (act.value === 'b') { await SW.run(() => SW.block(b.otherId), ms ? 'Pengguna disekat.' : 'User blocked.'); return; }
+      const why = await SW.choose(ms ? 'Kenapa?' : 'Why?', (ms ? ['Tidak datang', 'Kasar', 'Penipuan', 'Lain-lain'] : ['Did not show up', 'Rude', 'Scam', 'Other']).map((r) => ({ label: r, value: r })), { note: ms ? 'Butiran (pilihan)' : 'Details (optional)', cancel: ms ? 'Batal' : 'Cancel' });
+      if (why) await SW.run(() => SW.report({ userId: b.otherId, reason: why.value, note: why.note }), ms ? 'Laporan dihantar.' : 'Report sent.');
+    }
+  }
   renderVals() {
     const { lang, tab, prog } = this.state;
     const T = {
@@ -105,6 +155,31 @@ class Component extends DCLogic {
       [{ id: 'd', who: 'Ravi P.', img: '../assets/photos/toolbox.webp' },
        { id: 'e', who: 'Siti Z.', img: '../assets/photos/suitcase.webp' }]
     ];
+    const live = this.state.live, ms = lang === 'ms';
+    Object.assign(t, { optL: ms ? 'Pilihan' : 'Options', empty: tab === 0 ? (ms ? 'Anda belum menyewa apa-apa.' : 'You have not rented anything yet.') : (ms ? 'Belum ada yang menyewa barang anda.' : 'Nobody has rented your items yet.') });
+    const LABEL = ms ? { requested: 'Diminta', accepted: 'Menunggu bayaran', cash: 'Bayar semasa ambil', declined: 'Ditolak', cancelled: 'Dibatalkan', paid: 'Dibayar', picked_up: 'Diambil', returned: 'Dipulang', disputed: 'Dalam aduan' }
+      : { requested: 'Requested', accepted: 'Waiting for payment', cash: 'Pay at pickup', declined: 'Declined', cancelled: 'Cancelled', paid: 'Paid', picked_up: 'Picked up', returned: 'Returned', disputed: 'In dispute' };
+    const STEP = { requested: 0, accepted: 0, declined: 0, cancelled: 0, paid: 1, picked_up: 2, disputed: 2, returned: 3 };
+    if (live) {
+      const list = live[tab] || [];
+      const rows = list.map((b) => {
+        const p = STEP[b.status], owner = b.role === 'owner', ended = ['declined', 'cancelled', 'returned'].includes(b.status);
+        let actLabel = '', act = null;
+        if (owner && b.status === 'requested') { actLabel = ms ? 'Terima permintaan' : 'Accept request'; act = () => this.act(b, 'accept'); }
+        else if (!owner && b.status === 'accepted' && b.method !== 'cash') { actLabel = ms ? 'Bayar sekarang' : 'Pay now'; act = () => { location.href = 'Bayar.html?b=' + b.id; }; }
+        else if (owner && (b.status === 'paid' || (b.status === 'accepted' && b.method === 'cash'))) { actLabel = ms ? 'Sahkan diambil' : 'Confirm picked up'; act = () => this.act(b, 'pickup'); }
+        else if (owner && b.status === 'picked_up') { actLabel = ms ? 'Semak pemulangan' : 'Check the return'; act = () => { location.href = 'Pulang.html?b=' + b.id; }; }
+        else if (b.status === 'returned') { actLabel = ms ? 'Beri ulasan' : 'Leave a review'; act = () => { location.href = 'Ulasan.html?b=' + b.id; }; }
+        const opts = this.options(b);
+        const label = b.status === 'accepted' && b.method === 'cash' ? LABEL.cash : LABEL[b.status];
+        return { id: b.id, name: b.itemName, img: b.img, who: b.otherName, when: 'RM' + b.total + ' · ' + SW.fmtDate(b.start, lang) + '–' + SW.fmtDate(b.end, lang),
+          status: label, chipBg: ended ? '#EEF2EF' : b.status === 'disputed' || p === 2 ? '#FFE8E1' : '#E2F5F3', chipInk: ended ? '#5A686B' : b.status === 'disputed' || p === 2 ? '#B23A1E' : '#0D4F57',
+          steps: ST.map((s, i) => ({ label: s, bar: !['declined', 'cancelled'].includes(b.status) && i <= p ? '#FF6B4A' : '#C8D3D4', ink: i <= p ? '#0F1B1E' : '#6A777A' })),
+          canAct: !!act, actLabel, act, chatHref: 'Chat.html?b=' + b.id, moreHref: b.paid ? 'Bayar.html?b=' + b.id : 'Barang.html?id=' + b.itemId,
+          moreLabel: b.paid ? t.pay : (ms ? 'Lihat barang' : 'View item'), hasOpt: opts.length > 0, opt: () => this.openOptions(b) };
+      });
+      return this.finish(t, lang, tab, rows);
+    }
     const loans = L[tab].map((x) => {
       const p = prog[x.id], done = p >= 3;
       return {
@@ -113,9 +188,13 @@ class Component extends DCLogic {
         steps: ST.map((s, i) => ({ label: s, bar: i <= p ? '#FF6B4A' : '#C8D3D4', ink: i <= p ? '#0F1B1E' : '#6A777A' })),
         canAct: !done && (tab === 1 || p >= 1), actLabel: t.acts[Math.min(p, 2)],
         moreHref: done ? 'Ulasan.html' : tab === 1 && p >= 2 ? 'Pulang.html' : 'Bayar.html', moreLabel: done ? t.review : tab === 1 && p >= 2 ? t.check : t.pay,
+        chatHref: 'Chat.html', hasOpt: false, opt: null,
         act: () => this.setState({ prog: { ...prog, [x.id]: Math.min(3, p + 1) } })
       };
     });
+    return this.finish(t, lang, tab, loans);
+  }
+  finish(t, lang, tab, loans) {
     const NAV = [
       { href: 'index.html', icon: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
       { href: 'Komuniti.html', icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
@@ -128,12 +207,15 @@ class Component extends DCLogic {
       t,
       langs: [{ code: 'en', label: 'EN', name: 'English' }, { code: 'ms', label: 'BM', name: 'Bahasa Melayu' }].map((x) => ({ ...x, sel: x.code === lang ? 'true' : 'false', bg: x.code === lang ? '#0F1B1E' : 'transparent', ink: x.code === lang ? '#FFFFFF' : '#5A686B', pick: () => this.setLang(x.code) })),
       tabs: t.tabs.map((label, i) => ({ label, sel: i === tab ? 'true' : 'false', bg: i === tab ? '#FF6B4A' : 'transparent', ink: i === tab ? '#2A0D06' : '#0F1B1E', pick: () => this.setState({ tab: i }) })),
-      loans,
+      loans, empty: loans.length === 0,
       nav: NAV.map((n, i) => ({ ...n, label: t.nav[i], cur: i === here ? 'page' : 'false', ink: i === here ? '#0D4F57' : '#5A686B' }))
     };
   }
 }
 </script>
+<script src="vendor/supabase-2.120.0.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
 <script src="runtime.js"></script>
 </body>
 </html>

@@ -51,19 +51,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><a href="Profil.html" aria-label="{{t.back}}" class="g" style="flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0F1B1E;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a><span style="font-size:16px;font-weight:800;text-align:center;flex:1">{{t.title}}</span><div role="group" aria-label="{{t.langLabel}}" class="g" style="flex:none;height:44px;padding:4px;border-radius:999px;display:flex;gap:2px;box-sizing:border-box"><sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for></div></div>
 <div class="seg" role="group" style="grid-template-columns:repeat(3,minmax(0,1fr))"><sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3"><button type="button" aria-pressed="{{tb.sel}}" onClick="{{tb.pick}}">{{tb.label}}</button></sc-for></div>
 <sc-if value="{{tabEarn}}" hint-placeholder-val="{{ true }}">
-<div class="g" style="border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:6px"><span class="mut">{{t.balance}}</span><b style="font-size:40px;font-weight:800;letter-spacing:-.03em">RM{{bal}}</b><span class="mut">{{t.month}}</span>
+<div class="g" style="border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:6px"><span class="mut">{{t.balance}}</span><b style="font-size:40px;font-weight:800;letter-spacing:-.03em">RM{{bal}}</b><span class="mut">{{monthLine}}</span>
 <sc-if value="{{canPay}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" style="margin-top:10px" onClick="{{openPay}}">{{t.withdraw}}</button></sc-if>
-<sc-if value="{{paidOut}}" hint-placeholder-val="{{ false }}"><span style="margin-top:10px;font-size:14px;font-weight:700;color:#0D4F57">{{t.paidMsg}}</span></sc-if></div>
-<sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}"><div class="g" role="dialog" aria-label="{{t.withdraw}}" style="border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px"><b style="font-size:18px">{{t.sheetH}}</b><div style="display:flex;justify-content:space-between;font-size:15px"><span class="mut" style="font-size:15px">{{t.to}}</span><b>Maybank ••••4821</b></div><div style="display:flex;justify-content:space-between;font-size:15px"><span class="mut" style="font-size:15px">{{t.amount}}</span><b>RM{{bal}}</b></div><span class="mut">{{t.eta}}</span><button type="button" class="btn" onClick="{{doPay}}">{{t.confirm}}</button><button type="button" class="btn2" onClick="{{closePay}}">{{t.cancel}}</button></div></sc-if>
+<sc-if value="{{paidOut}}" hint-placeholder-val="{{ false }}"><span style="margin-top:10px;font-size:14px;font-weight:700;color:#0D4F57">{{paidMsg}}</span></sc-if></div>
+<sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}"><div class="g" role="dialog" aria-label="{{t.withdraw}}" style="border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px"><b style="font-size:18px">{{t.sheetH}}</b><div style="display:flex;justify-content:space-between;font-size:15px"><span class="mut" style="font-size:15px">{{t.to}}</span><b>{{bankName}}</b></div><div style="display:flex;justify-content:space-between;font-size:15px"><span class="mut" style="font-size:15px">{{t.amount}}</span><b>RM{{bal}}</b></div><span class="mut">{{t.eta}}</span><button type="button" class="btn" onClick="{{doPay}}" disabled="{{busy}}">{{t.confirm}}</button><button type="button" class="btn2" onClick="{{closePay}}">{{t.cancel}}</button></div></sc-if>
 <h2 style="margin:4px 0 0;font-size:17px;font-weight:800">{{t.recent}}</h2>
 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"><sc-for list="{{txns}}" as="x" hint-placeholder-count="4"><li class="g" style="border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px"><div style="flex:1;min-width:0"><b style="font-size:15px">{{x.what}}</b><div class="mut">{{x.when}}</div></div><b style="color:{{x.ink}}">{{x.amt}}</b></li></sc-for></ul>
 </sc-if>
 <sc-if value="{{tabItems}}" hint-placeholder-val="{{ false }}">
-<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px"><sc-for list="{{items}}" as="it" hint-placeholder-count="3"><li class="g" style="border-radius:18px;padding:10px;display:flex;align-items:center;gap:12px"><img src="{{it.img}}" alt="" style="width:60px;height:60px;border-radius:12px;object-fit:cover;background:#E2EBEA"><div style="flex:1;min-width:0"><b style="font-size:15px">{{it.name}}</b><div class="mut">{{it.meta}}</div><a href="Tambah.html" style="font-size:13px;font-weight:700;color:#0D4F57">{{t.edit}}</a></div><button type="button" role="switch" aria-checked="{{it.on}}" aria-label="{{it.label}}" onClick="{{it.toggle}}" style="flex:none;width:52px;height:32px;border-radius:999px;border:0;padding:3px;background:{{it.track}};cursor:pointer;display:flex;justify-content:{{it.side}}"><span style="width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,.2)"></span></button></li></sc-for></ul>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px"><sc-for list="{{items}}" as="it" hint-placeholder-count="3"><li class="g" style="border-radius:18px;padding:10px;display:flex;align-items:center;gap:12px"><img src="{{it.img}}" alt="" style="width:60px;height:60px;border-radius:12px;object-fit:cover;background:#E2EBEA"><div style="flex:1;min-width:0"><b style="font-size:15px">{{it.name}}</b><div class="mut">{{it.meta}}</div><a href="{{it.editHref}}" style="font-size:13px;font-weight:700;color:#0D4F57">{{t.edit}}</a></div><button type="button" role="switch" aria-checked="{{it.on}}" aria-label="{{it.label}}" onClick="{{it.toggle}}" style="flex:none;width:52px;height:32px;border-radius:999px;border:0;padding:3px;background:{{it.track}};cursor:pointer;display:flex;justify-content:{{it.side}}"><span style="width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,.2)"></span></button></li></sc-for></ul>
 <a href="Tambah.html" class="btn">+ {{t.add}}</a>
 </sc-if>
 <sc-if value="{{tabCal}}" hint-placeholder-val="{{ false }}">
-<div class="g" style="border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">{{t.calH}}</b><span class="mut">{{t.calItem}}</span></div>
+<div class="g" style="border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">{{calH}}</b><button type="button" class="chip" onClick="{{nextItem}}" aria-label="{{calItemL}}">{{calItem}} ▾</button></div>
 <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center"><sc-for list="{{dows}}" as="d" hint-placeholder-count="7"><span class="mut" style="font-size:12px;font-weight:700">{{d}}</span></sc-for>
 <sc-for list="{{days}}" as="dy" hint-placeholder-count="35"><button type="button" aria-label="{{dy.label}}" aria-pressed="{{dy.sel}}" onClick="{{dy.pick}}" style="visibility:{{dy.vis}};height:40px;border-radius:10px;border:1px solid {{dy.line}};background:{{dy.bg}};color:{{dy.ink}};font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:{{dy.deco}}">{{dy.n}}</button></sc-for></div>
 <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#48575A"><span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:#FF6B4A"></i>{{t.booked}}</span><span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:#0F1B1E"></i>{{t.blocked}}</span><span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;border:1px solid #C8D3D4;background:#FFFFFF"></i>{{t.free}}</span></div>
@@ -85,10 +85,49 @@ class Component extends DCLogic {
     this.mounted = true;
     this.onStore = (e) => { if (e.key === 'sewalah-lang' && this.mounted) this.setState({ lang: e.newValue === 'ms' ? 'ms' : 'en' }); };
     window.addEventListener('storage', this.onStore);
+    if (window.SW) this.load();
   }
   componentWillUnmount() { this.mounted = false; clearTimeout(this.tm); window.removeEventListener('storage', this.onStore); }
   setLang(l) { this.setState({ lang: l }); try { localStorage.setItem('sewalah-lang', l); } catch (_) {} }
 
+  async load() {
+    const m = await SW.guard(); if (!m) return;
+    const tab = { items: 1, calendar: 2 }[SW.param('tab')] || 0;
+    const [e, items] = await Promise.all([SW.run(() => SW.earnings()), SW.run(() => SW.myItems())]);
+    if (!e || !items || !this.mounted) return;
+    const now = new Date();
+    this.setState({ tab, ci: 0, live: { e, items, y: now.getFullYear(), mo: now.getMonth(), booked: [], blocked: [] } });
+    if (items.length) this.pickItem(0);
+  }
+  async pickItem(i) {
+    const lv = this.state.live, it = lv.items[i];
+    this.setState({ ci: i });
+    const [booked, blocked] = await Promise.all([SW.run(() => SW.bookedDays(it.id)), SW.run(() => SW.blockedDays(it.id))]);
+    if (this.mounted) this.setState({ live: { ...this.state.live, booked: booked || [], blocked: blocked || [] } });
+  }
+  async toggleDay(day, on) {
+    const lv = this.state.live, it = lv.items[this.state.ci];
+    const blocked = on ? [...lv.blocked, day] : lv.blocked.filter((d) => d !== day);
+    this.setState({ live: { ...lv, blocked } });
+    const ok = await SW.run(() => SW.setBlocked(it.id, day, on).then(() => true));
+    if (!ok && this.mounted) this.setState({ live: { ...this.state.live, blocked: lv.blocked } });
+  }
+  async toggleItem(i) {
+    const lv = this.state.live, it = lv.items[i], on = !it.available;
+    const items = lv.items.map((x, j) => (j === i ? { ...x, available: on } : x));
+    this.setState({ live: { ...lv, items } });
+    const ok = await SW.run(() => SW.setAvailable(it.id, on).then(() => true));
+    if (!ok && this.mounted) this.setState({ live: { ...this.state.live, items: lv.items } });
+  }
+  async payout() {
+    if (!window.SW) { this.setState({ sheet: false, paid: true }); return; }
+    if (!this.state.live) { SW.toast(this.state.lang === 'ms' ? 'Masih memuatkan, cuba sebentar lagi.' : 'Still loading. Try again in a moment.'); return; }
+    this.setState({ busy: true });
+    const ok = await SW.run(() => SW.payout().then(() => true));
+    if (!ok || !this.mounted) { this.setState({ busy: false }); return; }
+    const e = await SW.run(() => SW.earnings());
+    this.setState({ busy: false, sheet: false, paid: true, live: { ...this.state.live, e: e || this.state.live.e } });
+  }
   renderVals() {
     const s = this.state, lang = s.lang;
     const T = {
@@ -114,15 +153,48 @@ class Component extends DCLogic {
         bg: bk ? '#FF6B4A' : bl ? '#0F1B1E' : '#FFFFFF', ink: bk ? '#2A0D06' : bl ? '#FFFFFF' : '#0F1B1E', line: bk || bl ? 'transparent' : '#DBE3E3', deco: bl ? 'line-through' : 'none',
         pick: () => { if (!d || bk) return; set({ blocked: bl ? s.blocked.filter((x) => x !== d) : [...s.blocked, d] }); } };
     });
-    return { t, langs, nav, tabs: t.tabs.map((label, i) => ({ label, sel: i === s.tab ? 'true' : 'false', pick: () => set({ tab: i }) })), tabEarn: s.tab === 0, tabItems: s.tab === 1, tabCal: s.tab === 2,
+    const lv = s.live, ms = lang === 'ms';
+    if (lv) {
+      const cur = lv.items[s.ci];
+      const y = lv.y, mo = lv.mo, dim = new Date(y, mo + 1, 0).getDate(), lead2 = (new Date(y, mo, 1).getDay() + 6) % 7;
+      const iso = (d) => y + '-' + String(mo + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      const todayIso = SW.today(), mName = new Date(y, mo, 1).toLocaleDateString(ms ? 'ms-MY' : 'en-MY', { month: 'long' });
+      const liveDays = [...Array(lead2).fill(0), ...Array.from({ length: dim }, (_, i) => i + 1)].map((d) => {
+        const key = d ? iso(d) : '', past = d && key < todayIso, bk = d && lv.booked.includes(key), bl = d && lv.blocked.includes(key);
+        return { n: d || '', vis: d ? 'visible' : 'hidden', sel: bl ? 'true' : 'false', label: d ? d + ' ' + mName + ', ' + (bk ? t.booked : bl ? t.blocked : t.free) : '',
+          bg: bk ? '#FF6B4A' : bl ? '#0F1B1E' : past ? '#EEF2F2' : '#FFFFFF', ink: bk ? '#2A0D06' : bl ? '#FFFFFF' : past ? '#9AA6A8' : '#0F1B1E', line: bk || bl ? 'transparent' : '#DBE3E3', deco: bl ? 'line-through' : 'none',
+          pick: () => { if (!d || bk || past || !cur) return; this.toggleDay(key, !bl); } };
+      });
+      const e = lv.e;
+      return { t, langs, nav, tabs: t.tabs.map((label, i) => ({ label, sel: i === s.tab ? 'true' : 'false', pick: () => set({ tab: i }) })), tabEarn: s.tab === 0, tabItems: s.tab === 1, tabCal: s.tab === 2,
+        bal: SW.money(e.balance), canPay: e.balance > 0 && !s.sheet, paidOut: s.paid, sheet: s.sheet, busy: !!s.busy,
+        monthLine: 'RM' + SW.money(e.month) + (ms ? ' bulan ini · ' + e.monthCount + ' sewaan' : ' this month · ' + e.monthCount + (e.monthCount === 1 ? ' rental' : ' rentals')),
+        bankName: e.bank || '-', paidMsg: (ms ? 'Pengeluaran dihantar ke ' : 'Withdrawal sent to ') + (e.bank || ''),
+        openPay: () => { if (!e.bank) { SW.toast(ms ? 'Tambah akaun bank dalam Tetapan dulu.' : 'Add your bank account in Settings first.'); setTimeout(() => { location.href = 'Tetapan.html'; }, 900); return; } set({ sheet: true }); },
+        closePay: () => set({ sheet: false }), doPay: () => this.payout(),
+        txns: e.tx.length ? e.tx.map((x) => ({ what: x.what === 'payout' ? (ms ? 'Pengeluaran ke bank' : 'Withdrawal to bank') : x.what + (x.cash ? (ms ? ' · tunai' : ' · cash') : ''),
+          when: SW.fmtDate(x.at.slice(0, 10), lang) + (x.days ? ' · ' + x.days + (ms ? ' hari' : (x.days === 1 ? ' day' : ' days')) : ''),
+          amt: (x.amt < 0 ? '−RM' : '+RM') + SW.money(Math.abs(x.amt)), ink: x.amt < 0 ? '#5A686B' : '#0D4F57' }))
+          : [{ what: ms ? 'Belum ada aktiviti' : 'No activity yet', when: ms ? 'Pendapatan muncul selepas sewaan pertama dipulangkan.' : 'Earnings show up after your first rental is returned.', amt: '', ink: '#5A686B' }],
+        items: lv.items.map((it, i) => ({ name: it.name, img: it.img, editHref: 'Tambah.html?id=' + it.id,
+          meta: 'RM' + SW.money(it.rate) + (ms ? ' sehari · disewa ' + it.times + ' kali' : ' a day · rented ' + it.times + (it.times === 1 ? ' time' : ' times')),
+          on: it.available ? 'true' : 'false', label: t.avail(it.name, it.available), track: it.available ? '#138A8A' : '#C8D3D4', side: it.available ? 'flex-end' : 'flex-start', toggle: () => this.toggleItem(i) })),
+        calH: mName + ' ' + y, calItem: cur ? cur.name : (ms ? 'Tiada barang' : 'No items yet'), calItemL: ms ? 'Tukar barang' : 'Change item',
+        nextItem: () => { if (lv.items.length > 1) this.pickItem((s.ci + 1) % lv.items.length); },
+        dows: t.dows, days: liveDays };
+    }
+    return { t, langs, nav, monthLine: t.month, bankName: 'Maybank ••••4821', paidMsg: t.paidMsg, busy: false, calH: t.calH, calItem: t.calItem, calItemL: t.calItem, nextItem: () => {}, tabs: t.tabs.map((label, i) => ({ label, sel: i === s.tab ? 'true' : 'false', pick: () => set({ tab: i }) })), tabEarn: s.tab === 0, tabItems: s.tab === 1, tabCal: s.tab === 2,
       bal: s.paid ? 0 : 94, canPay: !s.paid && !s.sheet, paidOut: s.paid, sheet: s.sheet,
       openPay: () => set({ sheet: true }), closePay: () => set({ sheet: false }), doPay: () => set({ sheet: false, paid: true }),
       txns: t.txns.map(([what, when, amt]) => ({ what, when, amt, ink: amt[0] === '+' ? '#0D4F57' : '#5A686B' })),
-      items: t.items.map(([name, meta], i) => ({ name, meta, img: imgs[i], on: s.on[i] ? 'true' : 'false', label: t.avail(name, s.on[i]), track: s.on[i] ? '#138A8A' : '#C8D3D4', side: s.on[i] ? 'flex-end' : 'flex-start', toggle: () => set({ on: s.on.map((v, j) => (j === i ? !v : v)) }) })),
+      items: t.items.map(([name, meta], i) => ({ name, meta, img: imgs[i], editHref: 'Tambah.html', on: s.on[i] ? 'true' : 'false', label: t.avail(name, s.on[i]), track: s.on[i] ? '#138A8A' : '#C8D3D4', side: s.on[i] ? 'flex-end' : 'flex-start', toggle: () => set({ on: s.on.map((v, j) => (j === i ? !v : v)) }) })),
       dows: t.dows, days };
   }
 }
 </script>
+<script src="vendor/supabase-2.120.0.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
 <script src="runtime.js"></script>
 </body>
 </html>

@@ -4,7 +4,8 @@ Run from the repository root:  python3 web/build.py
 
 Each design/<Name>.dc.html becomes app/<Name>.html (Main becomes app/index.html).
 The screen markup goes into an inert <template>, its logic stays in <script type="text/x-dc">,
-and web/runtime.js renders it. /_blob/<id> addresses are rewritten to the files listed in
+and web/runtime.js renders it. web/data.js (with config.js and the vendored
+Supabase client) gives every screen its live data through window.SW. /_blob/<id> addresses are rewritten to the files listed in
 assets/blob-map.json, and links between screens are rewritten to the built file names.
 """
 import json
@@ -55,6 +56,9 @@ def convert(src):
 <div id="dc-root"></div>
 <template id="dc-tpl">{body}</template>
 {script}
+<script src="vendor/supabase-2.120.0.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
 <script src="runtime.js"></script>
 </body>
 </html>
@@ -65,7 +69,9 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    shutil.copy(ROOT / 'web' / 'runtime.js', OUT / 'runtime.js')
+    for f in ('runtime.js', 'config.js', 'data.js'):
+        shutil.copy(ROOT / 'web' / f, OUT / f)
+    shutil.copytree(ROOT / 'web' / 'vendor', OUT / 'vendor')
     for src in sorted(DESIGN.glob('*.dc.html')):
         name = src.name[:-len('.dc.html')]
         (OUT / page_name(name)).write_text(convert(src))

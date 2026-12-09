@@ -16,7 +16,7 @@ design/                 The design canvas: one file per screen
   Pinjaman.dc.html      My rentals (phone)
   Tambah.dc.html        Add an item (phone): photos, price a day, deposit, longest rental
   Profil.dc.html        Profile (phone): trust score, history
-  Masuk.dc.html         Log in (phone): phone number and one-time code
+  Masuk.dc.html         Log in (phone): email link or 6-digit code
   Sertai.dc.html        Join with an invite code, or create a community and share its code
   Bayar.dc.html         Checkout (phone): FPX, card, e-wallet, or cash/DuitNow at pickup
   Chat.dc.html          Chat between renter and owner, with quick replies
@@ -25,8 +25,10 @@ design/                 The design canvas: one file per screen
   Pendapatan.dc.html    Owner earnings and withdrawal, my items, availability calendar
   Notifikasi.dc.html    Notifications: rentals and payments, mark all as read
   Peta.dc.html          Map of nearby items with price pins
-  Admin.dc.html         Community admin: approve members, handle reports, invite code
+  Admin.dc.html         Community admin: approve members, handle reports, settle disputes, invite code
   Terma.dc.html         Terms, privacy (PDPA) and damage policy (draft for legal review)
+  Simpan.dc.html        Saved items (wishlist)
+  Tetapan.dc.html       Settings: profile, photo, bank for withdrawals, notifications, language, blocked users, leave
   canvas.json           Canvas layout and artboard sizes
 assets/
   photos/               Item photos used on the inner pages (stand-ins until owners upload their own)
@@ -49,7 +51,11 @@ The design runs as a plain website on GitHub Pages: https://ndaktauulacok.github
 index.html              Sends visitors to app/
 app/                    Built pages, one per screen (app/index.html is the landing page)
 web/runtime.js          Small runtime that renders the design files in a normal browser
+web/data.js             Live data for every screen (window.SW), backed by Supabase
+web/config.js           Supabase project URL and publishable key (safe to ship; every table has row level security)
+web/vendor/             Supabase JS client 2.120.0 (MIT, licence beside it)
 web/build.py            Builds app/ from design/
+supabase/migrations/    Database schema, security rules and server functions, in order
 ```
 
 After changing anything in `design/`, rebuild and commit `app/`:
@@ -58,7 +64,26 @@ After changing anything in `design/`, rebuild and commit `app/`:
 python3 web/build.py
 ```
 
-All data is sample data held in the browser; nothing is saved to a server yet.
+On the website every screen reads and writes real data. In the design canvas the same files show sample data, because `window.SW` is not there.
+
+### Backend (Supabase)
+
+Accounts, communities, items, photos, bookings, chat, reviews, notifications, saved items, reports, blocks, disputes and payouts live in Supabase. Run the files in `supabase/migrations/` in order on a new project, then put its URL and publishable key in `web/config.js`.
+
+- Every table has row level security. A member sees only their own community. Changes that move money or status go through server functions that check the signed-in user.
+- Photos go to the `item-photos` storage bucket, in a folder named after the user.
+- Chat and notifications update live (Supabase Realtime).
+
+### Sign-in setup (one time, in the Supabase dashboard)
+
+1. Authentication > URL Configuration: set Site URL to `https://ndaktauulacok.github.io/Sewalah/app/` and add `https://ndaktauulacok.github.io/Sewalah/app/**` to Redirect URLs.
+2. Authentication > Emails > Magic Link: add `{{ .Token }}` to the template, so the email carries the 6-digit code as well as the link.
+
+Sign-in is by email (link or 6-digit code). Sign-in by SMS needs an SMS provider such as Twilio, set under Authentication > Sign In / Providers > Phone.
+
+### Payments
+
+Payments run in test mode: pressing Pay marks the booking paid and no money moves. Real FPX, card and e-wallet payments need a Malaysian payment gateway account (for example Billplz or ToyyibPay) and a server function that confirms each payment from the gateway's callback. Cash or DuitNow at pickup works as it is: the owner confirms the pickup in the app.
 
 ## Design system
 

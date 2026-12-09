@@ -40,32 +40,32 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div aria-hidden="true" style="position:absolute;left:-90px;top:430px;width:230px;height:230px;border-radius:50%;background:linear-gradient(135deg,#2BB3A8,#0D4F57);pointer-events:none"></div>
 <div aria-hidden="true" style="position:absolute;right:20px;top:650px;width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#C4ECE8,#5CC4BB);pointer-events:none"></div>
 <div style="position:relative;flex:1;min-height:0;overflow:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><a href="Pinjaman.dc.html" aria-label="{{t.back}}" class="g" style="flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0F1B1E;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a><span style="font-size:16px;font-weight:800;text-align:center;flex:1">{{t.title}}</span><div role="group" aria-label="{{t.langLabel}}" class="g" style="flex:none;height:44px;padding:4px;border-radius:999px;display:flex;gap:2px;box-sizing:border-box"><sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for></div></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><a href="Pinjaman.dc.html?tab=owner" aria-label="{{t.back}}" class="g" style="flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0F1B1E;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a><span style="font-size:16px;font-weight:800;text-align:center;flex:1">{{t.title}}</span><div role="group" aria-label="{{t.langLabel}}" class="g" style="flex:none;height:44px;padding:4px;border-radius:999px;display:flex;gap:2px;box-sizing:border-box"><sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for></div></div>
 <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
-<div class="g" style="border-radius:20px;padding:12px;display:flex;gap:12px;align-items:center"><img src="/_blob/cca7f465268c4c2d1328fe5d1e2bb245" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover;background:#E2EBEA"><div><b style="font-size:16px">{{t.item}}</b><div class="mut">{{t.who}}</div></div></div>
+<div class="g" style="border-radius:20px;padding:12px;display:flex;gap:12px;align-items:center"><img src="{{img}}" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover;background:#E2EBEA"><div><b style="font-size:16px">{{itemName}}</b><div class="mut">{{whoLine}}</div></div></div>
 <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">{{t.compare}}</span>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="display:flex;flex-direction:column;gap:6px"><span class="mut">{{t.atPickup}}</span><img src="/_blob/cca7f465268c4c2d1328fe5d1e2bb245" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#E2EBEA"></div><div style="display:flex;flex-direction:column;gap:6px"><span class="mut">{{t.atReturn}}</span><img src="/_blob/b759b70ab09e24c1e259b6a9fcd50283" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#E2EBEA"></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="display:flex;flex-direction:column;gap:6px"><span class="mut">{{pickLabel}}</span><img src="{{img}}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#E2EBEA"></div><div style="display:flex;flex-direction:column;gap:6px"><span class="mut">{{t.atReturn}}</span><img src="{{retImg}}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#E2EBEA"></div></div>
 <button type="button" class="btn2" onClick="{{addPhoto}}">+ {{photoLabel}}</button></div>
 <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"><legend class="lbl" style="padding:0;margin-bottom:8px">{{t.cond}}</legend>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{conds}}" as="c" hint-placeholder-count="3"><button type="button" class="chip" aria-pressed="{{c.sel}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div></fieldset>
 <sc-if value="{{damaged}}" hint-placeholder-val="{{ false }}">
 <div class="g" style="border-radius:16px;padding:10px 10px 10px 16px;display:flex;align-items:center;justify-content:space-between"><span style="font-size:15px;font-weight:700">{{t.deduct}}</span><div style="display:flex;align-items:center;gap:10px"><button type="button" onClick="{{less}}" aria-label="{{t.lessL}}" style="width:44px;height:44px;border-radius:50%;border:1px solid #C8D3D4;background:transparent;font:inherit;font-size:20px;cursor:pointer">−</button><b aria-live="polite" style="min-width:56px;text-align:center">RM{{s.cut}}</b><button type="button" onClick="{{more}}" aria-label="{{t.moreL}}" style="width:44px;height:44px;border-radius:50%;border:1px solid #C8D3D4;background:transparent;font:inherit;font-size:20px;cursor:pointer">+</button></div></div>
-<label for="why" class="lbl">{{t.why}}</label><textarea id="why" class="fld" rows="2" placeholder="{{t.whyPh}}"></textarea>
+<label for="why" class="lbl">{{t.why}}</label><textarea id="why" class="fld" rows="2" placeholder="{{t.whyPh}}" value="{{s.why}}" onInput="{{onWhy}}"></textarea>
 </sc-if>
-<div class="g" style="border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;row-gap:6px;font-size:15px;color:#48575A"><span>{{t.held}}</span><b style="color:#0F1B1E">RM50</b><span>{{t.deduct}}</span><b style="color:#B23A1E">−RM{{s.cut}}</b><span style="border-top:1px solid #DBE3E3;padding-top:8px;color:#0F1B1E;font-weight:800">{{t.back2}}</span><b style="border-top:1px solid #DBE3E3;padding-top:8px;font-size:18px;color:#0D4F57">RM{{refund}}</b></div>
-<button type="button" class="btn" onClick="{{confirm}}">{{t.confirm}}</button>
+<div class="g" style="border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;row-gap:6px;font-size:15px;color:#48575A"><span>{{t.held}}</span><b style="color:#0F1B1E">RM{{dep}}</b><span>{{t.deduct}}</span><b style="color:#B23A1E">−RM{{s.cut}}</b><span style="border-top:1px solid #DBE3E3;padding-top:8px;color:#0F1B1E;font-weight:800">{{t.back2}}</span><b style="border-top:1px solid #DBE3E3;padding-top:8px;font-size:18px;color:#0D4F57">RM{{refund}}</b></div>
+<button type="button" class="btn" onClick="{{confirm}}" disabled="{{busy}}">{{t.confirm}}</button>
 <button type="button" class="btn2" onClick="{{openDispute}}">{{t.dispute}}</button>
 </sc-if>
-<sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div class="g" style="border-radius:22px;padding:8px 20px 20px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:24px 8px"><span style="width:72px;height:72px;border-radius:50%;background:#E2F5F3;color:#0D4F57;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span><h2 style="margin:0;font-size:24px;font-weight:800">{{t.doneH}}</h2><p class="mut" style="margin:0;font-size:15px">{{doneP}}</p></div><a href="Ulasan.dc.html" class="btn">{{t.review}}</a><a href="Pinjaman.dc.html" class="btn2">{{t.rentals}}</a></div></sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div class="g" style="border-radius:22px;padding:8px 20px 20px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:24px 8px"><span style="width:72px;height:72px;border-radius:50%;background:#E2F5F3;color:#0D4F57;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span><h2 style="margin:0;font-size:24px;font-weight:800">{{t.doneH}}</h2><p class="mut" style="margin:0;font-size:15px">{{doneP}}</p></div><a href="{{reviewHref}}" class="btn">{{reviewLabel}}</a><a href="Pinjaman.dc.html" class="btn2">{{t.rentals}}</a></div></sc-if>
 <sc-if value="{{disputeOpen}}" hint-placeholder-val="{{ false }}">
 <form onSubmit="{{sendDispute}}" class="g" style="border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px">
 <h2 style="margin:0;font-size:22px;font-weight:800">{{t.dH}}</h2><p class="mut" style="margin:0">{{t.dP}}</p>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{reasons}}" as="r" hint-placeholder-count="4"><button type="button" class="chip" aria-pressed="{{r.sel}}" onClick="{{r.pick}}">{{r.label}}</button></sc-for></div>
-<label for="dn" class="lbl">{{t.dNote}}</label><textarea id="dn" class="fld" rows="3"></textarea>
+<label for="dn" class="lbl">{{t.dNote}}</label><textarea id="dn" class="fld" rows="3" value="{{s.dnote}}" onInput="{{onDn}}"></textarea>
 <button type="submit" class="btn">{{t.dSend}}</button><button type="button" class="btn2" onClick="{{closeDispute}}">{{t.cancel}}</button>
 </form>
 </sc-if>
-<sc-if value="{{disputeSent}}" hint-placeholder-val="{{ false }}"><div class="g" style="border-radius:22px;padding:8px 20px 20px"><div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:24px 8px"><span style="width:72px;height:72px;border-radius:50%;background:#E2F5F3;color:#0D4F57;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span><h2 style="margin:0;font-size:24px;font-weight:800">{{t.dDoneH}}</h2><p class="mut" style="margin:0;font-size:15px">{{t.dDoneP}}</p></div></div></sc-if>
+<sc-if value="{{disputeSent}}" hint-placeholder-val="{{ false }}"><div class="g" style="border-radius:22px;padding:8px 20px 20px"><div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:24px 8px"><span style="width:72px;height:72px;border-radius:50%;background:#E2F5F3;color:#0D4F57;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span><h2 style="margin:0;font-size:24px;font-weight:800">{{t.dDoneH}}</h2><p class="mut" style="margin:0;font-size:15px">{{dDoneP}}</p></div></div></sc-if>
 </div>
 
 </div>
@@ -82,10 +82,45 @@ class Component extends DCLogic {
     this.mounted = true;
     this.onStore = (e) => { if (e.key === 'sewalah-lang' && this.mounted) this.setState({ lang: e.newValue === 'ms' ? 'ms' : 'en' }); };
     window.addEventListener('storage', this.onStore);
+    if (window.SW) this.load();
   }
   componentWillUnmount() { this.mounted = false; clearTimeout(this.tm); window.removeEventListener('storage', this.onStore); }
   setLang(l) { this.setState({ lang: l }); try { localStorage.setItem('sewalah-lang', l); } catch (_) {} }
 
+  async load() {
+    const m = await SW.guard(); if (!m) return;
+    const id = SW.param('b'); if (!id) { location.href = 'Pinjaman.html?tab=owner'; return; }
+    const bk = await SW.run(() => SW.booking(id));
+    if (!bk || !this.mounted) return;
+    if (bk.role !== 'owner') { location.href = 'Pinjaman.html'; return; }
+    const view = bk.status === 'returned' ? 'done' : bk.status === 'disputed' ? 'sent' : 'open';
+    const ci = ['as_before', 'minor_wear', 'damaged'].indexOf(bk.condition);
+    this.setState({ bk, view, comm: m.community && m.community.name, photos: 0, photoUrls: [], cond: ci < 0 ? 0 : ci, cut: Number(bk.deduction) || 0 });
+  }
+  async addPhoto() {
+    if (!window.SW) { this.setState({ photos: this.state.photos + 1 }); return; }
+    if (!this.state.bk) { SW.toast(this.state.lang === 'ms' ? 'Masih memuatkan, cuba sebentar lagi.' : 'Still loading. Try again in a moment.'); return; }
+    const f = await SW.pickFile(); if (!f) return;
+    const url = await SW.run(() => SW.uploadPhoto(f));
+    if (url && this.mounted) this.setState({ photoUrls: [...this.state.photoUrls, url], photos: this.state.photoUrls.length + 1 });
+  }
+  async confirm(cut) {
+    const s = this.state;
+    if (!window.SW) { this.setState({ view: 'done' }); return; }
+    if (!s.bk) { SW.toast(this.state.lang === 'ms' ? 'Masih memuatkan, cuba sebentar lagi.' : 'Still loading. Try again in a moment.'); return; }
+    if (s.bk.status !== 'picked_up') { SW.toast(s.lang === 'ms' ? 'Barang belum diambil, jadi belum boleh disahkan pulang.' : 'The item has not been picked up yet, so the return cannot be confirmed.'); return; }
+    this.setState({ busy: true });
+    const ok = await SW.run(() => SW.returnCheck(s.bk.id, ['as_before', 'minor_wear', 'damaged'][s.cond], cut, s.why || '', s.photoUrls).then(() => true));
+    if (this.mounted) this.setState({ busy: false, view: ok ? 'done' : 'open' });
+  }
+  async sendDispute() {
+    const s = this.state;
+    if (!window.SW) { this.setState({ view: 'sent' }); return; }
+    if (!s.bk) { SW.toast(this.state.lang === 'ms' ? 'Masih memuatkan, cuba sebentar lagi.' : 'Still loading. Try again in a moment.'); return; }
+    const reason = ['damaged', 'missing_parts', 'late', 'other'][s.reason];
+    const ok = await SW.run(() => SW.dispute(s.bk.id, reason, s.dnote || '').then(() => true));
+    if (ok && this.mounted) this.setState({ view: 'sent' });
+  }
   renderVals() {
     const s = this.state, lang = s.lang;
     const T = {
@@ -107,16 +142,23 @@ class Component extends DCLogic {
     const langs = [{ code: 'en', label: 'EN', name: 'English' }, { code: 'ms', label: 'BM', name: 'Bahasa Melayu' }].map((x) => ({ ...x, sel: x.code === lang ? 'true' : 'false', bg: x.code === lang ? '#0F1B1E' : 'transparent', ink: x.code === lang ? '#FFFFFF' : '#5A686B', pick: () => this.setLang(x.code) }));
     const set = (o) => this.setState(o);
     const val = (k) => (e) => this.setState({ [k]: e.target.value });
-    const damaged = s.cond === 2, cut = damaged ? s.cut : 0;
-    return { t, langs, nav, s: { ...s, cut },
+    const damaged = s.cond === 2, cut = damaged ? s.cut : 0, bk = s.bk, ms = lang === 'ms';
+    const depN = bk ? Number(bk.deposit) : 50, other = bk ? bk.otherName : 'Daniel W.';
+    const fix = (str) => str.replace(/Daniel W\./g, other).replace(/Taman Melati/g, s.comm || 'Taman Melati');
+    const L = bk ? { img: bk.img, itemName: bk.itemName, pickLabel: ms ? 'Gambar iklan' : 'Listing photo',
+      whoLine: (ms ? 'Disewa oleh ' : 'Rented by ') + other + ' · ' + (ms ? 'pulang ' : 'due back ') + SW.fmtDate(bk.returnBy, lang),
+      retImg: s.photoUrls && s.photoUrls.length ? s.photoUrls[s.photoUrls.length - 1] : bk.img, reviewHref: 'Ulasan.dc.html?b=' + bk.id }
+      : { img: '/_blob/cca7f465268c4c2d1328fe5d1e2bb245', itemName: t.item, whoLine: t.who, pickLabel: t.atPickup, retImg: '/_blob/b759b70ab09e24c1e259b6a9fcd50283', reviewHref: 'Ulasan.dc.html' };
+    return { t, langs, nav, s: { ...s, cut }, ...L, dep: depN, busy: !!s.busy, reviewLabel: fix(t.review), dDoneP: fix(t.dDoneP),
+      onWhy: val('why'), onDn: val('dnote'),
       open: s.view === 'open', done: s.view === 'done', disputeOpen: s.view === 'dispute', disputeSent: s.view === 'sent',
-      photoLabel: s.photos > 1 ? t.photoN(s.photos) : t.photo, addPhoto: () => set({ photos: s.photos + 1 }),
-      conds: t.conds.map((label, i) => ({ label, sel: i === s.cond ? 'true' : 'false', pick: () => set({ cond: i, cut: i === 2 ? Math.max(s.cut, 20) : 0 }) })),
-      damaged, less: () => set({ cut: Math.max(0, s.cut - 5) }), more: () => set({ cut: Math.min(50, s.cut + 5) }),
-      refund: 50 - cut, doneP: t.doneP(50 - cut),
-      confirm: () => set({ view: 'done' }), openDispute: () => set({ view: 'dispute' }), closeDispute: () => set({ view: 'open' }),
+      photoLabel: s.photos > 1 ? t.photoN(s.photos) : t.photo, addPhoto: () => this.addPhoto(),
+      conds: t.conds.map((label, i) => ({ label, sel: i === s.cond ? 'true' : 'false', pick: () => set({ cond: i, cut: i === 2 ? Math.min(depN, Math.max(s.cut, 20)) : 0 }) })),
+      damaged, less: () => set({ cut: Math.max(0, s.cut - 5) }), more: () => set({ cut: Math.min(depN, s.cut + 5) }),
+      refund: depN - cut, doneP: fix(t.doneP(depN - cut)),
+      confirm: () => this.confirm(cut), openDispute: () => set({ view: 'dispute' }), closeDispute: () => set({ view: 'open' }),
       reasons: t.reasons.map((label, i) => ({ label, sel: i === s.reason ? 'true' : 'false', pick: () => set({ reason: i }) })),
-      sendDispute: (e) => { e.preventDefault(); set({ view: 'sent' }); } };
+      sendDispute: (e) => { e.preventDefault(); this.sendDispute(); } };
   }
 }
 </script>

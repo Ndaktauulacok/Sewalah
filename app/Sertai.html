@@ -56,7 +56,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <label for="cd" class="lbl">{{t.code}}</label>
 <input id="cd" class="fld" type="text" autocapitalize="characters" placeholder="SWL-7K3Q" value="{{s.code}}" onInput="{{onCode}}" style="font-weight:800;letter-spacing:.08em;text-transform:uppercase">
 <sc-if value="{{showCodeErr}}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#B23A1E">{{t.codeErr}}</span></sc-if>
-<button type="submit" class="btn">{{t.joinBtn}}</button>
+<button type="submit" class="btn" disabled="{{s.busy}}">{{t.joinBtn}}</button>
 </form>
 </sc-if>
 <sc-if value="{{joined}}" hint-placeholder-val="{{ false }}"><div class="g" style="border-radius:22px;padding:8px 20px 20px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:24px 8px"><span style="width:72px;height:72px;border-radius:50%;background:#E2F5F3;color:#0D4F57;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span><h2 style="margin:0;font-size:24px;font-weight:800">{{t.joinedH}}</h2><p class="mut" style="margin:0;font-size:15px">{{t.joinedP}}</p></div><a href="Komuniti.html" class="btn">{{t.see}}</a></div></sc-if>
@@ -71,13 +71,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <label for="ar" class="lbl">{{t.area}}</label>
 <input id="ar" class="fld" type="text" placeholder="{{t.areaPh}}" value="{{s.area}}" onInput="{{onArea}}">
 <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:#48575A;cursor:pointer"><input type="checkbox" checked="{{s.approve}}" onChange="{{toggleApprove}}" style="width:20px;height:20px;margin:0;accent-color:#138A8A">{{t.approve}}</label>
-<button type="submit" class="btn">{{t.createBtn}}</button>
+<button type="submit" class="btn" disabled="{{s.busy}}">{{t.createBtn}}</button>
 </form>
 </sc-if>
 <sc-if value="{{created}}" hint-placeholder-val="{{ false }}">
 <div class="g" style="border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;text-align:center">
 <span class="mut">{{t.inviteL}}</span>
-<b style="font-size:34px;letter-spacing:.1em">SWL-7K3Q</b>
+<b style="font-size:34px;letter-spacing:.1em">{{codeV}}</b>
 <span class="mut">{{createdP}}</span>
 <a href="{{waHref}}" target="_blank" rel="noopener" class="btn">{{t.share}}</a>
 <button type="button" onClick="{{copy}}" class="btn2" aria-live="polite">{{copyLabel}}</button>
@@ -94,16 +94,38 @@ class Component extends DCLogic {
     super(props);
     let lang = 'en';
     try { if (localStorage.getItem('sewalah-lang') === 'ms') lang = 'ms'; } catch (_) {}
-    this.state = Object.assign({ lang }, { tab: 0, code: '', tried: false, joined: false, name: '', type: 0, area: '', approve: true, tried2: false, created: false, copied: false });
+    this.state = Object.assign({ lang }, { tab: 0, code: '', tried: false, joined: false, name: '', type: 0, area: '', approve: true, tried2: false, created: false, copied: false, busy: false, newCode: '', joinedName: '', pendingOnly: false });
   }
   componentDidMount() {
     this.mounted = true;
     this.onStore = (e) => { if (e.key === 'sewalah-lang' && this.mounted) this.setState({ lang: e.newValue === 'ms' ? 'ms' : 'en' }); };
     window.addEventListener('storage', this.onStore);
+    if (window.SW) this.load();
   }
   componentWillUnmount() { this.mounted = false; clearTimeout(this.tm); window.removeEventListener('storage', this.onStore); }
   setLang(l) { this.setState({ lang: l }); try { localStorage.setItem('sewalah-lang', l); } catch (_) {} }
 
+  async load() {
+    const m = await SW.guard({ community: false }); if (!m) return;
+    const code = SW.param('code'); if (code) this.setState({ code });
+    if (m.community && !code) { location.replace('Komuniti.html'); return; }
+    if (m.pending) this.setState({ joined: true, joinedName: m.pending.communities ? m.pending.communities.name : '', pendingOnly: true });
+  }
+  async join(code) {
+    this.setState({ busy: true });
+    const r = await SW.run(() => SW.joinCommunity(code));
+    this.setState({ busy: false });
+    if (!r) return;
+    if (r.status === 'active') { location.href = 'Komuniti.html'; return; }
+    this.setState({ joined: true, joinedName: r.name, pendingOnly: true });
+  }
+  async create() {
+    const s = this.state, types = ['Taman', 'Apartment', 'Kampung', 'Office', 'Campus', 'Other'];
+    this.setState({ busy: true });
+    const c = await SW.run(() => SW.createCommunity({ name: s.name.trim(), kind: types[s.type], area: s.area.trim(), approve: s.approve }));
+    this.setState({ busy: false });
+    if (c) this.setState({ created: true, newCode: c.code });
+  }
   renderVals() {
     const s = this.state, lang = s.lang;
     const T = {
@@ -111,12 +133,12 @@ class Component extends DCLogic {
     joinedH: 'Welcome to Taman Melati', joinedP: 'An admin approves new members, usually within a day. You can browse items now.', see: 'See items near you',
     createH: 'Create a community', name: 'Community name', namePh: 'e.g. Taman Melati', nameErr: 'Give your community a name.', type: 'Type of community', types: ['Taman', 'Apartment', 'Kampung', 'Office', 'Campus', 'Other'], area: 'Area', areaPh: 'e.g. Setapak, Kuala Lumpur',
     approve: 'I approve new members before they can rent or list items', createBtn: 'Create community', inviteL: 'Your invite code', createdP: (n) => 'Share it with neighbours in ' + n + '. You are the admin.', share: 'Share on WhatsApp', copy: 'Copy code', copied: 'Code copied', admin: 'Open community admin',
-    wa: (n) => 'Join ' + n + ' on Sewalah to rent things from neighbours. Invite code: SWL-7K3Q' },
+    wa: (n, c) => 'Join ' + n + ' on Sewalah to rent things from neighbours. Invite code: ' + c + ' ' + location.origin + location.pathname.replace(/[^/]*$/, 'Sertai.html') },
   ms: { title: 'Komuniti', tabs: ['Sertai', 'Cipta'], joinH: 'Sertai komuniti anda', joinP: 'Minta kod jemputan daripada jiran atau admin komuniti.', code: 'Kod jemputan', codeErr: 'Kod jemputan berbentuk SWL-7K3Q.', joinBtn: 'Sertai komuniti',
     joinedH: 'Selamat datang ke Taman Melati', joinedP: 'Admin luluskan ahli baru, biasanya dalam sehari. Anda boleh lihat barang sekarang.', see: 'Lihat barang berdekatan',
     createH: 'Cipta komuniti', name: 'Nama komuniti', namePh: 'Contoh: Taman Melati', nameErr: 'Beri nama untuk komuniti anda.', type: 'Jenis komuniti', types: ['Taman', 'Apartmen', 'Kampung', 'Pejabat', 'Kampus', 'Lain-lain'], area: 'Kawasan', areaPh: 'Contoh: Setapak, Kuala Lumpur',
     approve: 'Saya luluskan ahli baru sebelum mereka boleh sewa atau senaraikan barang', createBtn: 'Cipta komuniti', inviteL: 'Kod jemputan anda', createdP: (n) => 'Kongsi dengan jiran di ' + n + '. Anda ialah admin.', share: 'Kongsi di WhatsApp', copy: 'Salin kod', copied: 'Kod disalin', admin: 'Buka admin komuniti',
-    wa: (n) => 'Sertai ' + n + ' di Sewalah untuk sewa barang dari jiran. Kod jemputan: SWL-7K3Q' }
+    wa: (n, c) => 'Sertai ' + n + ' di Sewalah untuk sewa barang dari jiran. Kod jemputan: ' + c + ' ' + location.origin + location.pathname.replace(/[^/]*$/, 'Sertai.html') }
 };
     const t = Object.assign({ code: lang, langLabel: lang === 'ms' ? 'Bahasa' : 'Language', navLabel: lang === 'ms' ? 'Navigasi aplikasi' : 'App navigation', back: lang === 'ms' ? 'Kembali' : 'Back' }, T[lang]);
     const nav = [];
@@ -124,22 +146,27 @@ class Component extends DCLogic {
     const set = (o) => this.setState(o);
     const val = (k) => (e) => this.setState({ [k]: e.target.value });
     const okCode = /^SWL-[A-Z0-9]{4}$/.test(s.code.trim().toUpperCase());
-    const cname = s.name.trim() || 'Taman Melati';
+    const cname = s.name.trim() || 'Taman Melati', codeV = s.newCode || 'SWL-7K3Q', ms = lang === 'ms';
+    if (s.joinedName) Object.assign(t, { joinedH: (ms ? 'Selamat datang ke ' : 'Welcome to ') + s.joinedName,
+      joinedP: s.pendingOnly ? (ms ? 'Admin perlu luluskan anda dulu. Kami beritahu bila siap; muat semula halaman ini nanti.' : 'An admin needs to approve you first. We will tell you when it is done; reload this page later.') : (ms ? 'Anda kini ahli. Mula menyewa.' : 'You are a member now. Start renting.') });
     return { t, langs, nav, s,
       tabs: t.tabs.map((label, i) => ({ label, sel: i === s.tab ? 'true' : 'false', pick: () => set({ tab: i }) })),
       joinOpen: s.tab === 0 && !s.joined, joined: s.tab === 0 && s.joined, createOpen: s.tab === 1 && !s.created, created: s.tab === 1 && s.created,
       onCode: val('code'), showCodeErr: s.tried && !okCode,
-      join: (e) => { e.preventDefault(); if (okCode) set({ joined: true }); else set({ tried: true }); },
+      join: (e) => { e.preventDefault(); if (!okCode) { set({ tried: true }); return; } if (window.SW) this.join(s.code.trim().toUpperCase()); else set({ joined: true }); },
       onName: val('name'), onArea: val('area'), showNameErr: s.tried2 && !s.name.trim(),
       types: t.types.map((label, i) => ({ label, sel: i === s.type ? 'true' : 'false', pick: () => set({ type: i }) })),
       toggleApprove: () => set({ approve: !s.approve }),
-      create: (e) => { e.preventDefault(); if (s.name.trim()) set({ created: true }); else set({ tried2: true }); },
-      createdP: t.createdP(cname), waHref: 'https://wa.me/?text=' + encodeURIComponent(t.wa(cname)),
+      create: (e) => { e.preventDefault(); if (!s.name.trim()) { set({ tried2: true }); return; } if (window.SW) this.create(); else set({ created: true }); },
+      createdP: t.createdP(cname), waHref: 'https://wa.me/?text=' + encodeURIComponent(t.wa(cname, codeV)), codeV,
       copyLabel: s.copied ? t.copied : t.copy,
-      copy: () => { try { navigator.clipboard && navigator.clipboard.writeText('SWL-7K3Q'); } catch (_) {} set({ copied: true }); } };
+      copy: () => { try { navigator.clipboard && navigator.clipboard.writeText(codeV); } catch (_) {} set({ copied: true }); } };
   }
 }
 </script>
+<script src="vendor/supabase-2.120.0.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
 <script src="runtime.js"></script>
 </body>
 </html>

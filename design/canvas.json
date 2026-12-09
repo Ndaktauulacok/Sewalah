@@ -147,6 +147,22 @@
       "h": 844,
       "title": "Terms and privacy",
       "is_interactive": true
+    },
+    "Simpan.dc.html": {
+      "x": 5390,
+      "y": 1920,
+      "w": 390,
+      "h": 844,
+      "title": "Saved items",
+      "is_interactive": true
+    },
+    "Tetapan.dc.html": {
+      "x": 5860,
+      "y": 1920,
+      "w": 390,
+      "h": 844,
+      "title": "Settings",
+      "is_interactive": true
     }
   },
   "order": [
@@ -166,7 +182,9 @@
     "Notifikasi.dc.html",
     "Peta.dc.html",
     "Admin.dc.html",
-    "Terma.dc.html"
+    "Terma.dc.html",
+    "Simpan.dc.html",
+    "Tetapan.dc.html"
   ],
   "notes": {
     "title": {

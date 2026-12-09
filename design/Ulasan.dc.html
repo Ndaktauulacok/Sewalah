@@ -43,18 +43,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><a href="Pinjaman.dc.html" aria-label="{{t.back}}" class="g" style="flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0F1B1E;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a><span style="font-size:16px;font-weight:800;text-align:center;flex:1">{{t.title}}</span><div role="group" aria-label="{{t.langLabel}}" class="g" style="flex:none;height:44px;padding:4px;border-radius:999px;display:flex;gap:2px;box-sizing:border-box"><sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for></div></div>
 <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
 <form onSubmit="{{submit}}" novalidate style="display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span aria-hidden="true" style="width:72px;height:72px;border-radius:50%;background:#138A8A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700">NA</span><h1 style="margin:0;font-size:24px;font-weight:800">{{t.h1}}</h1><span class="mut">{{t.sub}}</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span aria-hidden="true" style="width:72px;height:72px;border-radius:50%;background:#138A8A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700">{{ini}}</span><h1 style="margin:0;font-size:24px;font-weight:800">{{h1}}</h1><span class="mut">{{sub}}</span></div>
 <fieldset class="g" style="margin:0;border-radius:20px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px"><legend style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{t.rate}}</legend>
 <div style="display:flex;gap:6px"><sc-for list="{{stars}}" as="st" hint-placeholder-count="5"><button type="button" aria-label="{{st.label}}" aria-pressed="{{st.sel}}" onClick="{{st.pick}}" style="width:48px;height:48px;border:0;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="{{st.fill}}" stroke="{{st.stroke}}" stroke-width="1.5" stroke-linejoin="round"></path></svg></button></sc-for></div>
 <b aria-live="polite" style="font-size:15px">{{rateWord}}</b>
 <sc-if value="{{showErr}}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#B23A1E">{{t.err}}</span></sc-if></fieldset>
 <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">{{t.good}}</span><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{tags}}" as="tg" hint-placeholder-count="5"><button type="button" class="chip" aria-pressed="{{tg.sel}}" onClick="{{tg.pick}}">{{tg.label}}</button></sc-for></div></div>
-<label for="cm" class="lbl">{{t.comment}}</label><textarea id="cm" class="fld" rows="3" placeholder="{{t.commentPh}}"></textarea>
-<span class="mut">{{t.public}}</span>
-<button type="submit" class="btn">{{t.post}}</button>
+<label for="cm" class="lbl">{{t.comment}}</label><textarea id="cm" class="fld" rows="3" placeholder="{{t.commentPh}}" value="{{s.comment}}" onInput="{{onComment}}"></textarea>
+<span class="mut">{{pub}}</span>
+<button type="submit" class="btn" disabled="{{busy}}">{{t.post}}</button>
 </form>
 </sc-if>
-<sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div class="g" style="border-radius:22px;padding:8px 20px 20px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:24px 8px"><span style="width:72px;height:72px;border-radius:50%;background:#E2F5F3;color:#0D4F57;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span><h2 style="margin:0;font-size:24px;font-weight:800">{{t.doneH}}</h2><p class="mut" style="margin:0;font-size:15px">{{t.doneP}}</p></div><a href="Komuniti.dc.html" class="btn">{{t.more}}</a></div></sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div class="g" style="border-radius:22px;padding:8px 20px 20px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:24px 8px"><span style="width:72px;height:72px;border-radius:50%;background:#E2F5F3;color:#0D4F57;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span><h2 style="margin:0;font-size:24px;font-weight:800">{{t.doneH}}</h2><p class="mut" style="margin:0;font-size:15px">{{doneP}}</p></div><a href="Komuniti.dc.html" class="btn">{{t.more}}</a></div></sc-if>
 </div>
 
 </div>
@@ -71,10 +71,28 @@ class Component extends DCLogic {
     this.mounted = true;
     this.onStore = (e) => { if (e.key === 'sewalah-lang' && this.mounted) this.setState({ lang: e.newValue === 'ms' ? 'ms' : 'en' }); };
     window.addEventListener('storage', this.onStore);
+    if (window.SW) this.load();
   }
   componentWillUnmount() { this.mounted = false; clearTimeout(this.tm); window.removeEventListener('storage', this.onStore); }
   setLang(l) { this.setState({ lang: l }); try { localStorage.setItem('sewalah-lang', l); } catch (_) {} }
 
+  async load() {
+    const m = await SW.guard(); if (!m) return;
+    const id = SW.param('b'); if (!id) { location.href = 'Pinjaman.html'; return; }
+    const bk = await SW.run(() => SW.booking(id));
+    if (!bk || !this.mounted) return;
+    this.setState({ bk, comm: m.community && m.community.name, done: bk.reviewed });
+    if (bk.status !== 'returned' && !bk.reviewed) SW.toast(this.state.lang === 'ms' ? 'Anda boleh beri ulasan selepas barang dipulangkan.' : 'You can review once the item is returned.');
+  }
+  async post() {
+    const s = this.state;
+    if (!window.SW) { this.setState({ done: true }); return; }
+    if (!s.bk) { SW.toast(this.state.lang === 'ms' ? 'Masih memuatkan, cuba sebentar lagi.' : 'Still loading. Try again in a moment.'); return; }
+    const tags = s.tags.map((i) => ['on_time', 'as_described', 'clean', 'friendly', 'easy_pickup'][i]);
+    this.setState({ busy: true });
+    const ok = await SW.run(() => SW.review(s.bk.id, s.rating, tags, s.comment || '').then(() => true));
+    if (this.mounted) this.setState({ busy: false, done: !!ok });
+  }
   renderVals() {
     const s = this.state, lang = s.lang;
     const T = {
@@ -90,11 +108,16 @@ class Component extends DCLogic {
     const langs = [{ code: 'en', label: 'EN', name: 'English' }, { code: 'ms', label: 'BM', name: 'Bahasa Melayu' }].map((x) => ({ ...x, sel: x.code === lang ? 'true' : 'false', bg: x.code === lang ? '#0F1B1E' : 'transparent', ink: x.code === lang ? '#FFFFFF' : '#5A686B', pick: () => this.setLang(x.code) }));
     const set = (o) => this.setState(o);
     const val = (k) => (e) => this.setState({ [k]: e.target.value });
-    return { t, langs, nav, open: !s.done, done: s.done,
+    const bk = s.bk, ms = lang === 'ms';
+    const fix = (str) => str.replace(/Nurul A\./g, bk ? bk.otherName : 'Nurul A.').replace(/Taman Melati/g, s.comm || 'Taman Melati');
+    const L = bk ? { ini: bk.otherIni,
+      h1: bk.role === 'renter' ? (ms ? 'Bagaimana sewa dengan ' : 'How was renting from ') + bk.otherName + '?' : (ms ? 'Bagaimana pinjamkan kepada ' : 'How was lending to ') + bk.otherName + '?',
+      sub: bk.itemName + ' · ' + SW.fmtDate(bk.start, lang) + ' – ' + SW.fmtDate(bk.end, lang) } : { ini: 'NA', h1: t.h1, sub: t.sub };
+    return { t, langs, nav, open: !s.done, done: s.done, s, ...L, pub: fix(t.public), doneP: fix(t.doneP), busy: !!s.busy, onComment: val('comment'),
       stars: [1, 2, 3, 4, 5].map((n) => ({ label: t.starL(n), sel: n === s.rating ? 'true' : 'false', fill: n <= s.rating ? '#FF6B4A' : 'transparent', stroke: n <= s.rating ? '#FF6B4A' : '#89969A', pick: () => set({ rating: n }) })),
       rateWord: t.words[s.rating], showErr: s.tried && !s.rating,
       tags: t.tagList.map((label, i) => ({ label, sel: s.tags.includes(i) ? 'true' : 'false', pick: () => set({ tags: s.tags.includes(i) ? s.tags.filter((x) => x !== i) : [...s.tags, i] }) })),
-      submit: (e) => { e.preventDefault(); if (s.rating) set({ done: true }); else set({ tried: true }); } };
+      submit: (e) => { e.preventDefault(); if (s.rating) this.post(); else set({ tried: true }); } };
   }
 }
 </script>

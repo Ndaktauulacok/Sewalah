@@ -48,23 +48,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div aria-hidden="true" style="position:absolute;left:-90px;top:430px;width:230px;height:230px;border-radius:50%;background:linear-gradient(135deg,#2BB3A8,#0D4F57);pointer-events:none"></div>
 <div aria-hidden="true" style="position:absolute;right:20px;top:650px;width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#C4ECE8,#5CC4BB);pointer-events:none"></div>
 <div style="position:relative;flex:1;min-height:0;overflow:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><a href="Barang.html" aria-label="{{t.back}}" class="g" style="flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0F1B1E;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a><span style="font-size:16px;font-weight:800;text-align:center;flex:1">{{t.title}}</span><div role="group" aria-label="{{t.langLabel}}" class="g" style="flex:none;height:44px;padding:4px;border-radius:999px;display:flex;gap:2px;box-sizing:border-box"><sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for></div></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><a href="{{backHref}}" aria-label="{{t.back}}" class="g" style="flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0F1B1E;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a><span style="font-size:16px;font-weight:800;text-align:center;flex:1">{{t.title}}</span><div role="group" aria-label="{{t.langLabel}}" class="g" style="flex:none;height:44px;padding:4px;border-radius:999px;display:flex;gap:2px;box-sizing:border-box"><sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for></div></div>
 <sc-if value="{{notPaid}}" hint-placeholder-val="{{ true }}">
-<div class="g" style="border-radius:20px;padding:12px;display:flex;gap:12px;align-items:center"><img src="../assets/photos/drill.webp" alt="" style="width:72px;height:72px;border-radius:12px;object-fit:cover;background:#E2EBEA"><div style="min-width:0"><b style="font-size:16px">{{t.item}}</b><div class="mut">{{t.dates}}</div><div class="mut">Nurul A. · {{t.pickup}}</div></div></div>
+<div class="g" style="border-radius:20px;padding:12px;display:flex;gap:12px;align-items:center"><img src="{{img}}" alt="" style="width:72px;height:72px;border-radius:12px;object-fit:cover;background:#E2EBEA"><div style="min-width:0"><b style="font-size:16px">{{itemName}}</b><div class="mut">{{dates}}</div><div class="mut">{{owner}} · {{t.pickup}}</div></div></div>
 <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">{{t.method}}</span>
 <sc-for list="{{methods}}" as="m" hint-placeholder-count="4"><button type="button" aria-pressed="{{m.sel}}" onClick="{{m.pick}}" style="min-height:56px;padding:10px 14px;border-radius:14px;border:1.5px solid {{m.border}};background:{{m.bg}};color:#0F1B1E;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:20px;height:20px;border-radius:50%;border:2px solid {{m.ring}};box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none"><span style="width:10px;height:10px;border-radius:50%;background:{{m.dot}}"></span></span><span style="display:flex;flex-direction:column"><b style="font-size:15px">{{m.label}}</b><span class="mut">{{m.hint}}</span></span></button></sc-for>
 </div>
 <sc-if value="{{isFpx}}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">{{t.bank}}</span><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{banks}}" as="bk" hint-placeholder-count="5"><button type="button" class="chip" aria-pressed="{{bk.sel}}" onClick="{{bk.pick}}">{{bk.label}}</button></sc-for></div></div></sc-if>
 <div class="g" style="border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;row-gap:6px;font-size:15px;color:#48575A">
-<span>{{t.rent}}</span><b style="color:#0F1B1E">RM16</b><span>{{t.dep}}</span><b style="color:#0F1B1E">RM50</b><span>{{t.fee}}</span><b style="color:#0D4F57">RM0</b>
-<span style="border-top:1px solid #DBE3E3;padding-top:8px;color:#0F1B1E;font-weight:800">{{t.total}}</span><b style="border-top:1px solid #DBE3E3;padding-top:8px;color:#0F1B1E;font-size:18px">RM66</b></div>
+<span>{{rentLabel}}</span><b style="color:#0F1B1E">{{rentS}}</b><span>{{t.dep}}</span><b style="color:#0F1B1E">{{depS}}</b><span>{{t.fee}}</span><b style="color:#0D4F57">RM0</b>
+<span style="border-top:1px solid #DBE3E3;padding-top:8px;color:#0F1B1E;font-weight:800">{{t.total}}</span><b style="border-top:1px solid #DBE3E3;padding-top:8px;color:#0F1B1E;font-size:18px">{{totalS}}</b></div>
 <p class="mut" style="margin:0">{{note}}</p>
-<button type="button" onClick="{{pay}}" class="btn">{{payLabel}}</button>
+<button type="button" onClick="{{pay}}" class="btn" disabled="{{busy}}">{{payLabel}}</button>
 </sc-if>
 <sc-if value="{{paid}}" hint-placeholder-val="{{ false }}">
 <div class="g" style="border-radius:22px;padding:8px 20px 20px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:24px 8px"><span style="width:72px;height:72px;border-radius:50%;background:#E2F5F3;color:#0D4F57;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span><h2 style="margin:0;font-size:24px;font-weight:800">{{doneH}}</h2><p class="mut" style="margin:0;font-size:15px">{{doneP}}</p></div>
-<div style="border-radius:14px;background:rgba(255,255,255,.6);border:1px solid #DBE3E3;padding:12px 14px;display:grid;grid-template-columns:1fr auto;row-gap:4px;font-size:14px;color:#48575A"><span>{{t.ref}}</span><b style="color:#0F1B1E">SW-0418</b><span>{{t.method}}</span><b style="color:#0F1B1E">{{methodName}}</b><span>{{t.total}}</span><b style="color:#0F1B1E">RM66</b></div>
-<a href="Chat.html" class="btn">{{t.chat}}</a><a href="Pinjaman.html" class="btn2">{{t.rentals}}</a></div>
+<div style="border-radius:14px;background:rgba(255,255,255,.6);border:1px solid #DBE3E3;padding:12px 14px;display:grid;grid-template-columns:1fr auto;row-gap:4px;font-size:14px;color:#48575A"><span>{{t.ref}}</span><b style="color:#0F1B1E">{{ref}}</b><span>{{t.method}}</span><b style="color:#0F1B1E">{{methodName}}</b><span>{{t.total}}</span><b style="color:#0F1B1E">{{totalS}}</b></div>
+<a href="{{chatHref}}" class="btn">{{t.chat}}</a><a href="Pinjaman.html" class="btn2">{{t.rentals}}</a></div>
 </sc-if>
 </div>
 
@@ -82,10 +82,32 @@ class Component extends DCLogic {
     this.mounted = true;
     this.onStore = (e) => { if (e.key === 'sewalah-lang' && this.mounted) this.setState({ lang: e.newValue === 'ms' ? 'ms' : 'en' }); };
     window.addEventListener('storage', this.onStore);
+    if (window.SW) this.load();
   }
   componentWillUnmount() { this.mounted = false; clearTimeout(this.tm); window.removeEventListener('storage', this.onStore); }
   setLang(l) { this.setState({ lang: l }); try { localStorage.setItem('sewalah-lang', l); } catch (_) {} }
 
+  async load() {
+    const id = SW.param('b');
+    if (!(await SW.guard({ community: true }))) return;
+    if (!id) { location.href = 'Pinjaman.html'; return; }
+    const bk = await SW.run(() => SW.booking(id));
+    if (!bk || !this.mounted) return;
+    const done = bk.paid || ['paid', 'picked_up', 'returned'].includes(bk.status);
+    this.setState({ bk, m: bk.method === 'cash' ? 3 : bk.method === 'card' ? 1 : bk.method === 'ewallet' ? 2 : 0, paid: done });
+  }
+  async pay() {
+    const s = this.state, bk = s.bk;
+    if (!window.SW) { this.setState({ paid: true }); return; }
+    if (!bk) { SW.toast(this.state.lang === 'ms' ? 'Masih memuatkan, cuba sebentar lagi.' : 'Still loading. Try again in a moment.'); return; }
+    const ms = s.lang === 'ms';
+    if (bk.status === 'requested') { SW.toast(ms ? 'Tunggu pemilik terima dulu.' : 'Wait for the owner to accept first.'); return; }
+    if (bk.status !== 'accepted') { SW.toast(ms ? 'Tempahan ini tidak boleh dibayar.' : 'This booking cannot be paid.'); return; }
+    this.setState({ busy: true });
+    const method = ['fpx', 'card', 'ewallet', 'cash'][s.m];
+    const ok = await SW.run(() => (method === 'cash' ? SW.chooseCash(bk.id) : SW.act(bk.id, 'pay', method)).then(() => true));
+    if (this.mounted) this.setState({ busy: false, paid: !!ok });
+  }
   renderVals() {
     const s = this.state, lang = s.lang;
     const T = {
@@ -93,12 +115,12 @@ class Component extends DCLogic {
     methods: [['Online banking (FPX)', 'All Malaysian banks'], ['Debit or credit card', 'Visa, Mastercard'], ['E-wallet', "Touch 'n Go, GrabPay, Boost"], ['Cash or DuitNow at pickup', 'Pay the owner when you collect']],
     bank: 'Choose your bank', rent: 'Rent · 2 days', dep: 'Deposit, returned after', fee: 'Platform fee (Phase 1)', total: 'Total',
     noteApp: 'The deposit is held by Sewalah and goes back to you once the owner confirms the return.', noteCash: 'You pay RM66 to the owner at pickup. The owner confirms in the app that they received it, and returns RM50 when you bring the item back.',
-    pay: 'Pay RM66', book: 'Confirm booking', doneApp: 'Payment received', doneCash: 'Booking confirmed', doneP: 'Nurul A. has been told. Arrange the pickup time in the chat.', ref: 'Reference', chat: 'Message the owner', rentals: 'See my rentals' },
+    pay: 'Pay RM66', book: 'Confirm booking', doneApp: 'Payment received', doneCash: 'Booking confirmed', doneP: '{o} has been told. Arrange the pickup time in the chat.', wait: 'The owner has not accepted this request yet. You can pay once they accept.', closed: 'This booking is closed.', rentN: 'Rent · {n} days', noteCashN: 'You pay {t} to the owner at pickup. The owner confirms it in the app and returns your {d} deposit when you bring the item back.', payN: 'Pay {t}', test: 'Test mode: no money is taken yet.', ref: 'Reference', chat: 'Message the owner', rentals: 'See my rentals' },
   ms: { title: 'Bayaran', item: 'Gerudi tanpa wayar', dates: 'Sab 13 Dis hingga Isn 15 Dis · 2 hari', pickup: 'Pagar depan', method: 'Cara bayar',
     methods: [['Perbankan dalam talian (FPX)', 'Semua bank Malaysia'], ['Kad debit atau kredit', 'Visa, Mastercard'], ['E-dompet', "Touch 'n Go, GrabPay, Boost"], ['Tunai atau DuitNow semasa ambil', 'Bayar kepada pemilik semasa ambil']],
     bank: 'Pilih bank anda', rent: 'Sewa · 2 hari', dep: 'Deposit, dipulangkan kemudian', fee: 'Yuran platform (Fasa 1)', total: 'Jumlah',
     noteApp: 'Deposit disimpan oleh Sewalah dan dipulangkan selepas pemilik sahkan barang dipulangkan.', noteCash: 'Anda bayar RM66 kepada pemilik semasa ambil. Pemilik sahkan dalam aplikasi bahawa wang diterima, dan pulangkan RM50 bila barang dipulangkan.',
-    pay: 'Bayar RM66', book: 'Sahkan tempahan', doneApp: 'Bayaran diterima', doneCash: 'Tempahan disahkan', doneP: 'Nurul A. sudah dimaklumkan. Tetapkan masa ambil dalam chat.', ref: 'Rujukan', chat: 'Mesej pemilik', rentals: 'Lihat sewaan saya' }
+    pay: 'Bayar RM66', book: 'Sahkan tempahan', doneApp: 'Bayaran diterima', doneCash: 'Tempahan disahkan', doneP: '{o} sudah dimaklumkan. Tetapkan masa ambil dalam chat.', wait: 'Pemilik belum terima permintaan ini. Anda boleh bayar selepas diterima.', closed: 'Tempahan ini sudah ditutup.', rentN: 'Sewa · {n} hari', noteCashN: 'Anda bayar {t} kepada pemilik semasa ambil. Pemilik sahkan dalam aplikasi dan pulangkan deposit {d} bila barang dipulangkan.', payN: 'Bayar {t}', test: 'Mod ujian: tiada wang ditolak lagi.', ref: 'Rujukan', chat: 'Mesej pemilik', rentals: 'Lihat sewaan saya' }
 };
     const t = Object.assign({ code: lang, langLabel: lang === 'ms' ? 'Bahasa' : 'Language', navLabel: lang === 'ms' ? 'Navigasi aplikasi' : 'App navigation', back: lang === 'ms' ? 'Kembali' : 'Back' }, T[lang]);
     const nav = [];
@@ -106,15 +128,30 @@ class Component extends DCLogic {
     const set = (o) => this.setState(o);
     const val = (k) => (e) => this.setState({ [k]: e.target.value });
     const cash = s.m === 3;
+    const bk = s.bk;
+    const L = bk ? {
+      backHref: 'Barang.html?id=' + bk.itemId, chatHref: 'Chat.html?b=' + bk.id, img: bk.img, itemName: bk.itemName, owner: bk.otherName,
+      dates: SW.fmtDate(bk.start, lang) + ' – ' + SW.fmtDate(bk.end, lang) + ' · ' + bk.days + (lang === 'ms' ? ' hari' : (bk.days === 1 ? ' day' : ' days')),
+      rentLabel: t.rentN.replace('{n}', bk.days), rentS: 'RM' + bk.rent, depS: 'RM' + bk.deposit, totalS: 'RM' + bk.total, ref: bk.ref,
+      pay: t.payN.replace('{t}', 'RM' + bk.total),
+      note: bk.status === 'requested' ? t.wait : (bk.status === 'cancelled' || bk.status === 'declined') ? t.closed
+        : cash ? t.noteCashN.replace('{t}', 'RM' + bk.total).replace('{d}', 'RM' + bk.deposit) : t.noteApp + ' ' + t.test,
+    } : { backHref: 'Barang.html', chatHref: 'Chat.html', img: '../assets/photos/drill.webp', itemName: t.item, owner: 'Nurul A.', dates: t.dates,
+      rentLabel: t.rent, rentS: 'RM16', depS: 'RM50', totalS: 'RM66', ref: 'SW-0418', pay: t.pay, note: cash ? t.noteCash : t.noteApp };
     return { t, langs, nav,
       notPaid: !s.paid, paid: s.paid, isFpx: s.m === 0,
       methods: t.methods.map(([label, hint], i) => ({ label, hint, sel: i === s.m ? 'true' : 'false', border: i === s.m ? '#FF6B4A' : '#DBE3E3', bg: i === s.m ? 'rgba(255,107,74,.12)' : 'rgba(255,255,255,.6)', ring: i === s.m ? '#FF6B4A' : '#C8D3D4', dot: i === s.m ? '#FF6B4A' : 'transparent', pick: () => set({ m: i }) })),
       banks: ['Maybank', 'CIMB', 'Public Bank', 'RHB', 'Bank Islam'].map((label, i) => ({ label, sel: i === s.bank ? 'true' : 'false', pick: () => set({ bank: i }) })),
-      note: cash ? t.noteCash : t.noteApp, payLabel: cash ? t.book : t.pay, pay: () => set({ paid: true }),
-      doneH: cash ? t.doneCash : t.doneApp, doneP: t.doneP, methodName: t.methods[s.m][0] };
+      note: L.note, payLabel: cash ? t.book : L.pay, pay: () => this.pay(), busy: !!s.busy,
+      doneH: cash ? t.doneCash : t.doneApp, doneP: t.doneP.replace('{o}', L.owner), methodName: t.methods[s.m][0],
+      backHref: L.backHref, chatHref: L.chatHref, img: L.img, itemName: L.itemName, dates: L.dates, owner: L.owner,
+      rentLabel: L.rentLabel, rentS: L.rentS, depS: L.depS, totalS: L.totalS, ref: L.ref };
   }
 }
 </script>
+<script src="vendor/supabase-2.120.0.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
 <script src="runtime.js"></script>
 </body>
 </html>

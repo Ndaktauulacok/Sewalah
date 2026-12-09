@@ -42,10 +42,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 <sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for>
 </div>
 </div>
-<button type="button" style="height:150px;border-radius:20px;border:1.5px dashed rgba(13,79,87,.35);background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#0F1B1E;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer">
+<button type="button" onClick="{{addPhotos}}" style="height:150px;border-radius:20px;border:1.5px dashed rgba(13,79,87,.35);background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#0F1B1E;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF6B4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg>
-<span style="font-size:15px;font-weight:700">{{t.photos}}</span><span style="font-size:13px;color:#6A777A">{{t.photosMax}}</span>
+<span style="font-size:15px;font-weight:700">{{photoLabel}}</span><span style="font-size:13px;color:#6A777A">{{t.photosMax}}</span>
 </button>
+<sc-if value="{{hasPhotos}}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:10px;flex-wrap:wrap"><sc-for list="{{photoList}}" as="ph" hint-placeholder-count="2"><span style="position:relative;display:block;width:72px;height:72px"><img src="{{ph.src}}" alt="" style="width:72px;height:72px;border-radius:12px;object-fit:cover;background:#E2EBEA"><button type="button" aria-label="{{ph.removeL}}" onClick="{{ph.remove}}" style="position:absolute;top:-10px;right:-10px;width:32px;height:32px;border-radius:50%;border:2px solid #FFFFFF;background:#0F1B1E;color:#FFFFFF;font:inherit;font-size:16px;line-height:1;cursor:pointer">×</button></span></sc-for></div></sc-if>
 <div style="display:flex;flex-direction:column;gap:8px">
 <label for="nm" style="font-size:14px;font-weight:700">{{t.name}}</label>
 <input id="nm" class="pj-field" value="{{name}}" onInput="{{onName}}" placeholder="{{t.namePh}}" aria-invalid="{{nameBad}}" aria-describedby="nm-err" style="height:52px;border-radius:14px;border:1px solid {{nameBorder}};background:#FFFFFF;color:#0F1B1E;padding:0 16px;font-family:'Nunito Sans',sans-serif;font-weight:400;font-size:16px;outline:0">
@@ -60,7 +61,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 </div>
 <sc-if value="{{showCatErr}}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#B23A1E">{{t.catErr}}</span></sc-if>
 </fieldset>
-<div style="display:flex;flex-direction:column;gap:6px"><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px"><div style="display:flex;flex-direction:column;gap:8px;min-width:0"><label for="pr" style="font-size:14px;font-weight:700">{{t.price}}</label><div style="display:flex;align-items:center;height:52px;border-radius:14px;border:1px solid #DBE3E3;background:#FFFFFF;padding:0 14px;gap:6px"><span aria-hidden="true" style="font-weight:700;color:#5A686B">RM</span><input id="pr" class="pj-field" type="number" inputmode="decimal" min="0" placeholder="8" aria-label="{{t.priceAria}}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;color:#0F1B1E;font-family:'Nunito Sans',sans-serif;font-size:16px;height:100%"></div></div><div style="display:flex;flex-direction:column;gap:8px;min-width:0"><label for="dp" style="font-size:14px;font-weight:700">{{t.dep}}</label><div style="display:flex;align-items:center;height:52px;border-radius:14px;border:1px solid #DBE3E3;background:#FFFFFF;padding:0 14px;gap:6px"><span aria-hidden="true" style="font-weight:700;color:#5A686B">RM</span><input id="dp" class="pj-field" type="number" inputmode="decimal" min="0" placeholder="50" aria-label="{{t.depAria}}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;color:#0F1B1E;font-family:'Nunito Sans',sans-serif;font-size:16px;height:100%"></div></div></div><span style="font-size:13px;color:#5A686B">{{t.depHint}}</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px"><div style="display:flex;flex-direction:column;gap:8px;min-width:0"><label for="pr" style="font-size:14px;font-weight:700">{{t.price}}</label><div style="display:flex;align-items:center;height:52px;border-radius:14px;border:1px solid #DBE3E3;background:#FFFFFF;padding:0 14px;gap:6px"><span aria-hidden="true" style="font-weight:700;color:#5A686B">RM</span><input id="pr" class="pj-field" value="{{price}}" onInput="{{onPrice}}" type="number" inputmode="decimal" min="0" placeholder="8" aria-label="{{t.priceAria}}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;color:#0F1B1E;font-family:'Nunito Sans',sans-serif;font-size:16px;height:100%"></div></div><div style="display:flex;flex-direction:column;gap:8px;min-width:0"><label for="dp" style="font-size:14px;font-weight:700">{{t.dep}}</label><div style="display:flex;align-items:center;height:52px;border-radius:14px;border:1px solid #DBE3E3;background:#FFFFFF;padding:0 14px;gap:6px"><span aria-hidden="true" style="font-weight:700;color:#5A686B">RM</span><input id="dp" class="pj-field" value="{{dep}}" onInput="{{onDep}}" type="number" inputmode="decimal" min="0" placeholder="50" aria-label="{{t.depAria}}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;color:#0F1B1E;font-family:'Nunito Sans',sans-serif;font-size:16px;height:100%"></div></div></div><span style="font-size:13px;color:#5A686B">{{t.depHint}}</span></div>
 <div style="display:flex;align-items:center;justify-content:space-between;border-radius:16px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);padding:10px 10px 10px 16px">
 <span style="font-size:15px;font-weight:700">{{t.longest}}</span>
 <div style="display:flex;align-items:center;gap:10px">
@@ -71,9 +72,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 </div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <label for="nt" style="font-size:14px;font-weight:700">{{t.note}}</label>
-<textarea id="nt" class="pj-field" rows="2" placeholder="{{t.notePh}}" style="border-radius:14px;border:1px solid #DBE3E3;background:#FFFFFF;color:#0F1B1E;padding:14px 16px;font-family:'Nunito Sans',sans-serif;font-weight:400;font-size:16px;outline:0;resize:none"></textarea>
+<textarea id="nt" class="pj-field" value="{{note}}" onInput="{{onNote}}" rows="2" placeholder="{{t.notePh}}" style="border-radius:14px;border:1px solid #DBE3E3;background:#FFFFFF;color:#0F1B1E;padding:14px 16px;font-family:'Nunito Sans',sans-serif;font-weight:400;font-size:16px;outline:0;resize:none"></textarea>
 </div>
-<button type="submit" class="pj-btn" style="height:56px;border:0;border-radius:14px;background:#FF6B4A;color:#2A0D06;font:inherit;font-size:16px;font-weight:700;cursor:pointer">{{t.submit}}</button>
+<button type="submit" class="pj-btn" disabled="{{busy}}" style="height:56px;border:0;border-radius:14px;background:#FF6B4A;color:#2A0D06;font:inherit;font-size:16px;font-weight:700;cursor:pointer">{{submitLabel}}</button>
 </form>
 </sc-if>
 </div>
@@ -90,15 +91,38 @@ class Component extends DCLogic {
     super(props);
     let lang = 'en';
     try { if (localStorage.getItem('sewalah-lang') === 'ms') lang = 'ms'; } catch (_) {}
-    this.state = { lang, name: '', cat: '', days: 3, tried: false, done: false };
+    this.state = { lang, name: '', cat: '', days: 3, tried: false, done: false, price: '', dep: '', note: '', photos: [], busy: false, editId: null, comm: '' };
   }
   componentDidMount() {
     this.mounted = true;
     this.onStore = (e) => { if (e.key === 'sewalah-lang' && this.mounted) this.setState({ lang: e.newValue === 'ms' ? 'ms' : 'en' }); };
     window.addEventListener('storage', this.onStore);
+    if (window.SW) this.load();
   }
   componentWillUnmount() { this.mounted = false; window.removeEventListener('storage', this.onStore); }
   setLang(l) { this.setState({ lang: l }); try { localStorage.setItem('sewalah-lang', l); } catch (_) {} }
+  async load() {
+    const m = await SW.guard(); if (!m) return;
+    this.setState({ comm: m.community.name });
+    const id = SW.param('id'); if (!id) return;
+    const it = await SW.run(() => SW.item(id));
+    if (it && it.mine && this.mounted) this.setState({ editId: id, name: it.name, cat: it.category, days: Math.min(14, it.maxDays), price: it.rate, dep: it.deposit, note: it.description, photos: it.photos.filter((p) => !p.includes('/assets/')) });
+  }
+  async addPhoto() {
+    if (!window.SW) return;
+    if (this.state.photos.length >= 4) { SW.toast(this.state.lang === 'ms' ? 'Sehingga 4 gambar.' : 'Up to 4 photos.'); return; }
+    const f = await SW.pickFile('image/jpeg,image/png,image/webp'); if (!f) return;
+    if (f.size > 5 * 1024 * 1024) { SW.toast(this.state.lang === 'ms' ? 'Gambar mesti di bawah 5 MB.' : 'Photos must be under 5 MB.'); return; }
+    this.setState({ busy: 'photo' });
+    const url = await SW.run(() => SW.uploadPhoto(f));
+    this.setState({ busy: false, photos: url ? [...this.state.photos, url] : this.state.photos });
+  }
+  async save() {
+    const s = this.state;
+    this.setState({ busy: true });
+    const r = await SW.run(() => SW.saveItem({ name: s.name.trim(), category: s.cat, description: s.note.trim(), price: s.price, deposit: s.dep || 0, maxDays: s.days, photos: s.photos }, s.editId));
+    this.setState({ busy: false, done: !!r });
+  }
   renderVals() {
     const { lang, name, cat, days, tried, done } = this.state;
     const T = {
@@ -114,7 +138,11 @@ class Component extends DCLogic {
         cats: { tools: 'Perkakas', events: 'Majlis', health: 'Kesihatan', kitchen: 'Dapur', travel: 'Perjalanan', garden: 'Taman' }, nav: ['Laman', 'Barang', 'Tambah', 'Sewaan', 'Profil'] }
     };
     const t = T[lang];
+    const st = this.state, ms = lang === 'ms', live = !!window.SW;
+    const priceOk = !live || Number(st.price) > 0;
     const nameOk = name.trim().length > 0, catOk = !!cat;
+    if (st.comm) t.doneP = (n) => n + (ms ? ' kini kelihatan kepada jiran di ' : ' is now visible to neighbours in ') + st.comm + '.';
+    if (st.editId) Object.assign(t, { h1: ms ? 'Sunting barang' : 'Edit item', submit: ms ? 'Simpan perubahan' : 'Save changes', doneH: ms ? 'Perubahan disimpan' : 'Changes saved' });
     const NAV = [
       { href: 'Main.dc.html', icon: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
       { href: 'Komuniti.dc.html', icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
@@ -127,13 +155,19 @@ class Component extends DCLogic {
       t,
       langs: [{ code: 'en', label: 'EN', name: 'English' }, { code: 'ms', label: 'BM', name: 'Bahasa Melayu' }].map((x) => ({ ...x, sel: x.code === lang ? 'true' : 'false', bg: x.code === lang ? '#0F1B1E' : 'transparent', ink: x.code === lang ? '#FFFFFF' : '#5A686B', pick: () => this.setLang(x.code) })),
       done, notDone: !done, name, doneP: t.doneP(name.trim()),
+      price: st.price, dep: st.dep, note: st.note, busy: st.busy,
+      onPrice: (e) => this.setState({ price: e.target.value }), onDep: (e) => this.setState({ dep: e.target.value }), onNote: (e) => this.setState({ note: e.target.value }),
+      submitLabel: st.busy ? (ms ? 'Menyimpan…' : 'Saving…') : t.submit,
+      photoLabel: st.busy === 'photo' ? (ms ? 'Memuat naik…' : 'Uploading…') : st.photos.length ? st.photos.length + (ms ? ' gambar · tambah lagi' : (st.photos.length === 1 ? ' photo · add more' : ' photos · add more')) : t.photos,
+      addPhotos: () => this.addPhoto(), hasPhotos: st.photos.length > 0,
+      photoList: st.photos.map((src, i) => ({ src, removeL: (ms ? 'Buang gambar ' : 'Remove photo ') + (i + 1), remove: () => this.setState({ photos: st.photos.filter((_, j) => j !== i) }) })),
       onName: (e) => this.setState({ name: e.target.value }),
       nameBad: tried && !nameOk ? 'true' : 'false', showNameErr: tried && !nameOk, nameBorder: tried && !nameOk ? '#FF6B4A' : '#DBE3E3',
       showCatErr: tried && !catOk,
       cats: ['tools', 'events', 'health', 'kitchen', 'travel', 'garden'].map((c) => ({ label: t.cats[c], sel: c === cat ? 'true' : 'false', border: c === cat ? '#FF6B4A' : '#DBE3E3', bg: c === cat ? 'rgba(255,107,74,.18)' : 'rgba(255,255,255,.6)', ink: c === cat ? '#B23A1E' : '#0F1B1E', pick: () => this.setState({ cat: c }) })),
       daysLabel: t.day(days), less: () => this.setState({ days: Math.max(1, days - 1) }), more: () => this.setState({ days: Math.min(14, days + 1) }),
-      submit: (e) => { e.preventDefault(); if (nameOk && catOk) this.setState({ done: true }); else this.setState({ tried: true }); },
-      again: () => this.setState({ name: '', cat: '', days: 3, tried: false, done: false }),
+      submit: (e) => { e.preventDefault(); if (!(nameOk && catOk && priceOk)) { this.setState({ tried: true }); if (!priceOk) SW.toast(ms ? 'Masukkan harga sehari.' : 'Enter a price a day.'); return; } if (live) this.save(); else this.setState({ done: true }); },
+      again: () => { if (st.editId) { location.href = 'Tambah.dc.html'; return; } this.setState({ name: '', cat: '', days: 3, tried: false, done: false, price: '', dep: '', note: '', photos: [] }); },
       nav: NAV.map((n, i) => ({ ...n, label: t.nav[i], cur: i === here ? 'page' : 'false', ink: i === here ? '#0D4F57' : '#5A686B' }))
     };
   }

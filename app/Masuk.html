@@ -53,9 +53,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <sc-if value="{{step0}}" hint-placeholder-val="{{ true }}">
 <form onSubmit="{{sendCode}}" novalidate class="g" style="border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px">
 <label for="ph" class="lbl">{{t.phone}}</label>
-<div style="display:flex;gap:8px"><span class="fld" style="width:auto;flex:none;display:flex;align-items:center;font-weight:700;color:#48575A">+60</span><input id="ph" class="fld" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="12 345 6789" value="{{s.phone}}" onInput="{{onPhone}}" aria-invalid="{{phoneBad}}" aria-describedby="ph-e"></div>
+<input id="ph" class="fld" type="email" inputmode="email" autocomplete="email" placeholder="{{t.emailPh}}" value="{{s.phone}}" onInput="{{onPhone}}" aria-invalid="{{phoneBad}}" aria-describedby="ph-e">
 <sc-if value="{{showPhoneErr}}" hint-placeholder-val="{{ false }}"><span id="ph-e" style="font-size:13px;color:#B23A1E">{{t.phoneErr}}</span></sc-if>
-<button type="submit" class="btn">{{t.send}}</button>
+<button type="submit" class="btn" disabled="{{s.busy}}">{{t.send}}</button>
 <p class="mut" style="margin:0">{{t.legal}} <a href="Terma.html" style="color:#0D4F57;font-weight:700">{{t.terms}}</a></p>
 </form>
 </sc-if>
@@ -65,7 +65,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <input id="otp" class="fld" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" value="{{s.otp}}" onInput="{{onOtp}}" style="font-size:24px;letter-spacing:.5em;text-align:center;font-weight:800">
 <span class="mut">{{sentTo}}</span>
 <sc-if value="{{showOtpErr}}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#B23A1E">{{t.otpErr}}</span></sc-if>
-<button type="submit" class="btn">{{t.verify}}</button>
+<button type="submit" class="btn" disabled="{{s.busy}}">{{t.verify}}</button>
 <button type="button" onClick="{{back0}}" class="btn2">{{t.change}}</button>
 </form>
 </sc-if>
@@ -83,24 +83,45 @@ class Component extends DCLogic {
     super(props);
     let lang = 'en';
     try { if (localStorage.getItem('sewalah-lang') === 'ms') lang = 'ms'; } catch (_) {}
-    this.state = Object.assign({ lang }, { step: 0, phone: '', otp: '', tried: false, tried2: false });
+    this.state = Object.assign({ lang }, { step: 0, phone: '', otp: '', tried: false, tried2: false, busy: false });
   }
   componentDidMount() {
     this.mounted = true;
     this.onStore = (e) => { if (e.key === 'sewalah-lang' && this.mounted) this.setState({ lang: e.newValue === 'ms' ? 'ms' : 'en' }); };
     window.addEventListener('storage', this.onStore);
+    if (window.SW) this.load();
   }
   componentWillUnmount() { this.mounted = false; clearTimeout(this.tm); window.removeEventListener('storage', this.onStore); }
   setLang(l) { this.setState({ lang: l }); try { localStorage.setItem('sewalah-lang', l); } catch (_) {} }
 
+  async load() {
+    const m = await SW.me(true).catch(() => ({}));
+    if (m && m.user) this.go(m);
+  }
+  go(m) {
+    const next = SW.param('next');
+    if (!m.community) location.replace('Sertai.html');
+    else location.replace(next && /^[A-Za-z]+\.html(\?[\w=&%.-]*)?$/.test(next) ? next : 'Komuniti.html');
+  }
+  async send(email) {
+    this.setState({ busy: true });
+    const ok = await SW.run(() => SW.sendLink(email).then(() => true));
+    this.setState({ busy: false, step: ok ? 1 : 0, tried: false });
+  }
+  async verify(email, code) {
+    this.setState({ busy: true });
+    const m = await SW.run(() => SW.verifyCode(email, code));
+    this.setState({ busy: false });
+    if (m && m.user) this.go(m);
+  }
   renderVals() {
     const s = this.state, lang = s.lang;
     const T = {
-  en: { h1: 'Rent from next door.', p: 'Log in with your phone number. We send a 6-digit code by SMS.', phone: 'Phone number', phoneErr: 'Enter a Malaysian mobile number, 9 or 10 digits.', send: 'Send code', legal: 'By continuing you agree to the', terms: 'Terms and privacy policy',
-    otpL: 'Enter the 6-digit code', sent: (n) => 'Sent to +60 ' + n + '. Code not arriving? Wait 30 seconds and try again.', otpErr: 'The code has 6 digits.', verify: 'Verify and continue', change: 'Change number',
+  en: { h1: 'Rent from next door.', p: 'Log in with your email. We send you a link and a 6-digit code.', phone: 'Email', emailPh: 'you@example.com', phoneErr: 'Enter a valid email address.', send: 'Send login link', legal: 'By continuing you agree to the', terms: 'Terms and privacy policy',
+    otpL: 'Enter the 6-digit code', sent: (n) => 'Sent to ' + n + '. Tap the link in the email, or type the code here. Not arriving? Check spam, then try again in a minute.', otpErr: 'The code has 6 digits.', verify: 'Verify and continue', change: 'Use another email',
     doneH: 'You are in', doneP: 'Next, join your community with an invite code, or create one for your neighbourhood.', join: 'Join or create a community', browse: 'Browse items first' },
-  ms: { h1: 'Sewa dari sebelah.', p: 'Log masuk dengan nombor telefon. Kami hantar kod 6 digit melalui SMS.', phone: 'Nombor telefon', phoneErr: 'Masukkan nombor telefon bimbit Malaysia, 9 atau 10 digit.', send: 'Hantar kod', legal: 'Dengan meneruskan, anda bersetuju dengan', terms: 'Terma dan polisi privasi',
-    otpL: 'Masukkan kod 6 digit', sent: (n) => 'Dihantar ke +60 ' + n + '. Kod tak sampai? Tunggu 30 saat dan cuba lagi.', otpErr: 'Kod ada 6 digit.', verify: 'Sahkan dan teruskan', change: 'Tukar nombor',
+  ms: { h1: 'Sewa dari sebelah.', p: 'Log masuk dengan e-mel. Kami hantar pautan dan kod 6 digit.', phone: 'E-mel', emailPh: 'anda@contoh.com', phoneErr: 'Masukkan alamat e-mel yang sah.', send: 'Hantar pautan log masuk', legal: 'Dengan meneruskan, anda bersetuju dengan', terms: 'Terma dan polisi privasi',
+    otpL: 'Masukkan kod 6 digit', sent: (n) => 'Dihantar ke ' + n + '. Tekan pautan dalam e-mel, atau taip kod di sini. Tak sampai? Semak spam, kemudian cuba lagi selepas seminit.', otpErr: 'Kod ada 6 digit.', verify: 'Sahkan dan teruskan', change: 'Guna e-mel lain',
     doneH: 'Anda dah masuk', doneP: 'Seterusnya, sertai komuniti anda dengan kod jemputan, atau cipta komuniti untuk kejiranan anda.', join: 'Sertai atau cipta komuniti', browse: 'Lihat barang dulu' }
 };
     const t = Object.assign({ code: lang, langLabel: lang === 'ms' ? 'Bahasa' : 'Language', navLabel: lang === 'ms' ? 'Navigasi aplikasi' : 'App navigation', back: lang === 'ms' ? 'Kembali' : 'Back' }, T[lang]);
@@ -108,19 +129,22 @@ class Component extends DCLogic {
     const langs = [{ code: 'en', label: 'EN', name: 'English' }, { code: 'ms', label: 'BM', name: 'Bahasa Melayu' }].map((x) => ({ ...x, sel: x.code === lang ? 'true' : 'false', bg: x.code === lang ? '#0F1B1E' : 'transparent', ink: x.code === lang ? '#FFFFFF' : '#5A686B', pick: () => this.setLang(x.code) }));
     const set = (o) => this.setState(o);
     const val = (k) => (e) => this.setState({ [k]: e.target.value });
-    const digits = s.phone.replace(/\D/g, ''), okPhone = digits.length >= 9 && digits.length <= 10;
+    const digits = s.phone.trim(), okPhone = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(digits);
     const otpDigits = s.otp.replace(/\D/g, '');
     return { t, langs, nav, s,
       step0: s.step === 0, step1: s.step === 1, step2: s.step === 2,
       onPhone: val('phone'), onOtp: (e) => set({ otp: e.target.value.replace(/\D/g, '').slice(0, 6) }),
       phoneBad: s.tried && !okPhone ? 'true' : 'false', showPhoneErr: s.tried && !okPhone, showOtpErr: s.tried2 && otpDigits.length !== 6,
       sentTo: t.sent(digits),
-      sendCode: (e) => { e.preventDefault(); if (okPhone) set({ step: 1, tried: false }); else set({ tried: true }); },
-      verify: (e) => { e.preventDefault(); if (otpDigits.length === 6) set({ step: 2 }); else set({ tried2: true }); },
+      sendCode: (e) => { e.preventDefault(); if (!okPhone) { set({ tried: true }); return; } if (window.SW) this.send(digits); else set({ step: 1, tried: false }); },
+      verify: (e) => { e.preventDefault(); if (otpDigits.length !== 6) { set({ tried2: true }); return; } if (window.SW) this.verify(digits, otpDigits); else set({ step: 2 }); },
       back0: () => set({ step: 0, otp: '', tried2: false }) };
   }
 }
 </script>
+<script src="vendor/supabase-2.120.0.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
 <script src="runtime.js"></script>
 </body>
 </html>

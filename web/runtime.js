@@ -87,6 +87,7 @@
       el.setAttribute(name, v);
     }
     renderChildren(node.localName === 'template' ? node.content : node, scope, el);
+    if (el.localName === 'textarea' && el.hasAttribute('value')) el.textContent = el.getAttribute('value');
     out.appendChild(el);
   }
 
@@ -186,6 +187,7 @@
     const Component = new Function('DCLogic', script.textContent + '\n;return Component;')(DCLogic);
     root = document.getElementById('dc-root');
     comp = new Component(props);
+    window.__dc = comp; // handy for debugging in the console
     render();
     mounted = true;
     if (comp.componentDidMount) comp.componentDidMount();

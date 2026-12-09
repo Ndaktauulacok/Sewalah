@@ -37,20 +37,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 </div>
 </div>
 <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
-<span aria-hidden="true" style="width:88px;height:88px;border-radius:50%;background:#138A8A;color:#FFFFFF;border:3px solid #DBE3E3;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700">NA</span>
-<h1 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-.01em">Nurul A.</h1>
+<span aria-hidden="true" style="width:88px;height:88px;border-radius:50%;background:#138A8A;color:#FFFFFF;border:3px solid #DBE3E3;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;background-size:cover;background-position:center;background-image:{{avatarBg}}">{{ini}}</span>
+<h1 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-.01em">{{pname}}</h1>
 <span style="height:32px;padding:0 14px;border-radius:999px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#0D4F57;background:#E2F5F3;border:1.3px solid #9ED8D2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>{{t.verified}}</span>
 </div>
 <div style="border-radius:22px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);padding:20px;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;align-items:flex-end;justify-content:space-between">
-<div><div style="font-size:14px;color:#5A686B">{{t.trust}}</div><div style="font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1">96</div></div>
+<div><div style="font-size:14px;color:#5A686B">{{t.trust}}</div><div style="font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1">{{score}}</div></div>
 <span style="height:28px;padding:0 12px;border-radius:999px;display:flex;align-items:center;font-size:12px;font-weight:700;background:#FFE8E1;color:#B23A1E">{{t.trusted}}</span>
 </div>
-<div role="img" aria-label="{{t.scoreAria}}" style="height:8px;border-radius:4px;background:#C8D3D4;overflow:hidden"><div style="width:96%;height:100%;background:#FF6B4A;border-radius:4px"></div></div>
+<div role="img" aria-label="{{t.scoreAria}}" style="height:8px;border-radius:4px;background:#C8D3D4;overflow:hidden"><div style="width:{{score}}%;height:100%;background:#FF6B4A;border-radius:4px"></div></div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center">
-<div><div style="font-size:22px;font-weight:800">18</div><div style="font-size:12px;color:#5A686B">{{t.borrowed}}</div></div>
-<div><div style="font-size:22px;font-weight:800">6</div><div style="font-size:12px;color:#5A686B">{{t.lent}}</div></div>
-<div><div style="font-size:22px;font-weight:800">0</div><div style="font-size:12px;color:#5A686B">{{t.late}}</div></div>
+<div><div style="font-size:22px;font-weight:800">{{nRented}}</div><div style="font-size:12px;color:#5A686B">{{t.borrowed}}</div></div>
+<div><div style="font-size:22px;font-weight:800">{{nLent}}</div><div style="font-size:12px;color:#5A686B">{{t.lent}}</div></div>
+<div><div style="font-size:22px;font-weight:800">{{nLate}}</div><div style="font-size:12px;color:#5A686B">{{t.late}}</div></div>
 </div>
 </div>
 <div style="border-radius:22px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);overflow:hidden">
@@ -58,10 +58,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 {{t.reminders}}
 <span style="width:48px;height:28px;border-radius:999px;background:{{trackBg}};position:relative"><span style="position:absolute;top:3px;left:{{knobX}};width:22px;height:22px;border-radius:50%;background:#FFFFFF;transition:left 250ms cubic-bezier(.22,1,.36,1)"></span></span>
 </button>
-<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
 <a href="{{r.href}}" class="pj-row" style="min-height:60px;padding:0 16px;border-bottom:1px solid #DBE3E3;color:#0F1B1E;text-decoration:none;font-size:16px;display:flex;align-items:center;justify-content:space-between">{{r.label}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
 </sc-for>
-<a href="index.html" class="pj-row" style="min-height:60px;padding:0 16px;color:#B23A1E;text-decoration:none;font-size:16px;font-weight:700;display:flex;align-items:center">{{t.logout}}</a>
+<a href="index.html" onClick="{{logout}}" class="pj-row" style="min-height:60px;padding:0 16px;color:#B23A1E;text-decoration:none;font-size:16px;font-weight:700;display:flex;align-items:center">{{t.logout}}</a>
 </div>
 </div>
 <nav aria-label="{{t.navLabel}}" style="position:relative;flex:none;height:84px;border-top:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:12px;box-sizing:border-box">
@@ -77,24 +77,35 @@ class Component extends DCLogic {
     super(props);
     let lang = 'en';
     try { if (localStorage.getItem('sewalah-lang') === 'ms') lang = 'ms'; } catch (_) {}
-    this.state = { lang, notif: true };
+    this.state = { lang, notif: true, me: null, stats: null };
   }
   componentDidMount() {
     this.mounted = true;
     this.onStore = (e) => { if (e.key === 'sewalah-lang' && this.mounted) this.setState({ lang: e.newValue === 'ms' ? 'ms' : 'en' }); };
     window.addEventListener('storage', this.onStore);
+    if (window.SW) this.load();
   }
   componentWillUnmount() { this.mounted = false; window.removeEventListener('storage', this.onStore); }
   setLang(l) { this.setState({ lang: l }); try { localStorage.setItem('sewalah-lang', l); } catch (_) {} }
+  async load() {
+    const me = await SW.guard(); if (!me) return;
+    const [trust, r, o] = await Promise.all([SW.run(() => SW.trust(me.user.id)), SW.run(() => SW.bookings('renter')), SW.run(() => SW.bookings('owner'))]);
+    if (!this.mounted) return;
+    const today = SW.today();
+    this.setState({ me, notif: me.profile.notify_rentals !== false, stats: { score: trust ? trust.score : 60,
+      rented: (r || []).filter((b) => b.status === 'returned').length, lent: (o || []).filter((b) => b.status === 'returned').length,
+      late: (r || []).filter((b) => b.status === 'picked_up' && b.returnBy < today).length } });
+  }
   renderVals() {
     const { lang, notif } = this.state;
     const T = {
       en: { code: 'en', langLabel: 'Language', navLabel: 'App navigation', verified: 'Address verified', trust: 'Trust score', trusted: 'Trusted neighbour', scoreAria: 'Score 96 out of 100',
-        borrowed: 'rented', lent: 'rented out', late: 'late', reminders: 'Return date reminders', rows: ['Earnings and my items', 'Rental history', 'Notifications', 'Community: Taman Melati', 'Community admin', 'Terms and privacy'], logout: 'Log out', nav: ['Home', 'Items', 'Add', 'Rentals', 'Profile'] },
+        borrowed: 'rented', lent: 'rented out', late: 'late', reminders: 'Return date reminders', rows: ['Earnings and my items', 'Saved items', 'Rental history', 'Notifications', 'Community: Taman Melati', 'Community admin', 'Settings', 'Terms and privacy'], logout: 'Log out', nav: ['Home', 'Items', 'Add', 'Rentals', 'Profile'] },
       ms: { code: 'ms', langLabel: 'Bahasa', navLabel: 'Navigasi aplikasi', verified: 'Alamat disahkan', trust: 'Skor kepercayaan', trusted: 'Jiran dipercayai', scoreAria: 'Skor 96 daripada 100',
-        borrowed: 'disewa', lent: 'disewakan', late: 'lewat', reminders: 'Peringatan tarikh pulang', rows: ['Pendapatan dan barang saya', 'Sejarah sewaan', 'Notifikasi', 'Komuniti: Taman Melati', 'Admin komuniti', 'Terma dan privasi'], logout: 'Log keluar', nav: ['Laman', 'Barang', 'Tambah', 'Sewaan', 'Profil'] }
+        borrowed: 'disewa', lent: 'disewakan', late: 'lewat', reminders: 'Peringatan tarikh pulang', rows: ['Pendapatan dan barang saya', 'Barang disimpan', 'Sejarah sewaan', 'Notifikasi', 'Komuniti: Taman Melati', 'Admin komuniti', 'Tetapan', 'Terma dan privasi'], logout: 'Log keluar', nav: ['Laman', 'Barang', 'Tambah', 'Sewaan', 'Profil'] }
     };
-    const t = T[lang];
+    const t = T[lang], me = this.state.me, st = this.state.stats;
+    if (me) Object.assign(t, { verified: (lang === 'ms' ? 'Ahli ' : 'Member of ') + me.community.name, scoreAria: (lang === 'ms' ? 'Skor ' : 'Score ') + (st ? st.score : 60) + (lang === 'ms' ? ' daripada 100' : ' out of 100') });
     const NAV = [
       { href: 'index.html', icon: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
       { href: 'Komuniti.html', icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
@@ -106,14 +117,21 @@ class Component extends DCLogic {
     return {
       t,
       langs: [{ code: 'en', label: 'EN', name: 'English' }, { code: 'ms', label: 'BM', name: 'Bahasa Melayu' }].map((x) => ({ ...x, sel: x.code === lang ? 'true' : 'false', bg: x.code === lang ? '#0F1B1E' : 'transparent', ink: x.code === lang ? '#FFFFFF' : '#5A686B', pick: () => this.setLang(x.code) })),
-      notifOn: notif ? 'true' : 'false', toggleNotif: () => this.setState({ notif: !notif }),
+      notifOn: notif ? 'true' : 'false', toggleNotif: () => { if (me) SW.run(() => SW.saveProfile({ notify_rentals: !notif })); this.setState({ notif: !notif }); },
+      ini: me ? (me.profile.avatar_url ? '' : SW.initials(me.profile.name || me.user.email)) : 'NA', avatarBg: me && me.profile.avatar_url ? 'url(' + me.profile.avatar_url + ')' : 'none',
+      pname: me ? (me.profile.name || me.user.email) : 'Nurul A.', score: st ? st.score : 96, nRented: st ? st.rented : 18, nLent: st ? st.lent : 6, nLate: st ? st.late : 0,
+      logout: (e) => { if (!me) return; e.preventDefault(); SW.signOut().then(() => { location.href = 'Masuk.html'; }); },
       trackBg: notif ? '#138A8A' : '#C8D3D4', knobX: notif ? '23px' : '3px',
-      rows: [{ href: 'Pendapatan.html' }, { href: 'Pinjaman.html' }, { href: 'Notifikasi.html' }, { href: 'Komuniti.html' }, { href: 'Admin.html' }, { href: 'Terma.html' }].map((r, i) => ({ ...r, label: t.rows[i] })),
+      rows: [{ href: 'Pendapatan.html' }, { href: 'Simpan.html' }, { href: 'Pinjaman.html' }, { href: 'Notifikasi.html' }, { href: 'Komuniti.html' }, { href: 'Admin.html', admin: true }, { href: 'Tetapan.html' }, { href: 'Terma.html' }]
+        .map((r, i) => ({ ...r, label: i === 4 && me ? (lang === 'ms' ? 'Komuniti: ' : 'Community: ') + me.community.name : t.rows[i] })).filter((r) => !r.admin || !me || me.isAdmin),
       nav: NAV.map((n, i) => ({ ...n, label: t.nav[i], cur: i === here ? 'page' : 'false', ink: i === here ? '#0D4F57' : '#5A686B' }))
     };
   }
 }
 </script>
+<script src="vendor/supabase-2.120.0.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
 <script src="runtime.js"></script>
 </body>
 </html>

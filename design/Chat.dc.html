@@ -40,17 +40,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div aria-hidden="true" style="position:absolute;left:-90px;top:430px;width:230px;height:230px;border-radius:50%;background:linear-gradient(135deg,#2BB3A8,#0D4F57);pointer-events:none"></div>
 <div aria-hidden="true" style="position:absolute;right:20px;top:650px;width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#C4ECE8,#5CC4BB);pointer-events:none"></div>
 <div style="position:relative;flex:none;padding:16px 20px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)">
-<a href="Pinjaman.dc.html" aria-label="{{t.back}}" class="g" style="flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0F1B1E;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
-<span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#138A8A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">NA</span>
-<div style="flex:1;min-width:0"><b style="font-size:16px">Nurul A.</b><div class="mut">{{t.sub}}</div></div><div role="group" aria-label="{{t.langLabel}}" class="g" style="flex:none;height:44px;padding:4px;border-radius:999px;display:flex;gap:2px;box-sizing:border-box"><sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for></div></div>
-<a href="Barang.dc.html" style="position:relative;flex:none;margin:12px 20px 0;display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;text-decoration:none;color:#0F1B1E" class="g"><img src="/_blob/cca7f465268c4c2d1328fe5d1e2bb245" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;background:#E2EBEA"><span style="flex:1;font-size:14px"><b>{{t.item}}</b><span class="mut" style="display:block">{{t.booking}}</span></span></a>
+<a href="{{backHref}}" aria-label="{{t.back}}" class="g" style="flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0F1B1E;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#138A8A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">{{ini}}</span>
+<div style="flex:1;min-width:0"><b style="font-size:16px">{{who}}</b><div class="mut">{{sub}}</div></div><div role="group" aria-label="{{t.langLabel}}" class="g" style="flex:none;height:44px;padding:4px;border-radius:999px;display:flex;gap:2px;box-sizing:border-box"><sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for></div></div>
+<a href="{{itemHref}}" style="position:relative;flex:none;margin:12px 20px 0;display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;text-decoration:none;color:#0F1B1E" class="g"><img src="{{img}}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;background:#E2EBEA"><span style="flex:1;font-size:14px"><b>{{itemName}}</b><span class="mut" style="display:block">{{bookingLine}}</span></span></a>
 <div ref="{{logRef}}" role="log" aria-live="polite" aria-label="{{t.title}}" style="position:relative;flex:1;min-height:0;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:8px">
-<span class="mut" style="align-self:center;font-size:12px">{{t.today}}</span>
+<span class="mut" style="align-self:center;font-size:12px">{{dayLabel}}</span>
 <sc-for list="{{msgs}}" as="m" hint-placeholder-count="4"><div style="align-self:{{m.side}};max-width:78%;padding:10px 14px;border-radius:{{m.radius}};background:{{m.bg}};color:{{m.ink}};font-size:15px;line-height:1.4;box-shadow:0 4px 14px rgba(10,45,50,.06)">{{m.text}}<span style="display:block;margin-top:4px;font-size:11px;opacity:.7;text-align:right">{{m.time}}</span></div></sc-for>
 <sc-if value="{{typing}}" hint-placeholder-val="{{ false }}"><span class="mut" style="font-size:13px">{{t.typing}}</span></sc-if>
 </div>
 <div style="position:relative;flex:none;padding:8px 20px 0;display:flex;gap:8px;overflow:auto;scrollbar-width:none"><sc-for list="{{quick}}" as="q" hint-placeholder-count="3"><button type="button" class="chip" style="flex:none;height:36px;font-size:13px" onClick="{{q.send}}">{{q.label}}</button></sc-for></div>
-<form onSubmit="{{send}}" style="position:relative;flex:none;padding:10px 20px 24px;display:flex;gap:8px"><label for="msg" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{t.ph}}</label><input id="msg" class="fld" type="text" autocomplete="off" placeholder="{{t.ph}}" value="{{s.draft}}" onInput="{{onDraft}}"><button type="submit" aria-label="{{t.sendL}}" style="flex:none;width:52px;height:52px;border:0;border-radius:14px;background:#FF6B4A;color:#2A0D06;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"></path></svg></button></form>
+<form onSubmit="{{send}}" style="position:relative;flex:none;padding:10px 20px 24px;display:flex;gap:8px"><label for="msg" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{t.ph}}</label><input id="msg" class="fld" type="text" autocomplete="off" placeholder="{{t.ph}}" value="{{s.draft}}" onInput="{{onDraft}}" disabled="{{noChat}}"><button type="submit" aria-label="{{t.sendL}}" style="flex:none;width:52px;height:52px;border:0;border-radius:14px;background:#FF6B4A;color:#2A0D06;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"></path></svg></button></form>
 
 </div>
 </x-dc>
@@ -66,17 +66,40 @@ class Component extends DCLogic {
     this.mounted = true;
     this.onStore = (e) => { if (e.key === 'sewalah-lang' && this.mounted) this.setState({ lang: e.newValue === 'ms' ? 'ms' : 'en' }); };
     window.addEventListener('storage', this.onStore);
+    if (window.SW) this.load();
   }
-  componentWillUnmount() { this.mounted = false; clearTimeout(this.tm); window.removeEventListener('storage', this.onStore); }
+  componentWillUnmount() { this.mounted = false; clearTimeout(this.tm); if (this.unsub) this.unsub(); window.removeEventListener('storage', this.onStore); }
   setLang(l) { this.setState({ lang: l }); try { localStorage.setItem('sewalah-lang', l); } catch (_) {} }
   post(text) {
     text = (text || '').trim(); if (!text) return;
+    if (window.SW && this.state.live) { this.postLive(text); return; }
     const now = new Date(), hm = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
     const first = this.state.sent.length === 0;
     this.setState({ sent: [...this.state.sent, { who: 'me', text, time: hm }], draft: '', typing: first });
     if (first) { clearTimeout(this.tm); this.tm = setTimeout(() => { if (this.mounted) this.setState({ typing: false, sent: [...this.state.sent, { who: 'them', reply: true, time: hm }] }); }, 1400); }
   }
   componentDidUpdate() { if (this.log) this.log.scrollTop = this.log.scrollHeight; }
+  async load() {
+    const m = await SW.guard(); if (!m) return;
+    let id = SW.param('b');
+    if (!id && SW.param('item')) id = await SW.run(() => SW.latestBookingWith(SW.param('item')));
+    if (!id) { this.setState({ live: { uid: m.user.id, bk: null, rows: [] } }); return; }
+    const [bk, rows] = await Promise.all([SW.run(() => SW.booking(id)), SW.run(() => SW.messages(id))]);
+    if (!bk || !this.mounted) return;
+    this.setState({ live: { uid: m.user.id, bk, rows: rows || [] } });
+    this.unsub = SW.onMessage(id, (r) => {
+      const lv = this.state.live; if (!this.mounted || !lv || lv.rows.some((x) => x.id === r.id)) return;
+      this.setState({ live: { ...lv, rows: [...lv.rows, r] } });
+    });
+  }
+  async postLive(text) {
+    const lv = this.state.live; if (!lv.bk) return;
+    this.setState({ draft: '' });
+    const r = await SW.run(() => SW.send(lv.bk.id, text));
+    if (!r || !this.mounted) return;
+    const cur = this.state.live;
+    if (!cur.rows.some((x) => x.id === r.id)) this.setState({ live: { ...cur, rows: [...cur.rows, r] } });
+  }
   renderVals() {
     const s = this.state, lang = s.lang;
     const T = {
@@ -93,8 +116,21 @@ class Component extends DCLogic {
     const set = (o) => this.setState(o);
     const val = (k) => (e) => this.setState({ [k]: e.target.value });
     this.logRef = this.logRef || ((el) => { this.log = el; });
-    const all = [...t.seed.map(([who, text, time]) => ({ who, text, time })), ...s.sent.map((m) => (m.reply ? { ...m, text: t.reply } : m))];
-    return { t, langs, nav, s, logRef: this.logRef, typing: s.typing,
+    const lv = s.live, ms = lang === 'ms';
+    const hm = (iso) => { const d = new Date(iso); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+    const all = lv ? lv.rows.map((r) => ({ who: r.sender_id === lv.uid ? 'me' : 'them', text: r.body, time: hm(r.created_at) }))
+      : [...t.seed.map(([who, text, time]) => ({ who, text, time })), ...s.sent.map((m) => (m.reply ? { ...m, text: t.reply } : m))];
+    const bk = lv && lv.bk;
+    const stat = bk ? ({ requested: ms ? 'diminta' : 'requested', accepted: ms ? 'diterima' : 'accepted', declined: ms ? 'ditolak' : 'declined', paid: ms ? 'dibayar' : 'paid', picked_up: ms ? 'sedang dipinjam' : 'picked up', returned: ms ? 'dipulangkan' : 'returned', cancelled: ms ? 'dibatalkan' : 'cancelled', disputed: ms ? 'dalam pertikaian' : 'disputed' })[bk.status] || bk.status : '';
+    const H = bk ? {
+      who: bk.otherName, ini: bk.otherIni, sub: (bk.role === 'renter' ? (ms ? 'Pemilik' : 'Owner') : (ms ? 'Penyewa' : 'Renter')) + ' · ' + bk.ref,
+      backHref: 'Pinjaman.dc.html' + (bk.role === 'owner' ? '?tab=owner' : ''), itemHref: 'Barang.dc.html?id=' + bk.itemId, img: bk.img, itemName: bk.itemName,
+      bookingLine: SW.fmtDate(bk.start, lang) + ' – ' + SW.fmtDate(bk.end, lang) + ' · ' + stat + ' · RM' + bk.total,
+      dayLabel: all.length ? '' : (ms ? 'Belum ada mesej. Mulakan perbualan.' : 'No messages yet. Say hello.'),
+    } : lv ? { who: ms ? 'Tiada tempahan' : 'No booking yet', ini: '?', sub: '', backHref: 'Pinjaman.dc.html', itemHref: 'Komuniti.dc.html', img: '../assets/photos/toolbox.webp', itemName: '',
+      bookingLine: '', dayLabel: ms ? 'Chat dibuka selepas anda hantar permintaan sewa untuk barang ini.' : 'Chat opens once you send a rental request for this item.' }
+      : { who: 'Nurul A.', ini: 'NA', sub: t.sub, backHref: 'Pinjaman.dc.html', itemHref: 'Barang.dc.html', img: '/_blob/cca7f465268c4c2d1328fe5d1e2bb245', itemName: t.item, bookingLine: t.booking, dayLabel: t.today };
+    return { t, langs, nav, s, logRef: this.logRef, typing: s.typing, ...H, noChat: !!(lv && !bk),
       msgs: all.map((m) => ({ text: m.text, time: m.time, side: m.who === 'me' ? 'flex-end' : 'flex-start', bg: m.who === 'me' ? '#0D4F57' : 'rgba(255,255,255,.85)', ink: m.who === 'me' ? '#FFFFFF' : '#0F1B1E', radius: m.who === 'me' ? '18px 18px 4px 18px' : '18px 18px 18px 4px' })),
       quick: t.quick.map((label) => ({ label, send: () => this.post(label) })),
       onDraft: val('draft'), send: (e) => { e.preventDefault(); this.post(s.draft); } };
