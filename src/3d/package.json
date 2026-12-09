@@ -1,0 +1,15 @@
+{
+  "name": "sewalah-3d-stage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turntable 3D stage for the Sewalah landing page hero (three.js).",
+  "scripts": {
+    "build": "esbuild stage.js --bundle --format=iife --global-name=PJStage --minify --outfile=stage-iife.js"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

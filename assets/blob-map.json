@@ -1,0 +1,29 @@
+{
+  "note": "The design files load assets as /_blob/<id> from the Claude artifact. This maps each id to its file in this repository.",
+  "blobs": {
+    "/_blob/10426efac1de8bc1f180820e4aa8d4c2": "assets/photos/wheelchair.webp",
+    "/_blob/1262e0a032390fd9a3255329942490ad": "assets/photos/sprinkler.webp",
+    "/_blob/291f40cf179f172de77ac3e91b70da4f": "assets/stills/Lantern_01.webp",
+    "/_blob/3a85d662d06f88a924c2bce19e279dff": "assets/stills/ladder_sectioned_01.webp",
+    "/_blob/516d82534ed17c522275e9ef2b5ce834": "assets/photos/ladder.webp",
+    "/_blob/5dd607cbc400ab38373d64ccfefe7da4": "assets/3d/pot_enamel_01.glb",
+    "/_blob/5ec41c7113ea0de93dc9d1b13702ebd2": "src/3d/stage-iife.js",
+    "/_blob/67025558a4d0d91f40eae1fab3138aa9": "assets/photos/chairs.webp",
+    "/_blob/7764af7aa0382bf9aa0296ac15c40c53": "assets/stills/metal_toolbox.webp",
+    "/_blob/787f2037be1d191efb09b4a38f60734f": "assets/photos/pot.webp",
+    "/_blob/8e560a1b8a0c2a809a462cf9ad6fc408": "assets/stills/wheelchair_01.webp",
+    "/_blob/9a7069fd628e583d31a75420b1fbe30b": "assets/3d/plastic_monobloc_chair_01.glb",
+    "/_blob/9ab263384ba90c1c7d47a5de8a318d3c": "assets/3d/wheelchair_01.glb",
+    "/_blob/9db961bf6084d4849cb2f0424611cb28": "assets/3d/Drill_01.glb",
+    "/_blob/a21645dd383a56dd6f3ad0297e044cf9": "assets/brand/noise.png",
+    "/_blob/afa773296012f063fa44917b44b85ebe": "assets/stills/pot_enamel_01.webp",
+    "/_blob/b1728474618e77622ad1d98d0867549a": "assets/photos/toolbox.webp",
+    "/_blob/b759b70ab09e24c1e259b6a9fcd50283": "assets/photos/drill-tall.webp",
+    "/_blob/cca7f465268c4c2d1328fe5d1e2bb245": "assets/photos/drill.webp",
+    "/_blob/d075981aa40dfc978f7b709fc52b4d88": "assets/photos/pump.webp",
+    "/_blob/de112e01a942696224737b92bdce8af3": "assets/photos/suitcase.webp",
+    "/_blob/e30bae47fe16d8920ae13b2695c845f5": "assets/stills/Drill_01.webp",
+    "/_blob/f2baf9fab16021fc9997fb7d82130cb3": "assets/photos/lantern.webp",
+    "/_blob/f44db470c671a05aea44995042397635": "assets/stills/plastic_monobloc_chair_01.webp"
+  }
+}
