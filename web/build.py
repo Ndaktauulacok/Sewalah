@@ -18,9 +18,18 @@ DESIGN, OUT = ROOT / 'design', ROOT / 'app'
 BLOBS = json.loads((ROOT / 'assets' / 'blob-map.json').read_text())['blobs']
 
 PHONE_CSS = """<style>
-html body{display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;background:#E3EAE8}
-#dc-root>div{border-radius:36px;box-shadow:0 30px 80px rgba(10,45,50,.25)}
-@media (max-width:480px){html body{display:block;background:#F4F6F3}#dc-root>div{width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0!important;box-shadow:none!important}}
+/* Phone screens: full screen on phones; on laptops and desktops the same screen fills the window,
+   with its content in a centred column and the app menu moved to the top. */
+html body{margin:0;background:#F4F6F3}
+#dc-root>div{width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0!important;box-shadow:none!important}
+@media (min-width:600px){
+  #dc-root>div>[style*="overflow:auto"]{padding-left:max(24px,calc(50% - 400px))!important;padding-right:max(24px,calc(50% - 400px))!important}
+  #dc-root>div>:not([aria-hidden]):not(nav):not([style*="overflow:auto"]){width:auto!important;max-width:800px;margin-left:max(24px,calc(50% - 400px))!important;margin-right:max(24px,calc(50% - 400px))!important;box-sizing:border-box}
+  #dc-root>div>nav{order:-1;height:64px!important;padding:0 max(24px,calc(50% - 400px))!important;border-top:0!important;border-bottom:1px solid rgba(255,255,255,.8)}
+  #dc-root>div>nav a{flex-direction:row!important;gap:8px!important;font-size:14px!important}
+  #dc-root>div>[aria-hidden]:not(svg){transform:scale(1.6)}
+  #dc-root ul[style*="repeat(2,minmax(0,1fr))"]{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))!important}
+}
 </style>"""
 
 
