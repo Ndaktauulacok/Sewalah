@@ -1,1 +1,181 @@
-{"v": 3, "createdOnFiles": {"v": 1, "at": "2026-12-09T13:21:51Z"}, "title": "Sewalah: UI/UX Design", "launch": {"view": "canvas"}, "pages": [], "boards": {"Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 4900, "title": "Landing page", "expand": "fill", "is_interactive": true}, "Komuniti.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1520, "title": "Community items", "expand": "fill", "is_interactive": true}, "Barang.dc.html": {"x": 3040, "y": 0, "w": 390, "h": 844, "title": "Item details", "is_interactive": true}, "Pinjaman.dc.html": {"x": 3510, "y": 0, "w": 390, "h": 844, "title": "Loans", "is_interactive": true}, "Tambah.dc.html": {"x": 3980, "y": 0, "w": 390, "h": 844, "title": "Add an item", "is_interactive": true}, "Profil.dc.html": {"x": 4450, "y": 0, "w": 390, "h": 844, "title": "Profile", "is_interactive": true}}, "order": ["Main.dc.html", "Komuniti.dc.html", "Barang.dc.html", "Pinjaman.dc.html", "Tambah.dc.html", "Profil.dc.html"], "notes": {"title": {"x": 0, "y": -300, "text": "Sewalah \u2014 Phase 1", "kind": "title1", "maxW": 4840}}, "designSystems": []}
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-09T13:21:51Z"
+  },
+  "title": "Sewalah: UI/UX Design",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 4900,
+      "title": "Landing page",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Komuniti.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1520,
+      "title": "Community items",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Barang.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Item details",
+      "is_interactive": true
+    },
+    "Pinjaman.dc.html": {
+      "x": 3510,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Loans",
+      "is_interactive": true
+    },
+    "Tambah.dc.html": {
+      "x": 3980,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Add an item",
+      "is_interactive": true
+    },
+    "Profil.dc.html": {
+      "x": 4450,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Profile",
+      "is_interactive": true
+    },
+    "Masuk.dc.html": {
+      "x": 3040,
+      "y": 960,
+      "w": 390,
+      "h": 844,
+      "title": "Log in",
+      "is_interactive": true
+    },
+    "Sertai.dc.html": {
+      "x": 3510,
+      "y": 960,
+      "w": 390,
+      "h": 844,
+      "title": "Join or create a community",
+      "is_interactive": true
+    },
+    "Bayar.dc.html": {
+      "x": 3980,
+      "y": 960,
+      "w": 390,
+      "h": 844,
+      "title": "Checkout",
+      "is_interactive": true
+    },
+    "Chat.dc.html": {
+      "x": 4450,
+      "y": 960,
+      "w": 390,
+      "h": 844,
+      "title": "Chat",
+      "is_interactive": true
+    },
+    "Pulang.dc.html": {
+      "x": 4920,
+      "y": 960,
+      "w": 390,
+      "h": 844,
+      "title": "Return and deposit",
+      "is_interactive": true
+    },
+    "Ulasan.dc.html": {
+      "x": 5390,
+      "y": 960,
+      "w": 390,
+      "h": 844,
+      "title": "Review",
+      "is_interactive": true
+    },
+    "Pendapatan.dc.html": {
+      "x": 3040,
+      "y": 1920,
+      "w": 390,
+      "h": 844,
+      "title": "Earnings",
+      "is_interactive": true
+    },
+    "Notifikasi.dc.html": {
+      "x": 3510,
+      "y": 1920,
+      "w": 390,
+      "h": 844,
+      "title": "Notifications",
+      "is_interactive": true
+    },
+    "Peta.dc.html": {
+      "x": 3980,
+      "y": 1920,
+      "w": 390,
+      "h": 844,
+      "title": "Map",
+      "is_interactive": true
+    },
+    "Admin.dc.html": {
+      "x": 4450,
+      "y": 1920,
+      "w": 390,
+      "h": 844,
+      "title": "Community admin",
+      "is_interactive": true
+    },
+    "Terma.dc.html": {
+      "x": 4920,
+      "y": 1920,
+      "w": 390,
+      "h": 844,
+      "title": "Terms and privacy",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Komuniti.dc.html",
+    "Barang.dc.html",
+    "Pinjaman.dc.html",
+    "Tambah.dc.html",
+    "Profil.dc.html",
+    "Masuk.dc.html",
+    "Sertai.dc.html",
+    "Bayar.dc.html",
+    "Chat.dc.html",
+    "Pulang.dc.html",
+    "Ulasan.dc.html",
+    "Pendapatan.dc.html",
+    "Notifikasi.dc.html",
+    "Peta.dc.html",
+    "Admin.dc.html",
+    "Terma.dc.html"
+  ],
+  "notes": {
+    "title": {
+      "x": 0,
+      "y": -300,
+      "text": "Sewalah \u2014 Phase 1",
+      "kind": "title1",
+      "maxW": 4840
+    }
+  },
+  "designSystems": []
+}

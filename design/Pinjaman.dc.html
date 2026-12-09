@@ -50,6 +50,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 <sc-if value="{{l.canAct}}" hint-placeholder-val="{{ false }}">
 <button type="button" onClick="{{l.act}}" class="pj-btn" style="height:48px;border:0;border-radius:12px;background:#FF6B4A;color:#2A0D06;font:inherit;font-size:15px;font-weight:700;cursor:pointer">{{l.actLabel}}</button>
 </sc-if>
+<div style="display:flex;gap:20px;border-top:1px solid #DBE3E3"><a href="Chat.dc.html" style="font-size:14px;font-weight:700;color:#0D4F57;text-decoration:none;min-height:44px;display:flex;align-items:center">{{t.chat}}</a><a href="{{l.moreHref}}" style="font-size:14px;font-weight:700;color:#0D4F57;text-decoration:none;min-height:44px;display:flex;align-items:center">{{l.moreLabel}}</a></div>
 </div>
 </sc-for>
 </div>
@@ -80,11 +81,11 @@ class Component extends DCLogic {
     const { lang, tab, prog } = this.state;
     const T = {
       en: { code: 'en', langLabel: 'Language', h1: 'Rentals', tabsLabel: 'Rental type', statusLabel: 'Status', navLabel: 'App navigation',
-        tabs: ['I rented', 'Rented out'], steps: ['Requested', 'Paid', 'Picked up', 'Returned'], acts: ['Accept request', 'Confirm pickup', 'Confirm return'],
+        tabs: ['I rented', 'Rented out'], steps: ['Requested', 'Paid', 'Picked up', 'Returned'], acts: ['Accept request', 'Confirm pickup', 'Confirm return'], chat: 'Message', review: 'Leave a review', check: 'Check the return', pay: 'Payment details',
         nav: ['Home', 'Items', 'Add', 'Rentals', 'Profile'],
         items: { a: ['Cordless drill', 'RM16 · return Monday'], b: ['Folding chairs, set of 20', 'RM60 · pick up Saturday'], c: ['Tyre pump', 'RM3 · done 2 Dec'], d: ['Toolbox', 'RM18 · requested today'], e: ['Suitcases, pair', 'RM45 · return Wednesday'] } },
       ms: { code: 'ms', langLabel: 'Bahasa', h1: 'Sewaan', tabsLabel: 'Jenis sewaan', statusLabel: 'Status', navLabel: 'Navigasi aplikasi',
-        tabs: ['Saya sewa', 'Disewa jiran'], steps: ['Diminta', 'Dibayar', 'Diambil', 'Dipulang'], acts: ['Terima permintaan', 'Sahkan diambil', 'Sahkan dipulang'],
+        tabs: ['Saya sewa', 'Disewa jiran'], steps: ['Diminta', 'Dibayar', 'Diambil', 'Dipulang'], acts: ['Terima permintaan', 'Sahkan diambil', 'Sahkan dipulang'], chat: 'Mesej', review: 'Beri ulasan', check: 'Semak pemulangan', pay: 'Butiran bayaran',
         nav: ['Laman', 'Barang', 'Tambah', 'Sewaan', 'Profil'],
         items: { a: ['Gerudi tanpa wayar', 'RM16 · pulang Isnin'], b: ['Kerusi plastik, 20 buah', 'RM60 · ambil Sabtu'], c: ['Pam tayar', 'RM3 · selesai 2 Dis'], d: ['Kotak alatan', 'RM18 · diminta hari ini'], e: ['Beg pakaian, sepasang', 'RM45 · pulang Rabu'] } }
     };
@@ -103,6 +104,7 @@ class Component extends DCLogic {
         status: ST[p], chipBg: done ? '#EEF2EF' : p === 2 ? '#FFE8E1' : '#E2F5F3', chipInk: done ? '#5A686B' : p === 2 ? '#B23A1E' : '#0D4F57',
         steps: ST.map((s, i) => ({ label: s, bar: i <= p ? '#FF6B4A' : '#C8D3D4', ink: i <= p ? '#0F1B1E' : '#6A777A' })),
         canAct: !done && (tab === 1 || p >= 1), actLabel: t.acts[Math.min(p, 2)],
+        moreHref: done ? 'Ulasan.dc.html' : tab === 1 && p >= 2 ? 'Pulang.dc.html' : 'Bayar.dc.html', moreLabel: done ? t.review : tab === 1 && p >= 2 ? t.check : t.pay,
         act: () => this.setState({ prog: { ...prog, [x.id]: Math.min(3, p + 1) } })
       };
     });

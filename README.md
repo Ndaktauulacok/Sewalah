@@ -16,6 +16,17 @@ design/                 The design canvas: one file per screen
   Pinjaman.dc.html      My rentals (phone)
   Tambah.dc.html        Add an item (phone): photos, price a day, deposit, longest rental
   Profil.dc.html        Profile (phone): trust score, history
+  Masuk.dc.html         Log in (phone): phone number and one-time code
+  Sertai.dc.html        Join with an invite code, or create a community and share its code
+  Bayar.dc.html         Checkout (phone): FPX, card, e-wallet, or cash/DuitNow at pickup
+  Chat.dc.html          Chat between renter and owner, with quick replies
+  Pulang.dc.html        Return check: photo compare, condition, deposit deduction, dispute
+  Ulasan.dc.html        Review: star rating, tags, comment
+  Pendapatan.dc.html    Owner earnings and withdrawal, my items, availability calendar
+  Notifikasi.dc.html    Notifications: rentals and payments, mark all as read
+  Peta.dc.html          Map of nearby items with price pins
+  Admin.dc.html         Community admin: approve members, handle reports, invite code
+  Terma.dc.html         Terms, privacy (PDPA) and damage policy (draft for legal review)
   canvas.json           Canvas layout and artboard sizes
 assets/
   photos/               Item photos used on the inner pages (stand-ins until owners upload their own)
