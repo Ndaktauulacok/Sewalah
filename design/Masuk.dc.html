@@ -109,11 +109,11 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, lang = s.lang;
     const T = {
-  en: { h1: 'Rent from next door.', p: 'Log in with your email. We send you a link and a 6-digit code.', phone: 'Email', emailPh: 'you@example.com', phoneErr: 'Enter a valid email address.', send: 'Send login link', legal: 'By continuing you agree to the', terms: 'Terms and privacy policy',
-    otpL: 'Enter the 6-digit code', sent: (n) => 'Sent to ' + n + '. Tap the link in the email, or type the code here. Not arriving? Check spam, then try again in a minute.', otpErr: 'The code has 6 digits.', verify: 'Verify and continue', change: 'Use another email',
+  en: { h1: 'Rent from next door.', p: 'Log in with your email. We email you a sign-in link.', phone: 'Email', emailPh: 'you@example.com', phoneErr: 'Enter a valid email address.', send: 'Send login link', legal: 'By continuing you agree to the', terms: 'Terms and privacy policy',
+    otpL: 'Enter the 6-digit code', sent: (n) => 'Sent to ' + n + '. Open the email on this device and tap Sign in. If the email shows a code, type it here instead. Not arriving? Check spam, then try again in a minute.', otpErr: 'The code has 6 digits.', verify: 'Verify and continue', change: 'Use another email',
     doneH: 'You are in', doneP: 'Next, join your community with an invite code, or create one for your neighbourhood.', join: 'Join or create a community', browse: 'Browse items first' },
-  ms: { h1: 'Sewa dari sebelah.', p: 'Log masuk dengan e-mel. Kami hantar pautan dan kod 6 digit.', phone: 'E-mel', emailPh: 'anda@contoh.com', phoneErr: 'Masukkan alamat e-mel yang sah.', send: 'Hantar pautan log masuk', legal: 'Dengan meneruskan, anda bersetuju dengan', terms: 'Terma dan polisi privasi',
-    otpL: 'Masukkan kod 6 digit', sent: (n) => 'Dihantar ke ' + n + '. Tekan pautan dalam e-mel, atau taip kod di sini. Tak sampai? Semak spam, kemudian cuba lagi selepas seminit.', otpErr: 'Kod ada 6 digit.', verify: 'Sahkan dan teruskan', change: 'Guna e-mel lain',
+  ms: { h1: 'Sewa dari sebelah.', p: 'Log masuk dengan e-mel. Kami e-mel pautan log masuk.', phone: 'E-mel', emailPh: 'anda@contoh.com', phoneErr: 'Masukkan alamat e-mel yang sah.', send: 'Hantar pautan log masuk', legal: 'Dengan meneruskan, anda bersetuju dengan', terms: 'Terma dan polisi privasi',
+    otpL: 'Masukkan kod 6 digit', sent: (n) => 'Dihantar ke ' + n + '. Buka e-mel di peranti ini dan tekan Sign in. Kalau e-mel ada kod, taip kod di sini. Tak sampai? Semak spam, kemudian cuba lagi selepas seminit.', otpErr: 'Kod ada 6 digit.', verify: 'Sahkan dan teruskan', change: 'Guna e-mel lain',
     doneH: 'Anda dah masuk', doneP: 'Seterusnya, sertai komuniti anda dengan kod jemputan, atau cipta komuniti untuk kejiranan anda.', join: 'Sertai atau cipta komuniti', browse: 'Lihat barang dulu' }
 };
     const t = Object.assign({ code: lang, langLabel: lang === 'ms' ? 'Bahasa' : 'Language', navLabel: lang === 'ms' ? 'Navigasi aplikasi' : 'App navigation', back: lang === 'ms' ? 'Kembali' : 'Back' }, T[lang]);
