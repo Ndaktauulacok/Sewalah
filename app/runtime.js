@@ -188,6 +188,17 @@
     root = document.getElementById('dc-root');
     comp = new Component(props);
     window.__dc = comp; // handy for debugging in the console
+    // While a screen loads its live data, fx.js shows a skeleton instead of the design's sample content.
+    if (window.SW && typeof comp.load === 'function') {
+      const load = comp.load.bind(comp), html = document.documentElement;
+      comp.load = (...args) => {
+        html.classList.add('sw-loading');
+        const done = () => html.classList.remove('sw-loading');
+        const p = Promise.resolve().then(() => load(...args));
+        p.then(done, done); setTimeout(done, 12000);
+        return p;
+      };
+    }
     render();
     mounted = true;
     if (comp.componentDidMount) comp.componentDidMount();

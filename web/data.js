@@ -32,6 +32,7 @@
     const active = mem.find((m) => m.status === 'active') || null;
     const pending = mem.find((m) => m.status === 'pending') || null;
     meCache = { user, profile: profile || { id: user.id, name: '' }, membership: active, pending, community: active ? active.communities : null, isAdmin: !!(active && active.role === 'admin') };
+    try { if (!sessionStorage.getItem('sw-remind')) { sessionStorage.setItem('sw-remind', '1'); sb.rpc('due_reminders').then(() => {}, () => {}); } } catch (_) {}
     return meCache;
   }
   sb.auth.onAuthStateChange(() => { meCache = null; });
@@ -177,7 +178,7 @@
     },
     async myItems() {
       const m = await me();
-      const rows = await one(sb.from('items').select(ITEM_COLS).eq('owner_id', m.user.id).order('created_at', { ascending: false }));
+      const rows = await one(sb.from('items').select(ITEM_COLS).eq('owner_id', m.user.id).is('removed_at', null).order('created_at', { ascending: false }));
       const counts = await one(sb.from('bookings').select('item_id').eq('owner_id', m.user.id).eq('status', 'returned'));
       return rows.map((i) => itemView(i, { times: counts.filter((c) => c.item_id === i.id).length }));
     },
@@ -195,7 +196,7 @@
       return one(sb.from('items').insert(Object.assign(row, { owner_id: m.user.id, community_id: m.community.id })).select().single());
     },
     async setAvailable(id, on) { return one(sb.from('items').update({ available: on }).eq('id', id)); },
-    async deleteItem(id) { return one(sb.from('items').delete().eq('id', id)); },
+    async deleteItem(id) { return rpc('delete_item', { p_item: id }); },
     async bookedDays(itemId) {
       return (await rpc('booked_days', { p_item: itemId })) || [];
     },
@@ -258,6 +259,23 @@
       return () => sb.removeChannel(ch);
     },
 
+    async markChatRead(bookingId) { try { await sb.rpc('mark_read', { p_booking: bookingId }); } catch (_) {} },
+    async inbox() { return (await rpc('inbox')) || []; },
+    async unreadMessages() { const m = await me(); if (!m.user) return 0; return (await rpc('unread_messages')) || 0; },
+
+    // ----- neighbours -----
+    async neighbour(userId) {
+      const m = await me();
+      const [profile, trust, reviews, items] = await Promise.all([
+        one(sb.from('profiles').select('id,name,avatar_url,created_at').eq('id', userId).maybeSingle()),
+        rpc('trust_score', { p_user: userId }),
+        one(sb.from('reviews').select('id,rating,tags,comment,created_at,author:profiles!reviews_author_profile_fkey(id,name)').eq('subject_id', userId).order('created_at', { ascending: false }).limit(30)),
+        one(sb.from('items').select(ITEM_COLS).eq('owner_id', userId).eq('hidden', false).order('created_at', { ascending: false })),
+      ]);
+      if (!profile) throw new Error('This neighbour is not in your community.');
+      return { profile, trust: trust || {}, reviews, items: items.map((i) => itemView(i)), me: userId === m.user.id };
+    },
+
     // ----- notifications -----
     async notifications() { const m = await me(); return one(sb.from('notifications').select('*').eq('user_id', m.user.id).order('created_at', { ascending: false }).limit(100)); },
     async markRead(id) { return one(sb.from('notifications').update({ read: true }).eq('id', id)); },
@@ -291,7 +309,10 @@
   };
 
   // ----- small UI helpers shared by every screen -----
-  const UI_CSS = '.sw-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);max-width:340px;padding:12px 16px;border-radius:14px;background:#0F1B1E;color:#FFFFFF;font:600 14px/1.4 "Nunito Sans",system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);z-index:1000}'
+  const UI_CSS = '@keyframes sw-up{from{opacity:0;transform:translate(-50%,16px)}}@keyframes sw-sheet{from{transform:translateY(100%)}}@keyframes sw-fade{from{opacity:0}}'
+    + '.sw-veil{animation:sw-fade 220ms ease both}.sw-sheet{animation:sw-sheet 380ms cubic-bezier(.22,1,.36,1) both}.sw-toast{animation:sw-up 320ms cubic-bezier(.22,1,.36,1) both}'
+    + '@media (prefers-reduced-motion: reduce){.sw-veil,.sw-sheet,.sw-toast{animation:none}}'
+    + '.sw-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);max-width:340px;padding:12px 16px;border-radius:14px;background:#0F1B1E;color:#FFFFFF;font:600 14px/1.4 "Nunito Sans",system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);z-index:1000}'
     + '.sw-veil{position:fixed;inset:0;background:rgba(15,27,30,.4);z-index:999;display:flex;align-items:flex-end;justify-content:center}'
     + '.sw-sheet{width:min(390px,100vw);box-sizing:border-box;padding:20px 20px 28px;border-radius:28px 28px 0 0;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);font-family:"Nunito Sans",system-ui,sans-serif;color:#0F1B1E;display:flex;flex-direction:column;gap:10px}'
     + '.sw-sheet h2{margin:0 0 4px;font-size:20px;font-weight:800}.sw-sheet p{margin:0;font-size:14px;color:#5A686B}'
@@ -335,6 +356,12 @@
     if (m < 60) return m + (ms ? ' minit lalu' : ' min ago');
     if (m < 1440) { const h = Math.round(m / 60); return h + (ms ? ' jam lalu' : (h === 1 ? ' hour ago' : ' hours ago')); }
     const d = Math.round(m / 1440); return d === 1 ? (ms ? 'Semalam' : 'Yesterday') : d + (ms ? ' hari lalu' : ' days ago');
+  };
+  // Share a link with the phone's share sheet, or copy it.
+  SW.share = async (title, url) => {
+    const ms = SW.lang() === 'ms';
+    try { if (navigator.share) { await navigator.share({ title, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(url); SW.toast(ms ? 'Pautan disalin.' : 'Link copied.'); } catch (_) { SW.toast(url); }
   };
   // Pick a photo file from the device.
   SW.pickFile = (accept = 'image/*') => new Promise((done) => {

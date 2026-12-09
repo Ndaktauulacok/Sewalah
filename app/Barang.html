@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="sw-phone">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sewalah — Item details</title>
 <link rel="icon" href="../assets/brand/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F4F6F3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sewalah">
 
 <style>
 /* Phone screens: full screen on phones; on laptops and desktops the same screen fills the window,
@@ -16,7 +21,7 @@ html body{margin:0;background:#F4F6F3}
   #dc-root>div>:not([aria-hidden]):not(nav):not([style*="overflow:auto"]){width:auto!important;max-width:800px;margin-left:max(24px,calc(50% - 400px))!important;margin-right:max(24px,calc(50% - 400px))!important;box-sizing:border-box}
   #dc-root>div>nav{order:-1;height:64px!important;padding:0 max(24px,calc(50% - 400px))!important;border-top:0!important;border-bottom:1px solid rgba(255,255,255,.8)}
   #dc-root>div>nav a{flex-direction:row!important;gap:8px!important;font-size:14px!important}
-  #dc-root>div>[aria-hidden]:not(svg){transform:scale(1.6)}
+  #dc-root>div{--bs:1.6}
   #dc-root ul[style*="repeat(2,minmax(0,1fr))"]{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))!important}
 }
 </style>
@@ -48,6 +53,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 <div role="group" aria-label="{{t.langLabel}}" style="height:44px;padding:4px;border-radius:999px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);display:flex;gap:2px;box-sizing:border-box">
 <sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:36px;height:34px;padding:0 6px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for>
 </div>
+<button type="button" onClick="{{share}}" aria-label="{{t.shareL}}" style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;color:#0F1B1E;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 8l5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg></button>
 <button type="button" onClick="{{toggleSave}}" aria-pressed="{{saved}}" aria-label="{{t.save}}" style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;color:{{saveInk}};cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{saveFill}}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></button>
 <button type="button" onClick="{{reportMenu}}" aria-label="{{t.moreL}}" style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;color:{{saveInk}};cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
 </div>
@@ -68,11 +74,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 <div style="border-radius:14px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);padding:12px"><div style="font-size:12px;color:#5A686B">{{t.cond}}</div><div style="font-size:16px;font-weight:700">{{t.condV}}</div></div>
 <div style="border-radius:14px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);padding:12px"><div style="font-size:12px;color:#5A686B">{{t.pickup}}</div><div style="font-size:16px;font-weight:700">{{t.pickupV}}</div></div>
 </div>
-<a href="{{chatHref}}" style="display:flex;align-items:center;gap:12px;border-radius:16px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);padding:12px;color:#0F1B1E;text-decoration:none">
-<span aria-hidden="true" style="width:44px;height:44px;border-radius:50%;background:#138A8A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700">{{ownerIni}}</span>
-<span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:700">{{ownerName}}</span><span style="display:block;font-size:13px;color:#5A686B">{{t.trust}}</span></span>
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
-</a>
+<div style="display:flex;align-items:center;gap:12px;border-radius:16px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);padding:12px;color:#0F1B1E"><a href="{{ownerHref}}" style="flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:#0F1B1E;text-decoration:none"><span aria-hidden="true" style="flex:none;width:44px;height:44px;border-radius:50%;background:#138A8A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700">{{ownerIni}}</span><span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:700">{{ownerName}}</span><span style="display:block;font-size:13px;color:#5A686B">{{t.trust}}</span></span></a><a href="{{chatHref}}" aria-label="{{t.chatL}}" style="flex:none;width:44px;height:44px;border-radius:12px;background:#0F1B1E;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></a></div>
 </div>
 
 <div style="position:absolute;left:0;right:0;bottom:0;padding:16px 20px 28px;background:linear-gradient(180deg,rgba(244,246,243,0),#F4F6F3 30%)">
@@ -180,12 +182,12 @@ class Component extends DCLogic {
     const T = {
       en: { code: 'en', langLabel: 'Language', back: 'Back to items', cat: 'Tools', save: 'Save item', photoAlt: 'Orange cordless drill on a wooden table', photoCount: '1 of 3', avail: 'Available', name: 'Cordless drill',
         desc: '18V, two batteries and a set of drill bits. Good for putting up shelves and curtain rails.', longest: 'Price', longestV: 'RM8 a day', cond: 'Deposit', condV: 'RM50', pickup: 'Pick up at', pickupV: 'Front gate',
-        trust: 'Trust score 96 · 18 rentals', sent: 'Request accepted · pay now', request: 'Rent this item', payH: 'Payment', payOpts: ['Pay in the app', 'Cash or DuitNow at pickup'], payHint: ['Held safely until the item is back.', 'Pay the owner when you collect the item.'], rent: 'Rent', dep: 'Deposit, returned after', total: 'Total', close: 'Close', date: 'Pickup date', length: 'Length', fewer: 'Fewer days', moreD: 'More days',
+        trust: '4.9★ · Trust score 96 · 18 rentals', shareL: 'Share this item', chatL: 'Message the owner', shareT: 'Rent this on Sewalah', sent: 'Request accepted · pay now', request: 'Rent this item', payH: 'Payment', payOpts: ['Pay in the app', 'Cash or DuitNow at pickup'], payHint: ['Held safely until the item is back.', 'Pay the owner when you collect the item.'], rent: 'Rent', dep: 'Deposit, returned after', total: 'Total', close: 'Close', date: 'Pickup date', length: 'Length', fewer: 'Fewer days', moreD: 'More days',
         day: (n) => n + (n === 1 ? ' day' : ' days'), note: (d) => 'Return on ' + d + '. The owner confirms in the app.', sendBtn: 'Send request',
         dows: ['Sat', 'Sun', 'Mon', 'Tue'], week: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] },
       ms: { code: 'ms', langLabel: 'Bahasa', back: 'Kembali ke senarai barang', cat: 'Perkakas', save: 'Simpan barang', photoAlt: 'Gerudi tanpa wayar oren di atas meja kayu', photoCount: '1 daripada 3', avail: 'Tersedia', name: 'Gerudi tanpa wayar',
         desc: '18V, dua bateri dan satu set mata gerudi. Sesuai untuk pasang rak dan langsir.', longest: 'Harga', longestV: 'RM8 sehari', cond: 'Deposit', condV: 'RM50', pickup: 'Ambil di', pickupV: 'Pagar depan',
-        trust: 'Skor kepercayaan 96 · 18 sewaan', sent: 'Permintaan diterima · bayar sekarang', request: 'Sewa barang ini', payH: 'Bayaran', payOpts: ['Bayar dalam aplikasi', 'Tunai atau DuitNow semasa ambil'], payHint: ['Disimpan dengan selamat sehingga barang dipulangkan.', 'Bayar kepada pemilik semasa ambil barang.'], rent: 'Sewa', dep: 'Deposit, dipulangkan kemudian', total: 'Jumlah', close: 'Tutup', date: 'Tarikh ambil', length: 'Tempoh', fewer: 'Kurangkan hari', moreD: 'Tambah hari',
+        trust: '4.9★ · Skor kepercayaan 96 · 18 sewaan', shareL: 'Kongsi barang ini', chatL: 'Mesej pemilik', shareT: 'Sewa barang ini di Sewalah', sent: 'Permintaan diterima · bayar sekarang', request: 'Sewa barang ini', payH: 'Bayaran', payOpts: ['Bayar dalam aplikasi', 'Tunai atau DuitNow semasa ambil'], payHint: ['Disimpan dengan selamat sehingga barang dipulangkan.', 'Bayar kepada pemilik semasa ambil barang.'], rent: 'Sewa', dep: 'Deposit, dipulangkan kemudian', total: 'Jumlah', close: 'Tutup', date: 'Tarikh ambil', length: 'Tempoh', fewer: 'Kurangkan hari', moreD: 'Tambah hari',
         day: (n) => n + ' hari', note: (d) => 'Pulang pada ' + d + '. Pemilik akan sahkan dalam aplikasi.', sendBtn: 'Hantar permintaan',
         dows: ['Sab', 'Ahd', 'Isn', 'Sel'], week: ['Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'] }
     };
@@ -206,14 +208,15 @@ class Component extends DCLogic {
       Object.assign(t, { cat: (CATS[it.category] || [it.category, it.category])[ms ? 1 : 0], name: it.name, desc: it.description, photoAlt: it.name, photoCount: '1 / ' + it.photos.length,
         longestV: 'RM' + it.rate + (ms ? ' sehari' : ' a day'), condV: 'RM' + it.deposit, pickupV: ms ? 'Atur dalam chat' : 'Arrange in chat',
         avail: it.available ? t.avail : (ms ? 'Tidak tersedia' : 'Not available'),
-        trust: it.trust ? (ms ? 'Skor kepercayaan ' : 'Trust score ') + it.trust.score + ' · ' + it.trust.rentals + (ms ? ' sewaan' : ' rentals') : '',
+        trust: it.trust ? (it.trust.rating ? it.trust.rating + '★ · ' : '') + (ms ? 'Skor kepercayaan ' : 'Trust score ') + it.trust.score + ' · ' + it.trust.rentals + (ms ? ' sewaan' : ' rentals') : '',
         sent: ms ? 'Permintaan dihantar · lihat status' : 'Request sent · see status', request: it.mine ? (ms ? 'Sunting senarai' : 'Edit listing') : t.request });
     }
     return {
       t,
       langs: [{ code: 'en', label: 'EN', name: 'English' }, { code: 'ms', label: 'BM', name: 'Bahasa Melayu' }].map((x) => ({ ...x, sel: x.code === lang ? 'true' : 'false', bg: x.code === lang ? '#0F1B1E' : 'transparent', ink: x.code === lang ? '#FFFFFF' : '#5A686B', pick: () => this.setLang(x.code) })),
       photo: it ? it.img : '../assets/photos/drill-tall.webp', ownerIni: it ? it.ownerIni : 'NA', ownerName: it ? it.ownerName : 'Nurul A. · 350 m',
-      chatHref: it ? 'Chat.html?item=' + it.id : 'Chat.html', sentHref: it ? 'Pinjaman.html' : 'Bayar.html', reportMenu: () => this.reportMenu(),
+      chatHref: it ? 'Chat.html?item=' + it.id : 'Chat.html', ownerHref: it ? 'Jiran.html?u=' + it.ownerId : 'Jiran.html',
+      share: () => { if (window.SW) SW.share((it ? it.name + ' · ' : '') + t.shareT, location.href); }, sentHref: it ? 'Pinjaman.html' : 'Bayar.html', reportMenu: () => this.reportMenu(),
       saved: saved ? 'true' : 'false', saveInk: saved ? '#B23A1E' : '#0F1B1E', saveFill: saved ? '#FF6B4A' : 'none',
       toggleSave: () => { if (it) SW.run(() => SW.toggleFav(it.id, !saved)); this.setState({ saved: !saved }); },
       sheet, sent, notSent: !sent,
@@ -232,6 +235,7 @@ class Component extends DCLogic {
 <script src="vendor/supabase-2.120.0.js"></script>
 <script src="config.js"></script>
 <script src="data.js"></script>
+<script src="fx.js"></script>
 <script src="runtime.js"></script>
 </body>
 </html>

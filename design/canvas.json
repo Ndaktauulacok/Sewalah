@@ -163,6 +163,22 @@
       "h": 844,
       "title": "Settings",
       "is_interactive": true
+    },
+    "Mesej.dc.html": {
+      "x": 6330,
+      "y": 1920,
+      "w": 390,
+      "h": 844,
+      "title": "Messages",
+      "is_interactive": true
+    },
+    "Jiran.dc.html": {
+      "x": 6800,
+      "y": 1920,
+      "w": 390,
+      "h": 844,
+      "title": "Neighbour profile",
+      "is_interactive": true
     }
   },
   "order": [
@@ -184,13 +200,15 @@
     "Admin.dc.html",
     "Terma.dc.html",
     "Simpan.dc.html",
-    "Tetapan.dc.html"
+    "Tetapan.dc.html",
+    "Mesej.dc.html",
+    "Jiran.dc.html"
   ],
   "notes": {
     "title": {
       "x": 0,
       "y": -300,
-      "text": "Sewalah \u2014 Phase 1",
+      "text": "Sewalah — Phase 1",
       "kind": "title1",
       "maxW": 4840
     }

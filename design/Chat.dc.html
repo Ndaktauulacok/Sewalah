@@ -41,8 +41,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div aria-hidden="true" style="position:absolute;right:20px;top:650px;width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#C4ECE8,#5CC4BB);pointer-events:none"></div>
 <div style="position:relative;flex:none;padding:16px 20px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)">
 <a href="{{backHref}}" aria-label="{{t.back}}" class="g" style="flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0F1B1E;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
-<span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#138A8A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">{{ini}}</span>
-<div style="flex:1;min-width:0"><b style="font-size:16px">{{who}}</b><div class="mut">{{sub}}</div></div><div role="group" aria-label="{{t.langLabel}}" class="g" style="flex:none;height:44px;padding:4px;border-radius:999px;display:flex;gap:2px;box-sizing:border-box"><sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for></div></div>
+<a href="{{whoHref}}" style="flex:1;min-width:0;display:flex;align-items:center;gap:12px;color:#0F1B1E;text-decoration:none"><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#138A8A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">{{ini}}</span>
+<div style="flex:1;min-width:0"><b style="font-size:16px">{{who}}</b><div class="mut">{{sub}}</div></div></a><div role="group" aria-label="{{t.langLabel}}" class="g" style="flex:none;height:44px;padding:4px;border-radius:999px;display:flex;gap:2px;box-sizing:border-box"><sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:40px;height:34px;padding:0 8px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for></div></div>
 <a href="{{itemHref}}" style="position:relative;flex:none;margin:12px 20px 0;display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;text-decoration:none;color:#0F1B1E" class="g"><img src="{{img}}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;background:#E2EBEA"><span style="flex:1;font-size:14px"><b>{{itemName}}</b><span class="mut" style="display:block">{{bookingLine}}</span></span></a>
 <div ref="{{logRef}}" role="log" aria-live="polite" aria-label="{{t.title}}" style="position:relative;flex:1;min-height:0;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:8px">
 <span class="mut" style="align-self:center;font-size:12px">{{dayLabel}}</span>
@@ -87,9 +87,11 @@ class Component extends DCLogic {
     const [bk, rows] = await Promise.all([SW.run(() => SW.booking(id)), SW.run(() => SW.messages(id))]);
     if (!bk || !this.mounted) return;
     this.setState({ live: { uid: m.user.id, bk, rows: rows || [] } });
+    SW.markChatRead(id);
     this.unsub = SW.onMessage(id, (r) => {
       const lv = this.state.live; if (!this.mounted || !lv || lv.rows.some((x) => x.id === r.id)) return;
       this.setState({ live: { ...lv, rows: [...lv.rows, r] } });
+      if (r.sender_id !== lv.uid) SW.markChatRead(id);
     });
   }
   async postLive(text) {
@@ -123,13 +125,13 @@ class Component extends DCLogic {
     const bk = lv && lv.bk;
     const stat = bk ? ({ requested: ms ? 'diminta' : 'requested', accepted: ms ? 'diterima' : 'accepted', declined: ms ? 'ditolak' : 'declined', paid: ms ? 'dibayar' : 'paid', picked_up: ms ? 'sedang dipinjam' : 'picked up', returned: ms ? 'dipulangkan' : 'returned', cancelled: ms ? 'dibatalkan' : 'cancelled', disputed: ms ? 'dalam pertikaian' : 'disputed' })[bk.status] || bk.status : '';
     const H = bk ? {
-      who: bk.otherName, ini: bk.otherIni, sub: (bk.role === 'renter' ? (ms ? 'Pemilik' : 'Owner') : (ms ? 'Penyewa' : 'Renter')) + ' · ' + bk.ref,
-      backHref: 'Pinjaman.dc.html' + (bk.role === 'owner' ? '?tab=owner' : ''), itemHref: 'Barang.dc.html?id=' + bk.itemId, img: bk.img, itemName: bk.itemName,
+      who: bk.otherName, ini: bk.otherIni, whoHref: 'Jiran.dc.html?u=' + bk.otherId, sub: (bk.role === 'renter' ? (ms ? 'Pemilik' : 'Owner') : (ms ? 'Penyewa' : 'Renter')) + ' · ' + bk.ref,
+      backHref: /Mesej\./.test(document.referrer) ? 'Mesej.dc.html' : 'Pinjaman.dc.html' + (bk.role === 'owner' ? '?tab=owner' : ''), itemHref: 'Barang.dc.html?id=' + bk.itemId, img: bk.img, itemName: bk.itemName,
       bookingLine: SW.fmtDate(bk.start, lang) + ' – ' + SW.fmtDate(bk.end, lang) + ' · ' + stat + ' · RM' + bk.total,
       dayLabel: all.length ? '' : (ms ? 'Belum ada mesej. Mulakan perbualan.' : 'No messages yet. Say hello.'),
-    } : lv ? { who: ms ? 'Tiada tempahan' : 'No booking yet', ini: '?', sub: '', backHref: 'Pinjaman.dc.html', itemHref: 'Komuniti.dc.html', img: '../assets/photos/toolbox.webp', itemName: '',
+    } : lv ? { who: ms ? 'Tiada tempahan' : 'No booking yet', ini: '?', whoHref: 'Mesej.dc.html', sub: '', backHref: 'Pinjaman.dc.html', itemHref: 'Komuniti.dc.html', img: '../assets/photos/toolbox.webp', itemName: '',
       bookingLine: '', dayLabel: ms ? 'Chat dibuka selepas anda hantar permintaan sewa untuk barang ini.' : 'Chat opens once you send a rental request for this item.' }
-      : { who: 'Nurul A.', ini: 'NA', sub: t.sub, backHref: 'Pinjaman.dc.html', itemHref: 'Barang.dc.html', img: '/_blob/cca7f465268c4c2d1328fe5d1e2bb245', itemName: t.item, bookingLine: t.booking, dayLabel: t.today };
+      : { who: 'Nurul A.', ini: 'NA', whoHref: 'Jiran.dc.html', sub: t.sub, backHref: 'Pinjaman.dc.html', itemHref: 'Barang.dc.html', img: '/_blob/cca7f465268c4c2d1328fe5d1e2bb245', itemName: t.item, bookingLine: t.booking, dayLabel: t.today };
     return { t, langs, nav, s, logRef: this.logRef, typing: s.typing, ...H, noChat: !!(lv && !bk),
       msgs: all.map((m) => ({ text: m.text, time: m.time, side: m.who === 'me' ? 'flex-end' : 'flex-start', bg: m.who === 'me' ? '#0D4F57' : 'rgba(255,255,255,.85)', ink: m.who === 'me' ? '#FFFFFF' : '#0F1B1E', radius: m.who === 'me' ? '18px 18px 4px 18px' : '18px 18px 18px 4px' })),
       quick: t.quick.map((label) => ({ label, send: () => this.post(label) })),

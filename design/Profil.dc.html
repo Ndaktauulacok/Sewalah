@@ -50,7 +50,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 {{t.reminders}}
 <span style="width:48px;height:28px;border-radius:999px;background:{{trackBg}};position:relative"><span style="position:absolute;top:3px;left:{{knobX}};width:22px;height:22px;border-radius:50%;background:#FFFFFF;transition:left 250ms cubic-bezier(.22,1,.36,1)"></span></span>
 </button>
-<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
 <a href="{{r.href}}" class="pj-row" style="min-height:60px;padding:0 16px;border-bottom:1px solid #DBE3E3;color:#0F1B1E;text-decoration:none;font-size:16px;display:flex;align-items:center;justify-content:space-between">{{r.label}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
 </sc-for>
 <a href="Main.dc.html" onClick="{{logout}}" class="pj-row" style="min-height:60px;padding:0 16px;color:#B23A1E;text-decoration:none;font-size:16px;font-weight:700;display:flex;align-items:center">{{t.logout}}</a>
@@ -92,9 +92,9 @@ class Component extends DCLogic {
     const { lang, notif } = this.state;
     const T = {
       en: { code: 'en', langLabel: 'Language', navLabel: 'App navigation', verified: 'Address verified', trust: 'Trust score', trusted: 'Trusted neighbour', scoreAria: 'Score 96 out of 100',
-        borrowed: 'rented', lent: 'rented out', late: 'late', reminders: 'Return date reminders', rows: ['Earnings and my items', 'Saved items', 'Rental history', 'Notifications', 'Community: Taman Melati', 'Community admin', 'Settings', 'Terms and privacy'], logout: 'Log out', nav: ['Home', 'Items', 'Add', 'Rentals', 'Profile'] },
+        borrowed: 'rented', lent: 'rented out', late: 'late', reminders: 'Return date reminders', rows: ['Earnings and my items', 'Saved items', 'Rental history', 'Messages', 'Notifications', 'Community: Taman Melati', 'Community admin', 'My public profile', 'Settings', 'Terms and privacy'], logout: 'Log out', nav: ['Home', 'Items', 'Add', 'Rentals', 'Profile'] },
       ms: { code: 'ms', langLabel: 'Bahasa', navLabel: 'Navigasi aplikasi', verified: 'Alamat disahkan', trust: 'Skor kepercayaan', trusted: 'Jiran dipercayai', scoreAria: 'Skor 96 daripada 100',
-        borrowed: 'disewa', lent: 'disewakan', late: 'lewat', reminders: 'Peringatan tarikh pulang', rows: ['Pendapatan dan barang saya', 'Barang disimpan', 'Sejarah sewaan', 'Notifikasi', 'Komuniti: Taman Melati', 'Admin komuniti', 'Tetapan', 'Terma dan privasi'], logout: 'Log keluar', nav: ['Laman', 'Barang', 'Tambah', 'Sewaan', 'Profil'] }
+        borrowed: 'disewa', lent: 'disewakan', late: 'lewat', reminders: 'Peringatan tarikh pulang', rows: ['Pendapatan dan barang saya', 'Barang disimpan', 'Sejarah sewaan', 'Mesej', 'Notifikasi', 'Komuniti: Taman Melati', 'Admin komuniti', 'Profil awam saya', 'Tetapan', 'Terma dan privasi'], logout: 'Log keluar', nav: ['Laman', 'Barang', 'Tambah', 'Sewaan', 'Profil'] }
     };
     const t = T[lang], me = this.state.me, st = this.state.stats;
     if (me) Object.assign(t, { verified: (lang === 'ms' ? 'Ahli ' : 'Member of ') + me.community.name, scoreAria: (lang === 'ms' ? 'Skor ' : 'Score ') + (st ? st.score : 60) + (lang === 'ms' ? ' daripada 100' : ' out of 100') });
@@ -114,8 +114,8 @@ class Component extends DCLogic {
       pname: me ? (me.profile.name || me.user.email) : 'Nurul A.', score: st ? st.score : 96, nRented: st ? st.rented : 18, nLent: st ? st.lent : 6, nLate: st ? st.late : 0,
       logout: (e) => { if (!me) return; e.preventDefault(); SW.signOut().then(() => { location.href = 'Masuk.dc.html'; }); },
       trackBg: notif ? '#138A8A' : '#C8D3D4', knobX: notif ? '23px' : '3px',
-      rows: [{ href: 'Pendapatan.dc.html' }, { href: 'Simpan.dc.html' }, { href: 'Pinjaman.dc.html' }, { href: 'Notifikasi.dc.html' }, { href: 'Komuniti.dc.html' }, { href: 'Admin.dc.html', admin: true }, { href: 'Tetapan.dc.html' }, { href: 'Terma.dc.html' }]
-        .map((r, i) => ({ ...r, label: i === 4 && me ? (lang === 'ms' ? 'Komuniti: ' : 'Community: ') + me.community.name : t.rows[i] })).filter((r) => !r.admin || !me || me.isAdmin),
+      rows: [{ href: 'Pendapatan.dc.html' }, { href: 'Simpan.dc.html' }, { href: 'Pinjaman.dc.html' }, { href: 'Mesej.dc.html' }, { href: 'Notifikasi.dc.html' }, { href: 'Komuniti.dc.html' }, { href: 'Admin.dc.html', admin: true }, { href: me ? 'Jiran.dc.html?u=' + me.user.id : 'Jiran.dc.html' }, { href: 'Tetapan.dc.html' }, { href: 'Terma.dc.html' }]
+        .map((r, i) => ({ ...r, label: i === 5 && me ? (lang === 'ms' ? 'Komuniti: ' : 'Community: ') + me.community.name : t.rows[i] })).filter((r) => !r.admin || !me || me.isAdmin),
       nav: NAV.map((n, i) => ({ ...n, label: t.nav[i], cur: i === here ? 'page' : 'false', ink: i === here ? '#0D4F57' : '#5A686B' }))
     };
   }

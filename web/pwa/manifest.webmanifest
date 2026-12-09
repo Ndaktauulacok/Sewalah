@@ -1,0 +1,16 @@
+{
+  "name": "Sewalah: rent from your neighbours",
+  "short_name": "Sewalah",
+  "description": "Rent tools, event gear and everyday items from neighbours in your community.",
+  "start_url": "Komuniti.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F3",
+  "theme_color": "#F4F6F3",
+  "lang": "en",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

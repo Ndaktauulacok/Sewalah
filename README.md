@@ -29,6 +29,8 @@ design/                 The design canvas: one file per screen
   Terma.dc.html         Terms, privacy (PDPA) and damage policy (draft for legal review)
   Simpan.dc.html        Saved items (wishlist)
   Tetapan.dc.html       Settings: profile, photo, bank for withdrawals, notifications, language, blocked users, leave
+  Mesej.dc.html         Messages: every chat in one list, unread first, filter by unread or as owner
+  Jiran.dc.html         Neighbour profile: trust score, reviews with tags, their items, report or block
   canvas.json           Canvas layout and artboard sizes
 assets/
   photos/               Item photos used on the inner pages (stand-ins until owners upload their own)
@@ -53,6 +55,8 @@ app/                    Built pages, one per screen (app/index.html is the landi
 web/runtime.js          Small runtime that renders the design files in a normal browser
 web/data.js             Live data for every screen (window.SW), backed by Supabase
 web/config.js           Supabase project URL and publishable key (safe to ship; every table has row level security)
+web/fx.js               Motion: page transitions, scroll reveal, button press and ripple, loading skeleton, unread badges, install prompt
+web/pwa/                App manifest, icons and service worker (works offline, installs to the home screen)
 web/vendor/             Supabase JS client 2.120.0 (MIT, licence beside it)
 web/build.py            Builds app/ from design/
 supabase/migrations/    Database schema, security rules and server functions, in order
@@ -64,7 +68,7 @@ After changing anything in `design/`, rebuild and commit `app/`:
 python3 web/build.py
 ```
 
-On the website every screen reads and writes real data. In the design canvas the same files show sample data, because `window.SW` is not there.
+On the website every screen reads and writes real data. Pages slide between each other (View Transitions where the browser has them, a fade elsewhere), content rises in as you scroll, and buttons press and ripple; all of it switches off when the system asks for reduced motion. In the design canvas the same files show sample data, because `window.SW` is not there.
 
 ### Backend (Supabase)
 
@@ -73,6 +77,9 @@ Accounts, communities, items, photos, bookings, chat, reviews, notifications, sa
 - Every table has row level security. A member sees only their own community. Changes that move money or status go through server functions that check the signed-in user.
 - Photos go to the `item-photos` storage bucket, in a folder named after the user.
 - Chat and notifications update live (Supabase Realtime).
+- Unread messages are tracked per chat (`messages.read_at`); the menu shows a badge for unread messages and notifications.
+- Return reminders: the app asks the server once per session to post "due tomorrow", "due today" and "overdue" notifications (`due_reminders`, at most one a day per rental).
+- Owners remove a listing through `delete_item`: refused while a rental is active, hidden (not deleted) when it has past rentals, so nobody loses their rental history.
 
 ### Sign-in
 

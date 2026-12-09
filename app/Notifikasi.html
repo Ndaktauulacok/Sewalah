@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="sw-phone">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sewalah — Notifications</title>
 <link rel="icon" href="../assets/brand/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F4F6F3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sewalah">
 
 <style>
 /* Phone screens: full screen on phones; on laptops and desktops the same screen fills the window,
@@ -16,7 +21,7 @@ html body{margin:0;background:#F4F6F3}
   #dc-root>div>:not([aria-hidden]):not(nav):not([style*="overflow:auto"]){width:auto!important;max-width:800px;margin-left:max(24px,calc(50% - 400px))!important;margin-right:max(24px,calc(50% - 400px))!important;box-sizing:border-box}
   #dc-root>div>nav{order:-1;height:64px!important;padding:0 max(24px,calc(50% - 400px))!important;border-top:0!important;border-bottom:1px solid rgba(255,255,255,.8)}
   #dc-root>div>nav a{flex-direction:row!important;gap:8px!important;font-size:14px!important}
-  #dc-root>div>[aria-hidden]:not(svg){transform:scale(1.6)}
+  #dc-root>div{--bs:1.6}
   #dc-root ul[style*="repeat(2,minmax(0,1fr))"]{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))!important}
 }
 </style>
@@ -132,6 +137,7 @@ class Component extends DCLogic {
 <script src="vendor/supabase-2.120.0.js"></script>
 <script src="config.js"></script>
 <script src="data.js"></script>
+<script src="fx.js"></script>
 <script src="runtime.js"></script>
 </body>
 </html>

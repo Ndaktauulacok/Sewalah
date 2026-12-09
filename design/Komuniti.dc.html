@@ -26,6 +26,9 @@ a{color:#0D4F57}a:hover{color:#08262A}
 .pj-search input::placeholder{color:#6A777A}
 a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3px}
 @media (prefers-reduced-motion: reduce){.pj-btn,.pj-card,.pj-card img{transition:none}}
+.pj-ico{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#0F1B1E;text-decoration:none;position:relative;box-sizing:border-box;flex:none}
+.pj-sort{height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #DBE3E3;background:rgba(255,255,255,.92);color:#0F1B1E;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+@media (max-width:760px){.pj-wide{display:none!important}header.pj-head{height:auto!important;flex-wrap:wrap;row-gap:12px}.pj-tools{flex-wrap:wrap;justify-content:flex-end}.pj-ico{width:44px;height:44px}}
 </style>
 </helmet>
 <div lang="{{t.code}}" style="position:relative;overflow:hidden;font-family:'Nunito Sans',system-ui,sans-serif;color:#0F1B1E;background:#F4F6F3;min-height:100%">
@@ -37,14 +40,18 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 <div aria-hidden="true" style="position:absolute;right:-80px;top:1040px;width:360px;height:360px;border-radius:50%;background:linear-gradient(135deg,#2BB3A8,#0D4F57);opacity:1;pointer-events:none"></div>
 <div aria-hidden="true" style="position:absolute;left:6%;top:1180px;width:300px;height:300px;border-radius:50%;background:linear-gradient(135deg,#C4ECE8,#5CC4BB);opacity:1;pointer-events:none"></div>
 
-<header style="position:relative;z-index:2;max-width:1400px;margin:22px auto 0;padding:0 24px;box-sizing:border-box;height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<header class="pj-head" style="position:relative;z-index:2;max-width:1400px;margin:22px auto 0;padding:0 24px;box-sizing:border-box;height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px">
 <a href="Main.dc.html" aria-label="Sewalah" style="display:flex;align-items:center;gap:10px;color:#0F1B1E;text-decoration:none;padding:8px 0;font-size:22px;font-weight:800;letter-spacing:-.035em">
 <svg width="32" height="27" viewBox="0 0 28 24" aria-hidden="true"><path d="M1 11L9 3L17 11V22a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1Z" fill="#0D4F57"></path><path d="M11 11L19 3L27 11V22a1 1 0 0 1-1 1H12a1 1 0 0 1-1-1Z" fill="#FF6B4A"></path><path d="M11 11L14 8L17 11V23H11Z" fill="#0F1B1E"></path></svg>sewalah</a>
-<div style="display:flex;align-items:center;gap:10px">
+<div class="pj-tools" style="display:flex;align-items:center;gap:10px">
 <div role="group" aria-label="{{t.langLabel}}" style="height:48px;padding:5px;border-radius:999px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85);display:flex;gap:2px;box-sizing:border-box">
 <sc-for list="{{langs}}" as="lg" hint-placeholder-count="2"><button type="button" aria-pressed="{{lg.sel}}" onClick="{{lg.pick}}" lang="{{lg.code}}" title="{{lg.name}}" style="min-width:44px;height:36px;padding:0 10px;border:0;border-radius:999px;background:{{lg.bg}};color:{{lg.ink}};font:inherit;font-size:13px;font-weight:700;cursor:pointer">{{lg.label}}</button></sc-for>
 </div>
-<a href="Pinjaman.dc.html" class="pj-btn pj-glass" style="height:48px;padding:0 18px;border-radius:12px;display:flex;align-items:center;color:#0F1B1E;text-decoration:none;font-size:16px;font-weight:600;box-sizing:border-box">{{t.myLoans}}</a>
+<a href="Mesej.dc.html" class="pj-btn pj-glass pj-ico" aria-label="{{t.msgL}}" title="{{t.msgL}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></a>
+<a href="Simpan.dc.html" class="pj-btn pj-glass pj-ico" aria-label="{{t.savedL}}" title="{{t.savedL}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.4 8.5 3.2 5 6.6 5c2 0 3.3 1.1 4.1 2.3h2.6C14.1 6.1 15.4 5 17.4 5c3.4 0 5.2 3.5 3.8 6.4C19 15.6 12 20 12 20z"></path></svg></a>
+<a href="Notifikasi.dc.html" class="pj-btn pj-glass pj-ico" aria-label="{{t.notifL}}" title="{{t.notifL}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></a>
+<a href="Profil.dc.html" class="pj-btn pj-glass pj-ico" aria-label="{{t.profileL}}" title="{{t.profileL}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
+<a href="Pinjaman.dc.html" class="pj-btn pj-glass pj-wide" style="height:48px;padding:0 18px;border-radius:12px;display:flex;align-items:center;color:#0F1B1E;text-decoration:none;font-size:16px;font-weight:600;box-sizing:border-box">{{t.myLoans}}</a>
 <a href="Tambah.dc.html" class="pj-btn pj-amber" style="height:48px;padding:0 20px;border-radius:12px;background:#FF6B4A;color:#2A0D06;text-decoration:none;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{t.add}}</a>
 </div>
 </header>
@@ -67,13 +74,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.sel}}" class="pj-btn" style="height:44px;padding:0 18px;border-radius:999px;border:1.5px solid {{c.border}};background:{{c.bg}};color:{{c.ink}};font:inherit;font-size:15px;font-weight:600;cursor:pointer">{{c.label}}</button>
 </sc-for>
 </div>
-<a href="Peta.dc.html" class="pj-btn" style="height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #DBE3E3;background:rgba(255,255,255,.6);color:#0D4F57;text-decoration:none;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"></path></svg>{{t.map}}</a>
+<label style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#0F1B1E">{{t.sortL}}<select class="pj-sort" onChange="{{onSort}}"><sc-for list="{{sorts}}" as="so" hint-placeholder-count="3"><option value="{{so.v}}" selected="{{so.sel}}">{{so.label}}</option></sc-for></select></label>
+<a href="Peta.dc.html" class="pj-btn" style="height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #DBE3E3;background:rgba(255,255,255,.92);color:#0D4F57;text-decoration:none;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"></path></svg>{{t.map}}</a>
 <button type="button" role="switch" aria-checked="{{availOn}}" onClick="{{toggleAvail}}" style="height:44px;padding:0 4px;border:0;background:transparent;color:#0F1B1E;font:inherit;font-size:15px;font-weight:600;display:flex;align-items:center;gap:12px;cursor:pointer">
 <span style="width:48px;height:28px;border-radius:999px;background:{{trackBg}};position:relative;transition:background-color 250ms cubic-bezier(.22,1,.36,1)"><span style="position:absolute;top:3px;left:{{knobX}};width:22px;height:22px;border-radius:50%;background:#FFFFFF;transition:left 250ms cubic-bezier(.22,1,.36,1)"></span></span>
 {{t.availOnly}}</button>
 </div>
 
-<p aria-live="polite" style="margin:24px 0 0;font-size:15px;color:#5A686B">{{countLabel}}</p>
+<p aria-live="polite" style="margin:24px 0 0;font-size:15px"><span style="display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.88);color:#3E4B4E;font-weight:600">{{countLabel}}</span></p>
 
 <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px">
 <sc-for list="{{list}}" as="g" hint-placeholder-count="8">
@@ -103,7 +111,7 @@ class Component extends DCLogic {
     super(props);
     let lang = 'en';
     try { if (localStorage.getItem('sewalah-lang') === 'ms') lang = 'ms'; } catch (_) {}
-    this.state = { lang, q: '', cat: 'all', avail: false, live: null, comm: '' };
+    this.state = { lang, q: '', cat: 'all', avail: false, live: null, comm: '', sort: 0 };
   }
   componentDidMount() {
     this.mounted = true;
@@ -119,12 +127,12 @@ class Component extends DCLogic {
     if (items && this.mounted) this.setState({ live: items, comm: m.community.name });
   }
   renderVals() {
-    const { lang, q, cat, avail, live, comm } = this.state;
+    const { lang, q, cat, avail, live, comm, sort } = this.state;
     const T = {
-      en: { code: 'en', langLabel: 'Language', myLoans: 'My rentals', map: 'Map view', perDay: 'a day', add: 'Add an item', badge: 'Taman Melati · sample community', h1: 'Items near you', search: 'Search items', searchPh: 'Search items, e.g. chairs', catLabel: 'Category', availOnly: 'Available only', found: (n) => n + (n === 1 ? ' item found' : ' items found'), avail: 'Available', onLoan: 'Rented out', emptyH: 'No matching items.', emptyP: 'Try another category, or ask a neighbour to list this item.', clear: 'Clear filters',
+      en: { code: 'en', langLabel: 'Language', msgL: 'Messages', savedL: 'Saved items', notifL: 'Notifications', profileL: 'Profile', sortL: 'Sort', sorts: ['Newest', 'Price: low to high', 'Price: high to low'], myLoans: 'My rentals', map: 'Map view', perDay: 'a day', add: 'Add an item', badge: 'Taman Melati · sample community', h1: 'Items near you', search: 'Search items', searchPh: 'Search items, e.g. chairs', catLabel: 'Category', availOnly: 'Available only', found: (n) => n + (n === 1 ? ' item found' : ' items found'), avail: 'Available', onLoan: 'Rented out', emptyH: 'No matching items.', emptyP: 'Try another category, or ask a neighbour to list this item.', clear: 'Clear filters',
         cats: { all: 'All', tools: 'Tools', events: 'Events', health: 'Health', kitchen: 'Kitchen', travel: 'Travel', garden: 'Garden' },
         names: ['Cordless drill', 'Folding chairs, set of 20', 'Wheelchair', 'Large enamel pot', 'Step ladder', 'Toolbox', 'Tyre pump', 'Suitcases, pair', 'Garden sprinkler', 'Camping lantern'] },
-      ms: { code: 'ms', langLabel: 'Bahasa', myLoans: 'Sewaan saya', map: 'Peta', perDay: 'sehari', add: 'Tambah barang', badge: 'Taman Melati · contoh komuniti', h1: 'Barang berdekatan anda', search: 'Cari barang', searchPh: 'Cari barang, contoh: kerusi', catLabel: 'Kategori', availOnly: 'Tersedia sahaja', found: (n) => n + ' barang ditemui', avail: 'Tersedia', onLoan: 'Sedang disewa', emptyH: 'Tiada barang sepadan.', emptyP: 'Cuba kategori lain, atau minta jiran senaraikan barang ini.', clear: 'Kosongkan penapis',
+      ms: { code: 'ms', langLabel: 'Bahasa', msgL: 'Mesej', savedL: 'Barang disimpan', notifL: 'Notifikasi', profileL: 'Profil', sortL: 'Susun', sorts: ['Terbaru', 'Harga: rendah ke tinggi', 'Harga: tinggi ke rendah'], myLoans: 'Sewaan saya', map: 'Peta', perDay: 'sehari', add: 'Tambah barang', badge: 'Taman Melati · contoh komuniti', h1: 'Barang berdekatan anda', search: 'Cari barang', searchPh: 'Cari barang, contoh: kerusi', catLabel: 'Kategori', availOnly: 'Tersedia sahaja', found: (n) => n + ' barang ditemui', avail: 'Tersedia', onLoan: 'Sedang disewa', emptyH: 'Tiada barang sepadan.', emptyP: 'Cuba kategori lain, atau minta jiran senaraikan barang ini.', clear: 'Kosongkan penapis',
         cats: { all: 'Semua', tools: 'Perkakas', events: 'Majlis', health: 'Kesihatan', kitchen: 'Dapur', travel: 'Perjalanan', garden: 'Taman' },
         names: ['Gerudi tanpa wayar', 'Kerusi plastik, 20 buah', 'Kerusi roda', 'Periuk enamel besar', 'Tangga lipat', 'Kotak alatan', 'Pam tayar', 'Beg pakaian, sepasang', 'Penyiram pokok', 'Lantera kem'] }
     };
@@ -145,16 +153,18 @@ class Component extends DCLogic {
     const C = ['all', 'tools', 'events', 'health', 'kitchen', 'travel', 'garden'];
     const s = q.trim().toLowerCase();
     const list = (LIVE || ALL).filter((x) => (cat === 'all' || x.cat === cat) && (!avail || x.ok) && (!s || x.nameEn.toLowerCase().includes(s) || x.nameMs.toLowerCase().includes(s)))
+      .map((x, i) => ({ ...x, i })).sort((a, b) => sort === 1 ? a.rate - b.rate || a.i - b.i : sort === 2 ? b.rate - a.rate || a.i - b.i : a.i - b.i)
       .map((x) => ({ ...x, catLabel: t.cats[x.cat], ...(x.ok ? { chipBg: '#E2F5F3', chipInk: '#0D4F57', status: t.avail } : { chipBg: '#FFE8E1', chipInk: '#B23A1E', status: t.onLoan }) }));
     return {
       t: comm ? { ...t, badge: comm } : t,
       langs: [{ code: 'en', label: 'EN', name: 'English' }, { code: 'ms', label: 'BM', name: 'Bahasa Melayu' }].map((x) => ({ ...x, sel: x.code === lang ? 'true' : 'false', bg: x.code === lang ? '#0F1B1E' : 'transparent', ink: x.code === lang ? '#FFFFFF' : '#5A686B', pick: () => this.setLang(x.code) })),
       q, onQ: (e) => this.setState({ q: e.target.value }),
-      cats: C.map((c) => ({ label: t.cats[c], sel: c === cat ? 'true' : 'false', border: c === cat ? '#FF6B4A' : '#DBE3E3', bg: c === cat ? 'rgba(255,107,74,.18)' : 'rgba(255,255,255,.6)', ink: c === cat ? '#B23A1E' : '#0F1B1E', pick: () => this.setState({ cat: c }) })),
+      sorts: t.sorts.map((label, v) => ({ label, v: String(v), sel: v === sort })), onSort: (e) => this.setState({ sort: Number(e.target.value) }),
+      cats: C.map((c) => ({ label: t.cats[c], sel: c === cat ? 'true' : 'false', border: c === cat ? '#FF6B4A' : '#DBE3E3', bg: c === cat ? '#FFE8E1' : 'rgba(255,255,255,.92)', ink: c === cat ? '#B23A1E' : '#0F1B1E', pick: () => this.setState({ cat: c }) })),
       availOn: avail ? 'true' : 'false', toggleAvail: () => this.setState({ avail: !avail }),
       trackBg: avail ? '#138A8A' : '#C8D3D4', knobX: avail ? '23px' : '3px',
       list, empty: list.length === 0, countLabel: t.found(list.length),
-      reset: () => this.setState({ q: '', cat: 'all', avail: false })
+      reset: () => this.setState({ q: '', cat: 'all', avail: false, sort: 0 })
     };
   }
 }

@@ -75,6 +75,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 <textarea id="nt" class="pj-field" value="{{note}}" onInput="{{onNote}}" rows="2" placeholder="{{t.notePh}}" style="border-radius:14px;border:1px solid #DBE3E3;background:#FFFFFF;color:#0F1B1E;padding:14px 16px;font-family:'Nunito Sans',sans-serif;font-weight:400;font-size:16px;outline:0;resize:none"></textarea>
 </div>
 <button type="submit" class="pj-btn" disabled="{{busy}}" style="height:56px;border:0;border-radius:14px;background:#FF6B4A;color:#2A0D06;font:inherit;font-size:16px;font-weight:700;cursor:pointer">{{submitLabel}}</button>
+<sc-if value="{{canDelete}}" hint-placeholder-val="{{ false }}"><button type="button" class="pj-btn" onClick="{{remove}}" disabled="{{busy}}" style="height:52px;border:1.5px solid #F2B4A4;border-radius:14px;background:rgba(255,255,255,.6);color:#B23A1E;font:inherit;font-size:16px;font-weight:700;cursor:pointer">{{t.delL}}</button></sc-if>
 </form>
 </sc-if>
 </div>
@@ -117,6 +118,17 @@ class Component extends DCLogic {
     const url = await SW.run(() => SW.uploadPhoto(f));
     this.setState({ busy: false, photos: url ? [...this.state.photos, url] : this.state.photos });
   }
+  async remove() {
+    const s = this.state, ms = s.lang === 'ms';
+    if (!window.SW || !s.editId) return;
+    const ok = await SW.choose(ms ? 'Buang barang ini?' : 'Remove this item?', [{ label: ms ? 'Buang' : 'Remove', value: 1, kind: 'danger' }],
+      { text: ms ? 'Jiran tidak akan nampak lagi. Sejarah sewaan disimpan.' : 'Neighbours will no longer see it. Rental history is kept.', cancel: ms ? 'Batal' : 'Cancel' });
+    if (!ok) return;
+    this.setState({ busy: true });
+    const r = await SW.run(() => SW.deleteItem(s.editId), ms ? 'Barang dibuang.' : 'Item removed.');
+    if (r) { setTimeout(() => { location.href = 'Pendapatan.html?tab=items'; }, 600); return; }
+    if (this.mounted) this.setState({ busy: false });
+  }
   async save() {
     const s = this.state;
     this.setState({ busy: true });
@@ -126,12 +138,12 @@ class Component extends DCLogic {
   renderVals() {
     const { lang, name, cat, days, tried, done } = this.state;
     const T = {
-      en: { code: 'en', langLabel: 'Language', navLabel: 'App navigation', h1: 'Add an item', photos: 'Add photos', photosMax: 'Up to 4 photos', name: 'Item name', namePh: 'e.g. Cordless drill', nameErr: 'Enter the item name.',
+      en: { code: 'en', langLabel: 'Language', navLabel: 'App navigation', delL: 'Remove this item', h1: 'Add an item', photos: 'Add photos', photosMax: 'Up to 4 photos', name: 'Item name', namePh: 'e.g. Cordless drill', nameErr: 'Enter the item name.',
         cat: 'Category', catErr: 'Choose a category.', longest: 'Longest rental', price: 'Price a day', priceAria: 'Price a day in ringgit', dep: 'Deposit', depAria: 'Deposit in ringgit', depHint: 'Returned to the renter when the item comes back in good condition.', fewer: 'Fewer days', moreD: 'More days', day: (n) => n + (n === 1 ? ' day' : ' days'),
         note: 'Note for renters', notePh: 'e.g. Pick up at my front gate after 6pm', submit: 'List this item',
         doneH: 'Item listed', doneP: (n) => n + ' is now visible to neighbours in Taman Melati.', seeList: 'See all items', another: 'Add another item',
         cats: { tools: 'Tools', events: 'Events', health: 'Health', kitchen: 'Kitchen', travel: 'Travel', garden: 'Garden' }, nav: ['Home', 'Items', 'Add', 'Rentals', 'Profile'] },
-      ms: { code: 'ms', langLabel: 'Bahasa', navLabel: 'Navigasi aplikasi', h1: 'Tambah barang', photos: 'Tambah gambar', photosMax: 'Sehingga 4 gambar', name: 'Nama barang', namePh: 'Contoh: Gerudi tanpa wayar', nameErr: 'Masukkan nama barang.',
+      ms: { code: 'ms', langLabel: 'Bahasa', navLabel: 'Navigasi aplikasi', delL: 'Buang barang ini', h1: 'Tambah barang', photos: 'Tambah gambar', photosMax: 'Sehingga 4 gambar', name: 'Nama barang', namePh: 'Contoh: Gerudi tanpa wayar', nameErr: 'Masukkan nama barang.',
         cat: 'Kategori', catErr: 'Pilih satu kategori.', longest: 'Tempoh sewa paling lama', price: 'Harga sehari', priceAria: 'Harga sehari dalam ringgit', dep: 'Deposit', depAria: 'Deposit dalam ringgit', depHint: 'Dipulangkan kepada penyewa bila barang kembali dalam keadaan baik.', fewer: 'Kurangkan hari', moreD: 'Tambah hari', day: (n) => n + ' hari',
         note: 'Nota untuk penyewa', notePh: 'Contoh: Ambil di pagar rumah selepas 6 petang', submit: 'Senaraikan barang',
         doneH: 'Barang disenaraikan', doneP: (n) => n + ' kini kelihatan kepada jiran di Taman Melati.', seeList: 'Lihat senarai barang', another: 'Tambah barang lain',
@@ -167,6 +179,7 @@ class Component extends DCLogic {
       cats: ['tools', 'events', 'health', 'kitchen', 'travel', 'garden'].map((c) => ({ label: t.cats[c], sel: c === cat ? 'true' : 'false', border: c === cat ? '#FF6B4A' : '#DBE3E3', bg: c === cat ? 'rgba(255,107,74,.18)' : 'rgba(255,255,255,.6)', ink: c === cat ? '#B23A1E' : '#0F1B1E', pick: () => this.setState({ cat: c }) })),
       daysLabel: t.day(days), less: () => this.setState({ days: Math.max(1, days - 1) }), more: () => this.setState({ days: Math.min(14, days + 1) }),
       submit: (e) => { e.preventDefault(); if (!(nameOk && catOk && priceOk)) { this.setState({ tried: true }); if (!priceOk) SW.toast(ms ? 'Masukkan harga sehari.' : 'Enter a price a day.'); return; } if (live) this.save(); else this.setState({ done: true }); },
+      canDelete: !!st.editId, remove: () => this.remove(),
       again: () => { if (st.editId) { location.href = 'Tambah.dc.html'; return; } this.setState({ name: '', cat: '', days: 3, tried: false, done: false, price: '', dep: '', note: '', photos: [] }); },
       nav: NAV.map((n, i) => ({ ...n, label: t.nav[i], cur: i === here ? 'page' : 'false', ink: i === here ? '#0D4F57' : '#5A686B' }))
     };
