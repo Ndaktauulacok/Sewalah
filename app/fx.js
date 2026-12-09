@@ -201,6 +201,11 @@ html.sw-phone .sw-install{bottom:calc(96px + env(safe-area-inset-bottom))}
   // Installable app: offline pages and a home-screen icon.
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    // A new version was published: reload once so the page and its code are the new ones.
+    if (navigator.serviceWorker.controller) {
+      let done = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (done) return; done = true; location.reload(); });
+    }
   }
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();

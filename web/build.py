@@ -71,14 +71,18 @@ def convert(src):
 <div id="dc-root"></div>
 <template id="dc-tpl">{body}</template>
 {script}
-<script src="vendor/supabase-2.120.0.js"></script>
-<script src="config.js"></script>
-<script src="data.js"></script>
-<script src="fx.js"></script>
-<script src="runtime.js"></script>
+<script src="vendor/supabase-2.120.0.js?v={STAMP}"></script>
+<script src="config.js?v={STAMP}"></script>
+<script src="data.js?v={STAMP}"></script>
+<script src="fx.js?v={STAMP}"></script>
+<script src="runtime.js?v={STAMP}"></script>
 </body>
 </html>
 '''
+
+
+# One stamp per build: a new service worker cache, and ?v= on scripts so browsers fetch new code.
+STAMP = hashlib.sha1(b''.join(f.read_bytes() for f in sorted((ROOT / 'web').rglob('*')) + sorted(DESIGN.glob('*')) if f.is_file())).hexdigest()[:10]
 
 
 def main():
@@ -90,10 +94,8 @@ def main():
     shutil.copytree(ROOT / 'web' / 'vendor', OUT / 'vendor')
     for f in (ROOT / 'web' / 'pwa').iterdir():
         shutil.copy(f, OUT / f.name)
-    # A new cache name for every build, so phones pick up new pages.
-    stamp = hashlib.sha1(b''.join(p.read_bytes() for p in sorted((ROOT / 'web').glob('*.js')) + sorted(DESIGN.glob('*.dc.html')))).hexdigest()[:10]
     sw = OUT / 'sw.js'
-    sw.write_text(sw.read_text().replace('__VERSION__', stamp))
+    sw.write_text(sw.read_text().replace('__VERSION__', STAMP))
     for src in sorted(DESIGN.glob('*.dc.html')):
         name = src.name[:-len('.dc.html')]
         (OUT / page_name(name)).write_text(convert(src))
