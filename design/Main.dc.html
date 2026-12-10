@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
 <style>
 body{margin:0;background:#F4F6F3}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 a{color:#0D4F57}a:hover{color:#08262A}
 .pj-serif{color:#0D4F57}
 .pj-glass{background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(10,45,50,.14),inset 0 1px 0 rgba(255,255,255,.85),inset 0 1px 0 rgba(255,255,255,.7)}
@@ -217,6 +218,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 <div aria-hidden="true" style="position:absolute;left:52%;bottom:40px;width:280px;height:280px;border-radius:50%;background:linear-gradient(135deg,#C4ECE8,#5CC4BB);opacity:1;pointer-events:none"></div>
 <div aria-hidden="true" class="pj-noise" style="position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none"></div>
 <div ref="{{featRef}}" class="{{featCls}}" style="position:relative;max-width:1320px;margin:0 auto">
+<a href="#atas" class="pj-btn pj-glass" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 12px;margin:0 clamp(8px,2vw,24px) 24px;border-radius:999px;box-sizing:border-box;color:#0F1B1E;font-size:15px;font-weight:700;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>{{t.backTop}}</a>
 <h2 id="ciri-h" style="margin:0 0 48px;padding:0 clamp(8px,2vw,24px);font-size:clamp(22px,2.6vw,38px);line-height:1.15;font-weight:700;letter-spacing:-.02em;display:flex;flex-wrap:wrap;column-gap:.25em">
 <sc-for list="{{featWords}}" as="w" hint-placeholder-count="12"><span style="display:inline-block;overflow:hidden;padding-bottom:.08em"><span class="pj-w" style="animation-delay:{{w.d}};color:{{w.ink}}">{{w.t}}</span></span></sc-for>
 </h2>
@@ -280,7 +282,7 @@ const T = {
     about: [['Rent from neighbours,'], ['not from a shop.', 'pj-serif'], ['Every item sitting in a storeroom can earn its keep next door.']],
     story: 'Sewalah started in one neighbourhood WhatsApp group: someone needed a ladder, someone else had one gathering dust. Lending for free felt awkward on both sides: who pays if it breaks? A small daily price and a deposit make it fair and clear for everyone. Phase 1 has no platform fee for any community that tries it.',
     feat: [['Simple tools for busy neighbours.', '', '#0F1B1E'], ['Fair prices. Deposits that protect both sides.', '', '#89969A']],
-    chairsAlt: 'Folding chairs for events', shelf: 'A shared shelf for your community.', more: 'Learn more',
+    chairsAlt: 'Folding chairs for events', shelf: 'A shared shelf for your community.', more: 'Learn more', backTop: 'Back to top',
     f1: 'Item listings.', f1i: ['Photos, daily price and deposit', 'Live availability', 'Search and categories', 'Save favourite items'],
     f2: 'Payments and deposits.', f2i: ['Pay in the app, or cash or DuitNow at pickup', 'Deposit held until the item is back', 'Photos at pickup and return'],
     f3: 'Reminders.', f3i: ['Notice one day before the return date', 'Queue for items already rented out', 'Quiet at night'],
@@ -320,7 +322,7 @@ const T = {
     about: [['Sewa dari jiran,'], ['bukan dari kedai.', 'pj-serif'], ['Setiap barang yang tersimpan di stor boleh berguna, dan berbaloi, untuk orang sebelah.']],
     story: 'Sewalah bermula dari satu kumpulan WhatsApp kejiranan: seorang perlukan tangga, seorang lagi ada tangga yang berhabuk. Pinjam percuma terasa janggal untuk kedua-dua pihak: siapa bayar kalau rosak? Harga sehari yang kecil dan deposit menjadikannya adil dan jelas untuk semua. Fasa 1 tiada yuran platform untuk setiap komuniti yang mencuba.',
     feat: [['Alat yang kemas untuk jiran yang sibuk.', '', '#0F1B1E'], ['Harga adil. Deposit melindungi kedua-dua pihak.', '', '#89969A']],
-    chairsAlt: 'Kerusi plastik untuk kenduri', shelf: 'Rak barang bersama komuniti anda.', more: 'Ketahui lagi',
+    chairsAlt: 'Kerusi plastik untuk kenduri', shelf: 'Rak barang bersama komuniti anda.', more: 'Ketahui lagi', backTop: 'Kembali ke atas',
     f1: 'Senarai barang.', f1i: ['Gambar, harga sehari dan deposit', 'Status tersedia secara langsung', 'Carian dan kategori', 'Simpan barang kegemaran'],
     f2: 'Bayaran dan deposit.', f2i: ['Bayar dalam aplikasi, atau tunai atau DuitNow semasa ambil', 'Deposit disimpan sehingga barang dipulangkan', 'Gambar semasa ambil dan pulang'],
     f3: 'Peringatan.', f3i: ['Notis sehari sebelum tarikh pulang', 'Giliran untuk barang yang sedang disewa', 'Senyap pada waktu malam'],
