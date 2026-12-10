@@ -52,6 +52,15 @@ html{timeline-scope:--sw-page}
 .sw-iris>div>:not([aria-hidden]){opacity:var(--io,1);transform:translateY(calc((1 - var(--io,1)) * 24px))}
 .sw-iris::after{content:'';position:absolute;left:50%;top:50%;width:var(--ird,0px);height:var(--ird,0px);transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid #FF6B4A;opacity:var(--iro,0);pointer-events:none}
 .sw-wh .pj-w{transition:color 260ms linear}
+.sw-ls{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}
+.sw-ls.sw-drag{cursor:grabbing}
+.sw-ls>button{position:relative;background:transparent!important;color:#5A686B!important;transition:color 300ms linear}
+.sw-ls>button[aria-pressed="true"]{color:#0F1B1E!important}
+.sw-ls::after{content:'';position:absolute;z-index:2;left:0;top:var(--lt,4px);width:var(--lw,0px);height:var(--lh,36px);border-radius:999px;pointer-events:none;transform:translateX(var(--lx,0px)) scale(var(--ls,1));transition:transform 520ms cubic-bezier(.34,1.56,.64,1),width 300ms cubic-bezier(.22,1,.36,1);background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.06));-webkit-backdrop-filter:var(--lgt,saturate(1.4));backdrop-filter:var(--lgt,saturate(1.4));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.6),inset 1.5px 0 1px rgba(255,255,255,.5),inset -1.5px 0 1px rgba(255,255,255,.5),inset 0 0 8px rgba(255,255,255,.35),0 4px 14px rgba(10,45,50,.18),0 0 0 .5px rgba(15,27,30,.08)}
+.sw-ls.sw-drag::after{--ls:1.14;transition:transform 120ms cubic-bezier(.22,1,.36,1),width 300ms}
+.sw-ls:has(>button:focus-visible)::after{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),0 0 0 3px rgba(255,107,74,.55)}
+@media (prefers-reduced-motion: reduce){.sw-ls::after,.sw-ls>button{transition:none}}
+
 .sw-lg.sw-lg-big{background-color:rgba(255,255,255,.62)!important}
 .sw-lg{-webkit-backdrop-filter:var(--lg)!important;backdrop-filter:var(--lg)!important;background-color:var(--lgbg,rgba(255,255,255,.3))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.55),inset -1px 0 0 rgba(255,255,255,.55),0 10px 30px rgba(10,45,50,.12)!important}
 html.sw-phone #dc-root>div>[aria-hidden]:not(svg){transform:translate3d(0,calc(var(--sy,0px) * -0.32),0) rotate(calc(var(--sy,0px) * .02deg)) scale(calc(var(--bs,1) * (1 + var(--syn,0) * .00025)));will-change:transform}
@@ -272,8 +281,8 @@ html.sw-phone .sw-install{bottom:calc(96px + env(safe-area-inset-bottom))}
     }
     g.putImageData(img, 0, 0); return c.toDataURL();
   }
-  function lgFilter(w, h, r, blur) {
-    const id = `sw-lg-${w}-${h}-${r}-${blur}`;
+  function lgFilter(w, h, r, blur, sc) {
+    const id = `sw-lg-${w}-${h}-${r}-${blur}-${sc || 0}`;
     if (lgMade.has(id)) return id;
     if (lgMade.size > 40) return null;
     if (!lgDefs) {
@@ -282,7 +291,7 @@ html.sw-phone .sw-install{bottom:calc(96px + env(safe-area-inset-bottom))}
       svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
       lgDefs = document.createElementNS(svg.namespaceURI, 'defs'); svg.appendChild(lgDefs); document.body.appendChild(svg);
     }
-    const scale = Math.round(Math.min(72, Math.max(24, Math.min(w, h) * 0.55)));
+    const scale = sc || Math.round(Math.min(72, Math.max(14, Math.min(w, h) * 0.5)));
     lgDefs.insertAdjacentHTML('beforeend', `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feGaussianBlur in="SourceGraphic" stdDeviation="${blur}" result="b"/>
 <feImage href="${lgMap(w, h, r)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>
@@ -314,6 +323,60 @@ html.sw-phone .sw-install{bottom:calc(96px + env(safe-area-inset-bottom))}
     }
   }
 
+  // ---------- language switch: a liquid-glass lens you can slide between EN and BM ----------
+  function langSlide(root) {
+    for (const g of root.querySelectorAll('[role="group"]')) {
+      const bs = [...g.children].filter((b) => b.tagName === 'BUTTON' && b.hasAttribute('lang') && b.hasAttribute('aria-pressed'));
+      if (bs.length !== 2 || g.__swLs) continue;
+      g.__swLs = true; g.classList.add('sw-ls');
+      const btns = () => [...g.querySelectorAll(':scope > button[lang]')];
+      const place = (x) => {
+        const cur = btns().find((b) => b.getAttribute('aria-pressed') === 'true') || btns()[0]; if (!cur) return;
+        const w = cur.offsetWidth, h = cur.offsetHeight;
+        g.style.setProperty('--lw', w + 'px'); g.style.setProperty('--lh', h + 'px'); g.style.setProperty('--lt', cur.offsetTop + 'px');
+        g.style.setProperty('--lx', (x == null ? cur.offsetLeft : x) + 'px');
+        if (LG && w) { const id = lgFilter(Math.ceil(w / 4) * 4, Math.ceil(h / 4) * 4, Math.round(h / 2), 0.3, 9); if (id) g.style.setProperty('--lgt', `url(#${id}) saturate(1.5) brightness(1.05)`); }
+      };
+      let start = null, moved = false;
+      g.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        start = { x: e.clientX, left: g.getBoundingClientRect().left }; moved = false;
+        g.setPointerCapture(e.pointerId);
+      });
+      g.addEventListener('pointermove', (e) => {
+        if (!start) return;
+        if (!moved && Math.abs(e.clientX - start.x) < 4) return;
+        moved = true; g.classList.add('sw-drag');
+        const all = btns(), lo = all[0].offsetLeft, hi = all[all.length - 1].offsetLeft + all[all.length - 1].offsetWidth - all[0].offsetWidth;
+        const w = parseFloat(g.style.getPropertyValue('--lw')) || all[0].offsetWidth;
+        let x = e.clientX - start.left - w / 2;
+        if (x < lo) x = lo - (lo - x) * 0.25; if (x > hi) x = hi + (x - hi) * 0.25;   // a little rubber band past the ends
+        g.style.setProperty('--lx', x + 'px');
+      });
+      const end = (e) => {
+        if (!start) return;
+        const x = e.clientX - start.left; start = null; g.classList.remove('sw-drag');
+        let best = null, bd = 1e9;
+        for (const b of btns()) { const d = Math.abs(b.offsetLeft + b.offsetWidth / 2 - x); if (d < bd) { bd = d; best = b; } }
+        if (best && best.getAttribute('aria-pressed') !== 'true') best.click(); else place();
+        if (navigator.vibrate && moved) try { navigator.vibrate(8); } catch (_) {}
+      };
+      g.addEventListener('pointerup', end);
+      g.addEventListener('pointercancel', () => { start = null; g.classList.remove('sw-drag'); place(); });
+      // with pointer capture the browser's own click lands on the group, so taps are handled in `end`
+      g.addEventListener('click', (e) => { if (e.target === g) e.stopPropagation(); });
+      g.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        const all = btns(), i = all.findIndex((b) => b.getAttribute('aria-pressed') === 'true');
+        const n = all[Math.max(0, Math.min(all.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)))];
+        if (n && n !== all[i]) { n.click(); n.focus(); e.preventDefault(); }
+      });
+      new MutationObserver(() => place()).observe(g, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+      new ResizeObserver(() => place()).observe(g);
+      place();
+    }
+  }
+
   // ---------- unread badges on the app menu and on links to Notifications / Messages ----------
   async function badges(root) {
     if (!window.SW || !SW.unreadCount) return;
@@ -337,11 +400,12 @@ html.sw-phone .sw-install{bottom:calc(96px + env(safe-area-inset-bottom))}
     if (!root) return;
     addSkeleton();
     watch(root);
-    new MutationObserver((muts) => { for (const mu of muts) for (const n of mu.addedNodes) if (n.nodeType === 1) { watch(n); if (LG) glass(n.parentElement || n); } })
+    new MutationObserver((muts) => { for (const mu of muts) for (const n of mu.addedNodes) if (n.nodeType === 1) { watch(n); if (LG) glass(n.parentElement || n); langSlide(n.parentElement || n); } })
       .observe(root, { childList: true, subtree: true });
     parallax(root);
     if (!reduce) { progress(root); landing(root); }
     glass(root);
+    langSlide(root);
     let t = 0;
     const refresh = () => { clearTimeout(t); t = setTimeout(() => badges(root), 400); };
     refresh();

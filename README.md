@@ -72,7 +72,7 @@ On the website every screen reads and writes real data. Pages slide between each
 
 Scrolling: in browsers with scroll-driven animations, sections below the fold rise, sharpen and scale in as they enter and ease back as they leave, card photos settle from a slight zoom, screen titles drift back, and a thin bar at the top shows reading progress (other browsers get a one-time reveal). The landing page has two scroll moments: the closing orange band opens from a circle (iris), and the features line lights up word by word.
 
-Liquid glass: in Chromium browsers every glass panel uses an SVG displacement map as its `backdrop-filter`, drawn to the panel's own size, so the page behind bends at the rim like the edge of a thick lens while the centre stays clear. Small controls are nearly clear; large panels with text keep more frosting so the text stays readable. WebGL is not used because it cannot see the page behind a panel. Safari and Firefox keep the frosted blur. In the design canvas the same files show sample data, because `window.SW` is not there.
+Liquid glass: in Chromium browsers every glass panel uses an SVG displacement map as its `backdrop-filter`, drawn to the panel's own size, so the page behind bends at the rim like the edge of a thick lens while the centre stays clear. Small controls are nearly clear; large panels with text keep more frosting so the text stays readable. WebGL is not used because it cannot see the page behind a panel. Safari and Firefox keep the frosted blur. The EN/BM language switch is a glass lens you can slide (drag, tap or arrow keys); it snaps to the nearest language. In the design canvas the same files show sample data, because `window.SW` is not there.
 
 ### Backend (Supabase)
 
