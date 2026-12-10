@@ -2,7 +2,7 @@
 // Scripts too, so a page and its code always match after an update.
 // Pictures and fonts: cached copy at once, refreshed in the background.
 // Supabase and other sites are never cached.
-const CACHE = 'sewalah-4676581a2b';
+const CACHE = 'sewalah-1241e4ea1d';
 
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['Komuniti.html', 'Masuk.html', 'data.js', 'fx.js', 'runtime.js', 'config.js']).catch(() => {}))); });
 self.addEventListener('activate', (e) => {

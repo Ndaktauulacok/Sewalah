@@ -32,7 +32,30 @@ html.sw-leave #dc-root{opacity:0;transform:translateY(-10px) scale(.985);transit
 .sw-rv.sw-in{opacity:1;transform:none;transition:opacity 620ms ${EASE},transform 620ms ${EASE}}
 
 #dc-root [style*="overflow:auto"]{scroll-behavior:smooth}
-html.sw-phone #dc-root>div>[aria-hidden]:not(svg){transform:translate3d(0,calc(var(--sy,0px) * -0.18),0) scale(var(--bs,1));will-change:transform}
+
+/* Scroll-driven motion (browsers with scroll timelines): each block rises, sharpens and grows into place
+   as it scrolls in, and eases back a little as it leaves at the top. Tied to the scrollbar, so it runs both ways. */
+.sw-sd{animation:sw-sd-in linear both,sw-sd-out linear both;animation-timeline:view(),view();animation-range:entry 0% entry 70%,exit 35% exit 100%}
+@keyframes sw-sd-in{from{opacity:0;transform:translateY(64px) scale(.92);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes sw-sd-out{to{opacity:.35;transform:translateY(-18px) scale(.95)}}
+.sw-sd-img{animation:sw-img linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+@keyframes sw-img{from{transform:scale(1.18)}to{transform:scale(1)}}
+.sw-h1p{animation:sw-h1p linear both;animation-timeline:scroll(nearest);animation-range:0 360px;transform-origin:50% 0}
+@keyframes sw-h1p{to{transform:translateY(40px) scale(.9);opacity:.15;filter:blur(2px)}}
+html{timeline-scope:--sw-page}
+.sw-scroller{scroll-timeline:--sw-page block}
+.sw-progress{position:fixed;left:0;top:0;z-index:60;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#2BB3A8,#FF6B4A);pointer-events:none;animation:sw-prog linear both;animation-timeline:--sw-page}
+@keyframes sw-prog{to{transform:scaleX(1)}}
+/* Landing moments (taste-skill: iris-opens and word-highlight) */
+.sw-iris{position:relative}
+.sw-iris>div{clip-path:circle(var(--ir,150%) at 50% 50%)}
+.sw-iris>div>:not([aria-hidden]){opacity:var(--io,1);transform:translateY(calc((1 - var(--io,1)) * 24px))}
+.sw-iris::after{content:'';position:absolute;left:50%;top:50%;width:var(--ird,0px);height:var(--ird,0px);transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid #FF6B4A;opacity:var(--iro,0);pointer-events:none}
+.sw-wh .pj-w{transition:color 260ms linear}
+.sw-lg.sw-lg-big{background-color:rgba(255,255,255,.62)!important}
+.sw-lg{-webkit-backdrop-filter:var(--lg)!important;backdrop-filter:var(--lg)!important;background-color:var(--lgbg,rgba(255,255,255,.3))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.55),inset -1px 0 0 rgba(255,255,255,.55),0 10px 30px rgba(10,45,50,.12)!important}
+html.sw-phone #dc-root>div>[aria-hidden]:not(svg){transform:translate3d(0,calc(var(--sy,0px) * -0.32),0) rotate(calc(var(--sy,0px) * .02deg)) scale(calc(var(--bs,1) * (1 + var(--syn,0) * .00025)));will-change:transform}
+html.sw-phone #dc-root>div>[aria-hidden]:not(svg):nth-of-type(2n){transform:translate3d(0,calc(var(--sy,0px) * -0.12),0) rotate(calc(var(--sy,0px) * -.03deg)) scale(var(--bs,1))}
 
 [style*="overflow:auto"]>*{flex-shrink:0}
 #dc-root>div>[aria-hidden="true"]{pointer-events:none}
@@ -72,6 +95,9 @@ html.sw-phone .sw-install{bottom:calc(96px + env(safe-area-inset-bottom))}
   html.sw-novt #dc-root,.sw-rv{animation:none;opacity:1;transform:none}
   html.sw-phone #dc-root>div>[aria-hidden]:not(svg){transform:scale(var(--bs,1))}
   .sw-ripple,.sw-skel i{animation:none}
+  .sw-sd,.sw-sd-img,.sw-h1p,.sw-progress{animation:none!important;opacity:1;transform:none;filter:none}
+  .sw-progress{display:none}
+  .sw-iris>div{clip-path:none}.sw-iris>div>*{opacity:1!important;transform:none!important}.sw-iris::after{display:none}
 }`;
   const style = document.createElement('style');
   style.textContent = css;
@@ -129,6 +155,7 @@ html.sw-phone .sw-install{bottom:calc(96px + env(safe-area-inset-bottom))}
   // ---------- scroll reveal ----------
   const SEL = '.g, .pj-card, ul > li, h1, h2, .seg, form, section > *, main > div > *, article > *, .pj-row, [style*="overflow:auto"] > *';
   let io = null, batch = 0, batchTimer = 0;
+  const SD = !reduce && window.CSS && CSS.supports('animation-timeline: view()');
   if (!reduce && 'IntersectionObserver' in window) {
     io = new IntersectionObserver((entries) => {
       for (const en of entries) {
@@ -151,6 +178,11 @@ html.sw-phone .sw-install{bottom:calc(96px + env(safe-area-inset-bottom))}
       if (el.__swSeen || el.closest('nav, .sw-skel, [aria-hidden="true"]')) continue;
       if (el.parentElement && el.parentElement.closest('.sw-rv')) { el.__swSeen = true; continue; }
       el.__swSeen = true;
+      if (SD && el.getBoundingClientRect().top > innerHeight * 0.9) {
+        el.classList.add('sw-sd');
+        for (const img of el.querySelectorAll('img')) { const ov = getComputedStyle(img.parentElement).overflow; if (ov === 'hidden' || ov === 'clip') img.classList.add('sw-sd-img'); }
+        continue;
+      }
       el.classList.add('sw-rv');
       io.observe(el);
     }
@@ -160,10 +192,126 @@ html.sw-phone .sw-install{bottom:calc(96px + env(safe-area-inset-bottom))}
   function parallax(root) {
     if (reduce) return;
     const screen = root.firstElementChild; if (!screen) return;
-    const set = (y) => screen.style.setProperty('--sy', y + 'px');
+    const set = (y) => { screen.style.setProperty('--sy', y + 'px'); screen.style.setProperty('--syn', String(Math.round(y))); };
     const sc = screen.querySelector(':scope > [style*="overflow:auto"]');
     if (sc) sc.addEventListener('scroll', () => set(sc.scrollTop), { passive: true });
     window.addEventListener('scroll', () => set(window.scrollY), { passive: true });
+  }
+
+  // ---------- reading progress and the screen title drifting back as you scroll ----------
+  function progress(root) {
+    if (!SD) return;
+    const screen = root.firstElementChild; if (!screen) return;
+    const sc = screen.querySelector(':scope > [style*="overflow:auto"]');
+    (sc || html).classList.add('sw-scroller');
+    if (!document.querySelector('.sw-progress')) { const bar = document.createElement('div'); bar.className = 'sw-progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar); }
+    if (!document.getElementById('cara')) { const h1 = root.querySelector('h1'); if (h1 && !h1.closest('nav')) h1.classList.add('sw-h1p'); }
+  }
+
+  // ---------- landing page moments (taste-skill: iris-opens on the closing band, word-highlight on the features line) ----------
+  function landing(root) {
+    const iris = document.getElementById('mula'), words = document.getElementById('ciri-h');
+    if (!iris && !words) return;
+    if (iris) iris.classList.add('sw-iris');
+    if (words) words.classList.add('sw-wh');
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    const smooth = (t) => t * t * (3 - 2 * t);
+    let raf = 0;
+    const tick = () => {
+      raf = 0;
+      const vh = innerHeight;
+      if (iris) {
+        const panel = iris.firstElementChild, r = panel.getBoundingClientRect();
+        const p = smooth(clamp((vh * 0.98 - r.top) / (vh * 0.72)));
+        const done = p > 0.995, R = 4 + p * 72;
+        iris.style.setProperty('--ir', done ? '150%' : R.toFixed(2) + '%');
+        iris.style.setProperty('--io', smooth(clamp((p - 0.7) / 0.3)).toFixed(3));
+        iris.style.setProperty('--ird', (2 * R / 100 * Math.hypot(r.width, r.height) / Math.SQRT2).toFixed(1) + 'px');
+        iris.style.setProperty('--iro', done || p < 0.01 ? '0' : (1 - p * 0.5).toFixed(2));
+      }
+      if (words) {
+        const ws = [...words.querySelectorAll('.pj-w')], r = words.getBoundingClientRect();
+        const p = clamp((vh * 0.78 - r.top) / (r.height + vh * 0.32));
+        let firstGrey = true;
+        ws.forEach((w, i) => {
+          if (w.style.color !== w.__swSet) w.dataset.ink = w.style.color || '#0F1B1E';
+          const grey = /89969A|137, 150, 154/i.test(w.dataset.ink);
+          const ink = grey && firstGrey ? '#FF6B4A' : w.dataset.ink;
+          if (grey) firstGrey = false;
+          w.style.color = p * ws.length > i + 0.5 ? ink : '#C3CCCD'; w.__swSet = w.style.color;
+        });
+      }
+    };
+    const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    addEventListener('scroll', go, { passive: true }); addEventListener('resize', go);
+    new MutationObserver(go).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['lang'] });
+    go();
+  }
+
+  // ---------- clear liquid glass: real refraction of what sits behind each glass panel ----------
+  // Chromium can run an SVG filter as a backdrop-filter. Each panel gets a displacement map drawn to
+  // its own size: the backdrop bends inward along the rim like the edge of a thick lens, the centre
+  // stays clear, and only a light blur is left. Other browsers keep the frosted look.
+  const LG = /Chrome\//.test(navigator.userAgent) && !/Edg\/1[0-7]\d\./.test(navigator.userAgent) && window.CSS && CSS.supports('backdrop-filter', 'url(#a)');
+  let lgDefs = null; const lgMade = new Map();
+  function lgMap(w, h, r) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'), img = g.createImageData(w, h), d = img.data;
+    const bez = Math.max(8, Math.min(28, Math.min(w, h) * 0.32));
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      // signed distance to the rounded rectangle, and the outward direction at the nearest edge
+      const qx = Math.abs(x + 0.5 - w / 2) - (w / 2 - r), qy = Math.abs(y + 0.5 - h / 2) - (h / 2 - r);
+      const ox = Math.max(qx, 0), oy = Math.max(qy, 0), out = Math.hypot(ox, oy);
+      const dist = r - (out + Math.min(Math.max(qx, qy), 0));           // 0 at the rim, grows inward
+      let nx = 0, ny = 0;
+      if (out > 0) { nx = ox / out; ny = oy / out; } else if (qx > qy) nx = 1; else ny = 1;
+      nx *= Math.sign(x + 0.5 - w / 2) || 1; ny *= Math.sign(y + 0.5 - h / 2) || 1;
+      const t = Math.max(0, 1 - dist / bez), k = t * t * (3 - 2 * t);    // strongest right at the rim
+      const i = (y * w + x) * 4;
+      d[i] = 128 - nx * k * 127; d[i + 1] = 128 - ny * k * 127; d[i + 2] = 128; d[i + 3] = 255;
+    }
+    g.putImageData(img, 0, 0); return c.toDataURL();
+  }
+  function lgFilter(w, h, r, blur) {
+    const id = `sw-lg-${w}-${h}-${r}-${blur}`;
+    if (lgMade.has(id)) return id;
+    if (lgMade.size > 40) return null;
+    if (!lgDefs) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
+      svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+      lgDefs = document.createElementNS(svg.namespaceURI, 'defs'); svg.appendChild(lgDefs); document.body.appendChild(svg);
+    }
+    const scale = Math.round(Math.min(72, Math.max(24, Math.min(w, h) * 0.55)));
+    lgDefs.insertAdjacentHTML('beforeend', `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceGraphic" stdDeviation="${blur}" result="b"/>
+<feImage href="${lgMap(w, h, r)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>
+<feDisplacementMap in="b" in2="m" scale="${scale}" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feColorMatrix in="d" type="saturate" values="1.5"/></filter>`);
+    lgMade.set(id, 1); return id;
+  }
+  const lgRO = LG ? new ResizeObserver((es) => es.forEach((e) => lgApply(e.target))) : null;
+  function lgApply(el) {
+    const b = el.getBoundingClientRect(); if (b.width < 40 || b.height < 36) return;
+    const w = Math.ceil(b.width / 4) * 4, h = Math.ceil(b.height / 4) * 4;
+    const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, h / 2, w / 2) | 0;
+    const big = Math.min(w, h) > 150 && el.textContent.trim().length > 40;
+    const id = lgFilter(w, h, r, big ? 7 : 1.2); if (!id) return;
+    el.classList.toggle('sw-lg-big', big);
+    el.style.setProperty('--lg', `url(#${id}) brightness(1.06)`);
+    el.classList.add('sw-lg');
+  }
+  function glass(root) {
+    if (!LG) return;
+    for (const el of root.querySelectorAll('[style*="backdrop-filter"], .pj-glass, .g')) {
+      if (el.__swLg || el.closest('.sw-install')) continue;
+      const cs = getComputedStyle(el); if (!cs.backdropFilter || cs.backdropFilter === 'none') continue;
+      el.__swLg = true;
+      // thin the white wash so the bent backdrop shows through, but keep enough for dark text
+      const m = /rgba\((\d+), (\d+), (\d+), ([\d.]+)\)/.exec(cs.backgroundColor);
+      if (m && +m[1] > 230 && +m[4] < 0.95) el.style.setProperty('--lgbg', `rgba(255,255,255,${Math.max(0.4, +m[4] * 0.85).toFixed(2)})`);
+      lgApply(el); lgRO.observe(el);
+    }
   }
 
   // ---------- unread badges on the app menu and on links to Notifications / Messages ----------
@@ -189,9 +337,11 @@ html.sw-phone .sw-install{bottom:calc(96px + env(safe-area-inset-bottom))}
     if (!root) return;
     addSkeleton();
     watch(root);
-    new MutationObserver((muts) => { for (const mu of muts) for (const n of mu.addedNodes) if (n.nodeType === 1) watch(n); })
+    new MutationObserver((muts) => { for (const mu of muts) for (const n of mu.addedNodes) if (n.nodeType === 1) { watch(n); if (LG) glass(n.parentElement || n); } })
       .observe(root, { childList: true, subtree: true });
     parallax(root);
+    if (!reduce) { progress(root); landing(root); }
+    glass(root);
     let t = 0;
     const refresh = () => { clearTimeout(t); t = setTimeout(() => badges(root), 400); };
     refresh();

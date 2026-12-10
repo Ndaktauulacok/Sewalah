@@ -144,7 +144,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 <div ref="{{b.codeRef}}" style="position:absolute;top:70px;left:0;width:min(440px,78vw);aspect-ratio:1 / .68;overflow:hidden;visibility:hidden;box-sizing:border-box;border-radius:22px;background:#FFFFFF;border:1.5px dashed #C8D3D4;padding:5% 6%;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.35;color:#0F1B1E">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A686B">{{b.rTitle}}</span><span style="height:24px;padding:0 10px;border-radius:999px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#E2F5F3;color:#0D4F57"><span aria-hidden="true">&#10003;</span>{{b.rStatus}}</span></div>
 <span style="font-size:clamp(16px,1.5vw,20px);font-weight:800;letter-spacing:-.01em">{{b.name}}</span>
-<div style="display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:4px;color:#5A686B"><span>{{t.rec.from}}</span><span style="color:#0F1B1E;font-weight:600">{{b.unit}} &#8594; {{b.to}}</span><span>{{t.rec.pickup}}</span><span style="color:#0F1B1E;font-weight:600">{{b.take}}</span><span>{{t.rec.ret}}</span><span style="color:#0F1B1E;font-weight:600">{{b.back}}</span><span>{{t.rec.cond}}</span><span style="color:#0F1B1E;font-weight:600">{{t.rec.condV}}</span><span>{{t.rec.pay}}</span><span style="color:#0F1B1E;font-weight:600">{{b.pay}}</span></div>
+<div style="display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:4px;color:#5A686B"><span>{{t.rec.from}}</span><span style="color:#0F1B1E;font-weight:600">{{t.rec.a}} &#8594; {{t.rec.b}}</span><span>{{t.rec.pickup}}</span><span style="color:#0F1B1E;font-weight:600">{{b.take}}</span><span>{{t.rec.ret}}</span><span style="color:#0F1B1E;font-weight:600">{{b.back}}</span><span>{{t.rec.cond}}</span><span style="color:#0F1B1E;font-weight:600">{{t.rec.condV}}</span><span>{{t.rec.pay}}</span><span style="color:#0F1B1E;font-weight:600">{{b.pay}}</span></div>
 <div style="margin-top:auto;padding-top:8px;border-top:1px solid #E2EBEA;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#5A686B"><span>{{t.rec.paid}} <b style="color:#0D4F57">{{b.paid}}</b></span><span>{{t.rec.dep}} <b style="color:#0D4F57">{{b.dep}}</b></span></div>
 </div>
 </sc-for>
@@ -152,13 +152,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #FF6B4A;outline-offset:3p
 <div>
 <sc-for list="{{belt}}" as="b" hint-placeholder-count="6">
 <div ref="{{b.cardRef}}" aria-hidden="{{b.hide}}" style="position:absolute;top:70px;left:0;width:min(440px,78vw);aspect-ratio:1 / .68;border-radius:22px;overflow:hidden;background:#FFFFFF;display:flex;box-shadow:0 1px 0 rgba(15,27,30,.06),0 12px 32px rgba(15,27,30,.06);will-change:transform">
-<div style="flex:0 0 46%;background:#E2EBEA;display:flex;align-items:center;justify-content:center"><img src="{{b.img}}" alt="" draggable="false" style="width:86%;height:86%;object-fit:contain"></div>
+<div style="position:relative;flex:0 0 46%;background:#E2EBEA;display:flex;align-items:center;justify-content:center"><span style="position:absolute;left:10px;top:10px;height:24px;padding:0 10px;border-radius:999px;background:#0F1B1E;color:#FFFFFF;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center">{{t.exChip}}</span><img src="{{b.img}}" alt="" draggable="false" style="width:86%;height:86%;object-fit:contain"></div>
 <div style="flex:1;min-width:0;padding:6% 6% 6% 6%;display:flex;flex-direction:column;gap:6px">
 <span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0D4F57">{{b.cat}}</span>
 <span style="font-size:clamp(17px,1.6vw,22px);font-weight:700;line-height:1.15;letter-spacing:-.01em">{{b.name}}</span>
-<span style="font-size:13px;color:#5A686B">{{b.unit}} · {{b.days}}</span>
-<span style="margin-top:auto;align-self:flex-start;height:26px;padding:0 10px;border-radius:999px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:#E2F5F3;color:#0D4F57"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span>{{t.available}}</span>
-<span style="align-self:flex-start;height:36px;padding:0 16px;border-radius:999px;background:#0F1B1E;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center">{{t.borrow}}</span>
+<span style="font-size:13px;color:#5A686B">{{b.days}}</span>
+<span style="margin-top:auto;align-self:flex-start;height:30px;padding:0 12px;border-radius:999px;display:flex;align-items:center;font-size:12px;font-weight:700;border:1.5px dashed #9AA8AB;color:#3E4B4E">{{t.exTag}}</span>
 </div>
 </div>
 </sc-for>
@@ -282,7 +281,7 @@ const T = {
     heroP: 'Sewalah lets neighbours rent things to each other, in any community: a taman, an apartment, a kampung, an office or a campus. Drills, event chairs, wheelchairs, from a few ringgit a day, with a deposit that comes back.',
     join: 'Join your community', borrow: 'Rent', queue: 'Join the queue', model: ', slowly turning 3D model',
     recEyebrow: 'Rental records', recH1: 'Rented by neighbours.', recH2: 'Recorded for both sides.',
-    recP: 'Every rental becomes a short record: who rented it, what was paid, when it was picked up, when it came back and in what condition. The deposit goes back once both sides confirm. Drag the belt below to see.',
+    recP: 'Every rental becomes a short record: who rented it, what was paid, when it was picked up, when it came back and in what condition. The deposit goes back once both sides confirm. The belt below is an example, not real rentals: drag it to see how a record looks.', exTag: 'Example only', exChip: 'Example',
     recBtn: 'See my rentals', beltLabel: 'Sample items turned into rental records. Drag to move.',
     available: 'Available', savedLabel: 'Estimated saving, no need to buy',
     storyLabel: 'Our story',
@@ -300,18 +299,18 @@ const T = {
     credit: '© 2026 Sewalah · 3D models: Poly Haven (CC0)',
     hero: ['Cordless drill', 'Folding chairs, set of 20', 'Wheelchair', 'Large enamel pot'],
     belt: [
-      { cat: 'Tools', name: 'Cordless drill', days: 'RM8 a day', take: 'Sat 13 Dec · Front gate', back: 'Mon 15 Dec', paid: 'RM24', dep: 'RM50', pay: 'In the app' },
-      { cat: 'Events', name: 'Folding chairs, set of 20', days: 'RM30 a day', take: 'Fri 12 Dec · Community hall', back: 'Sun 14 Dec', paid: 'RM60', dep: 'RM100', pay: 'Cash at pickup' },
-      { cat: 'Health', name: 'Wheelchair', days: 'RM5 a day', take: 'Mon 8 Dec · Owner\'s home', back: 'Mon 22 Dec', paid: 'RM70', dep: 'RM150', pay: 'DuitNow' },
-      { cat: 'Tools', name: 'Aluminium ladder', days: 'RM10 a day', take: 'Tue 9 Dec · Surau car park', back: 'Thu 11 Dec', paid: 'RM20', dep: 'RM50', pay: 'In the app' },
-      { cat: 'Tools', name: 'Toolbox', days: 'RM6 a day', take: 'Wed 10 Dec · Office lobby', back: 'Sat 13 Dec', paid: 'RM18', dep: 'RM50', pay: 'Cash at pickup' },
-      { cat: 'Kitchen', name: 'Large enamel pot', days: 'RM8 a day', take: 'Thu 11 Dec · Guardhouse', back: 'Sat 13 Dec', paid: 'RM16', dep: 'RM30', pay: 'In the app' }
+      { cat: 'Tools', name: 'Cordless drill', days: 'RM8 a day', take: 'Day 1 · Front gate', back: 'Day 3', paid: 'RM24', dep: 'RM50', pay: 'In the app' },
+      { cat: 'Events', name: 'Folding chairs, set of 20', days: 'RM30 a day', take: 'Day 1 · Community hall', back: 'Day 3', paid: 'RM60', dep: 'RM100', pay: 'Cash at pickup' },
+      { cat: 'Health', name: 'Wheelchair', days: 'RM5 a day', take: 'Day 1 · Owner\'s home', back: 'Day 15', paid: 'RM70', dep: 'RM150', pay: 'DuitNow' },
+      { cat: 'Tools', name: 'Aluminium ladder', days: 'RM10 a day', take: 'Day 1 · Surau car park', back: 'Day 3', paid: 'RM20', dep: 'RM50', pay: 'In the app' },
+      { cat: 'Tools', name: 'Toolbox', days: 'RM6 a day', take: 'Day 1 · Office lobby', back: 'Day 4', paid: 'RM18', dep: 'RM50', pay: 'Cash at pickup' },
+      { cat: 'Kitchen', name: 'Large enamel pot', days: 'RM8 a day', take: 'Day 1 · Guardhouse', back: 'Day 3', paid: 'RM16', dep: 'RM30', pay: 'In the app' }
     ],
     pin: { eyebrow: 'How renting works', h: 'Four steps, both sides covered.', perDay: 'a day', dep: 'Deposit', rentBtn: 'Rent this item', m0name: 'Cordless drill', payH: 'How do you want to pay?', pay0: 'Pay in the app', pay1: 'Cash or DuitNow at pickup', rent2: 'Rent · 2 days', total: 'Total', checkH: 'Pickup check', ownerOk: 'Owner confirmed', renterOk: 'Renter confirmed', backH: 'Deposit returned', backP: 'Item back in good condition.',
       steps: [['Find it nearby', 'Search items in your community. Every listing shows the daily price, the deposit and how far away it is.'], ['Pay your way', 'Pay in the app, or cash or DuitNow when you collect. The deposit is held, not spent.'], ['Pick up with photos', 'Both sides take photos at pickup, so the condition is on record before anything leaves the house.'], ['Return, get your deposit', 'Bring it back, both confirm, and the deposit goes straight back to you.']] },
     mqLabel: 'For every kind of neighbourhood', mqPause: 'Pause the moving list', mqPlay: 'Play the moving list',
     mq: ['Housing estates', 'Apartments', 'Kampung', 'Condominiums', 'Offices', 'Campuses', 'Townhouses', 'Hostels'],
-    rec: { title: 'Rental', from: 'Owner → renter', pickup: 'Picked up', ret: 'Returned', cond: 'Condition', condV: '2 photos verified', pay: 'Payment', status: 'Returned', paid: 'Rent paid', dep: 'Deposit returned' },
+    rec: { title: 'Example record', a: 'Owner A', b: 'Renter B', from: 'Owner → renter', pickup: 'Picked up', ret: 'Returned', cond: 'Condition', condV: '2 photos verified', pay: 'Payment', status: 'Returned', paid: 'Rent paid', dep: 'Deposit returned' },
     tag: { loan: 'rental', item: 'item', owner: 'owner', borrower: 'renter', pickup: 'pickup', ret: 'return', cond: 'condition', status: 'status', condV: '2 photos verified', statusV: 'returned', price: 'new price', cost: 'rent', where: 'area ' }
   },
   ms: {
@@ -322,7 +321,7 @@ const T = {
     heroP: 'Sewalah membolehkan jiran menyewakan barang sesama sendiri, di mana-mana komuniti: taman, apartmen, kampung, pejabat atau kampus. Gerudi, kerusi kenduri, kerusi roda, dari beberapa ringgit sehari, dengan deposit yang dipulangkan.',
     join: 'Sertai komuniti anda', borrow: 'Sewa', queue: 'Tempah giliran', model: ', model 3D yang berputar perlahan',
     recEyebrow: 'Rekod sewaan', recH1: 'Disewa oleh jiran.', recH2: 'Direkod untuk kedua-dua pihak.',
-    recP: 'Setiap sewaan menjadi satu rekod ringkas: siapa sewa, berapa dibayar, bila ambil, bila pulang dan keadaannya. Deposit dipulangkan selepas kedua-dua pihak sahkan. Seret belt di bawah untuk lihat.',
+    recP: 'Setiap sewaan menjadi satu rekod ringkas: siapa sewa, berapa dibayar, bila ambil, bila pulang dan keadaannya. Deposit dipulangkan selepas kedua-dua pihak sahkan. Belt di bawah hanya contoh, bukan sewaan sebenar: seret untuk lihat rupa rekod.', exTag: 'Contoh sahaja', exChip: 'Contoh',
     recBtn: 'Lihat sewaan saya', beltLabel: 'Contoh barang yang ditukar menjadi rekod sewaan. Seret untuk menggerakkan.',
     available: 'Tersedia', savedLabel: 'Anggaran jimat, tak perlu beli',
     storyLabel: 'Kisah kami',
@@ -340,18 +339,18 @@ const T = {
     credit: '© 2026 Sewalah · Model 3D: Poly Haven (CC0)',
     hero: ['Gerudi tanpa wayar', 'Kerusi plastik, 20 buah', 'Kerusi roda', 'Periuk enamel besar'],
     belt: [
-      { cat: 'Perkakas', name: 'Gerudi tanpa wayar', days: 'RM8 sehari', take: 'Sab 13 Dis · Pagar depan', back: 'Isn 15 Dis', paid: 'RM24', dep: 'RM50', pay: 'Dalam aplikasi' },
-      { cat: 'Majlis', name: 'Kerusi plastik, 20 buah', days: 'RM30 sehari', take: 'Jum 12 Dis · Dewan komuniti', back: 'Ahd 14 Dis', paid: 'RM60', dep: 'RM100', pay: 'Tunai semasa ambil' },
-      { cat: 'Kesihatan', name: 'Kerusi roda', days: 'RM5 sehari', take: 'Isn 8 Dis · Rumah pemilik', back: 'Isn 22 Dis', paid: 'RM70', dep: 'RM150', pay: 'DuitNow' },
-      { cat: 'Perkakas', name: 'Tangga aluminium', days: 'RM10 sehari', take: 'Sel 9 Dis · Parkir surau', back: 'Kha 11 Dis', paid: 'RM20', dep: 'RM50', pay: 'Dalam aplikasi' },
-      { cat: 'Perkakas', name: 'Kotak alatan', days: 'RM6 sehari', take: 'Rab 10 Dis · Lobi pejabat', back: 'Sab 13 Dis', paid: 'RM18', dep: 'RM50', pay: 'Tunai semasa ambil' },
-      { cat: 'Dapur', name: 'Periuk enamel besar', days: 'RM8 sehari', take: 'Kha 11 Dis · Pondok pengawal', back: 'Sab 13 Dis', paid: 'RM16', dep: 'RM30', pay: 'Dalam aplikasi' }
+      { cat: 'Perkakas', name: 'Gerudi tanpa wayar', days: 'RM8 sehari', take: 'Hari 1 · Pagar depan', back: 'Hari 3', paid: 'RM24', dep: 'RM50', pay: 'Dalam aplikasi' },
+      { cat: 'Majlis', name: 'Kerusi plastik, 20 buah', days: 'RM30 sehari', take: 'Hari 1 · Dewan komuniti', back: 'Hari 3', paid: 'RM60', dep: 'RM100', pay: 'Tunai semasa ambil' },
+      { cat: 'Kesihatan', name: 'Kerusi roda', days: 'RM5 sehari', take: 'Hari 1 · Rumah pemilik', back: 'Hari 15', paid: 'RM70', dep: 'RM150', pay: 'DuitNow' },
+      { cat: 'Perkakas', name: 'Tangga aluminium', days: 'RM10 sehari', take: 'Hari 1 · Parkir surau', back: 'Hari 3', paid: 'RM20', dep: 'RM50', pay: 'Dalam aplikasi' },
+      { cat: 'Perkakas', name: 'Kotak alatan', days: 'RM6 sehari', take: 'Hari 1 · Lobi pejabat', back: 'Hari 4', paid: 'RM18', dep: 'RM50', pay: 'Tunai semasa ambil' },
+      { cat: 'Dapur', name: 'Periuk enamel besar', days: 'RM8 sehari', take: 'Hari 1 · Pondok pengawal', back: 'Hari 3', paid: 'RM16', dep: 'RM30', pay: 'Dalam aplikasi' }
     ],
     pin: { eyebrow: 'Cara sewa', h: 'Empat langkah, kedua-dua pihak terjaga.', perDay: 'sehari', dep: 'Deposit', rentBtn: 'Sewa barang ini', m0name: 'Gerudi tanpa wayar', payH: 'Mahu bayar macam mana?', pay0: 'Bayar dalam aplikasi', pay1: 'Tunai atau DuitNow semasa ambil', rent2: 'Sewa · 2 hari', total: 'Jumlah', checkH: 'Semakan semasa ambil', ownerOk: 'Pemilik sahkan', renterOk: 'Penyewa sahkan', backH: 'Deposit dipulangkan', backP: 'Barang kembali dalam keadaan baik.',
       steps: [['Cari berdekatan', 'Cari barang dalam komuniti anda. Setiap senarai tunjuk harga sehari, deposit dan jaraknya.'], ['Bayar ikut cara anda', 'Bayar dalam aplikasi, atau tunai atau DuitNow semasa ambil. Deposit disimpan, bukan dibelanja.'], ['Ambil dengan gambar', 'Kedua-dua pihak ambil gambar semasa ambil barang, jadi keadaannya direkod sebelum keluar rumah.'], ['Pulang, dapat deposit', 'Pulangkan barang, kedua-dua pihak sahkan, dan deposit terus kembali kepada anda.']] },
     mqLabel: 'Untuk semua jenis kejiranan', mqPause: 'Hentikan senarai bergerak', mqPlay: 'Mainkan senarai bergerak',
     mq: ['Taman perumahan', 'Apartmen', 'Kampung', 'Kondominium', 'Pejabat', 'Kampus', 'Rumah teres', 'Asrama'],
-    rec: { title: 'Sewaan', from: 'Pemilik → penyewa', pickup: 'Diambil', ret: 'Dipulang', cond: 'Keadaan', condV: '2 gambar disahkan', pay: 'Bayaran', status: 'Dipulang', paid: 'Sewa dibayar', dep: 'Deposit dipulang' },
+    rec: { title: 'Contoh rekod', a: 'Pemilik A', b: 'Penyewa B', from: 'Pemilik → penyewa', pickup: 'Diambil', ret: 'Dipulang', cond: 'Keadaan', condV: '2 gambar disahkan', pay: 'Bayaran', status: 'Dipulang', paid: 'Sewa dibayar', dep: 'Deposit dipulang' },
     tag: { loan: 'sewaan', item: 'barang', owner: 'pemilik', borrower: 'penyewa', pickup: 'ambil', ret: 'pulang', cond: 'keadaan', status: 'status', condV: '2 gambar disahkan', statusV: 'dipulang', price: 'harga baru', cost: 'sewa', where: 'kawasan ' }
   }
 };
@@ -558,10 +557,10 @@ class Component extends DCLogic {
     const { lang, cur, gl, cart, aboutIn, featIn, reveal, cIdx, saved, chap, pinStatic, vh, mqOff } = this.state;
     const pinP = this.state.pinP || 0;
     const t = T[lang], k = t.tag;
-    const H = this.heroItems(), B = this.beltItems().map((b, i) => ({ ...b, ...t.belt[i] }));
+    const H = this.heroItems(), B = this.beltItems().map((b, i) => ({ ...b, ...t.belt[i], unit: t.rec.a, to: t.rec.b }));
     const h = { ...H[cur], name: t.hero[cur] };
     const belt = B.map((b, i) => ({
-      ...b, cardRef: this.cardRefs[i], codeRef: this.codeRefs[i], hide: 'true', rTitle: t.rec.title + ' SW-' + b.id, rStatus: t.rec.status,
+      ...b, cardRef: this.cardRefs[i], codeRef: this.codeRefs[i], hide: 'true', rTitle: t.rec.title, rStatus: t.rec.status,
       code: '<' + k.loan + ' id="SW-' + b.id + '">\n  <' + k.item + '>' + b.name + '</' + k.item + '>\n  <' + k.owner + '>' + b.unit + '</' + k.owner + '>\n  <' + k.borrower + '>' + b.to + '</' + k.borrower + '>\n  <' + k.pickup + '>' + b.take + '</' + k.pickup + '>\n  <' + k.ret + '>' + b.back + '</' + k.ret + '>\n  <' + k.cond + '>' + k.condV + '</' + k.cond + '>\n  <' + k.status + '>' + k.statusV + '</' + k.status + '>\n</' + k.loan + '>',
       meta: '<!-- ' + k.price + ': ~RM' + b.price + ' -->\n<!-- ' + k.cost + ': RM0 -->\n<!-- ' + k.where + b.floor + ' -->'
     }));
@@ -610,10 +609,10 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="vendor/supabase-2.120.0.js?v=4676581a2b"></script>
-<script src="config.js?v=4676581a2b"></script>
-<script src="data.js?v=4676581a2b"></script>
-<script src="fx.js?v=4676581a2b"></script>
-<script src="runtime.js?v=4676581a2b"></script>
+<script src="vendor/supabase-2.120.0.js?v=1241e4ea1d"></script>
+<script src="config.js?v=1241e4ea1d"></script>
+<script src="data.js?v=1241e4ea1d"></script>
+<script src="fx.js?v=1241e4ea1d"></script>
+<script src="runtime.js?v=1241e4ea1d"></script>
 </body>
 </html>
